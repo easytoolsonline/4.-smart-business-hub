@@ -1,0 +1,331 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free QR Code Generator - Smart Business Hub</title>
+
+<meta name="description" content="Create free QR codes for websites, text, phone numbers and more. Download your QR code as a PNG image.">
+
+<meta name="robots" content="index, follow">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #172033;
+    line-height: 1.6;
+}
+
+header {
+    background: #10213f;
+    color: white;
+    padding: 18px 7%;
+}
+
+header a {
+    color: white;
+    text-decoration: none;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+header span {
+    color: #35c6e8;
+}
+
+.container {
+    max-width: 750px;
+    margin: 45px auto;
+    padding: 20px;
+}
+
+.box {
+    background: white;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(0,0,0,0.07);
+}
+
+h1 {
+    text-align: center;
+    color: #10213f;
+    margin-bottom: 10px;
+}
+
+.intro {
+    text-align: center;
+    color: #667085;
+    margin-bottom: 28px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 14px;
+    border: 1px solid #ccd5e2;
+    border-radius: 8px;
+    font-size: 16px;
+    resize: vertical;
+    outline: none;
+}
+
+textarea:focus {
+    border-color: #087fa9;
+}
+
+button {
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.generate {
+    width: 100%;
+    background: #087fa9;
+    color: white;
+}
+
+.generate:hover {
+    background: #10213f;
+}
+
+.download {
+    background: #15945b;
+    color: white;
+    display: none;
+    width: 100%;
+}
+
+.download:hover {
+    background: #087443;
+}
+
+#qrResult {
+    text-align: center;
+    margin-top: 28px;
+}
+
+#qrResult img {
+    max-width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px solid #e0e5ed;
+    border-radius: 8px;
+}
+
+.message {
+    text-align: center;
+    color: #d33;
+    margin-top: 12px;
+}
+
+.info {
+    margin-top: 30px;
+    padding: 20px;
+    background: #f1f8fc;
+    border-radius: 9px;
+}
+
+.info h2 {
+    color: #10213f;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.info p {
+    color: #667085;
+    font-size: 14px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #10213f;
+    color: white;
+    margin-top: 50px;
+}
+
+footer a {
+    color: #35c6e8;
+    text-decoration: none;
+}
+
+@media(max-width: 550px) {
+    .container {
+        margin: 20px auto;
+    }
+
+    .box {
+        padding: 22px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a href="index.html">Smart <span>Business Hub</span></a>
+</header>
+
+<main class="container">
+
+<div class="box">
+
+<h1>Free QR Code Generator</h1>
+
+<p class="intro">
+Create QR codes for websites, phone numbers, text and more.
+</p>
+
+<label for="qrText">Enter Your Text or Website URL</label>
+
+<textarea
+    id="qrText"
+    placeholder="Example: https://example.com"
+></textarea>
+
+<button class="generate" onclick="generateQR()">
+Generate QR Code
+</button>
+
+<p class="message" id="message"></p>
+
+<div id="qrResult"></div>
+
+<button class="download" id="downloadBtn" onclick="downloadQR()">
+Download QR Code PNG
+</button>
+
+<div class="info">
+    <h2>How to Use QR Code Generator?</h2>
+
+    <p>
+    1. Enter your website URL, phone number or text.
+    </p>
+
+    <p>
+    2. Click the Generate QR Code button.
+    </p>
+
+    <p>
+    3. Your QR code will appear below.
+    </p>
+
+    <p>
+    4. Click Download QR Code PNG to save your image.
+    </p>
+</div>
+
+</div>
+</main>
+
+<footer>
+    <p>
+    © 2026 Smart Business Hub. All Rights Reserved.
+    </p>
+
+    <p>
+    <a href="index.html">Back to Home</a>
+    </p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+let qrCode = null;
+
+function generateQR() {
+
+    const text = document.getElementById("qrText").value.trim();
+    const result = document.getElementById("qrResult");
+    const message = document.getElementById("message");
+    const downloadBtn = document.getElementById("downloadBtn");
+
+    result.innerHTML = "";
+    message.textContent = "";
+    downloadBtn.style.display = "none";
+
+    if (text === "") {
+        message.textContent = "Please enter some text or a website URL.";
+        return;
+    }
+
+    if (typeof QRCode === "undefined") {
+        message.textContent = "QR Code library could not load. Please check your internet connection and try again.";
+        return;
+    }
+
+    try {
+
+        qrCode = new QRCode(result, {
+            text: text,
+            width: 250,
+            height: 250,
+            colorDark: "#000000",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+
+        downloadBtn.style.display = "block";
+
+    } catch (error) {
+        message.textContent = "Unable to generate QR code. Please try again.";
+    }
+}
+
+function downloadQR() {
+
+    const result = document.getElementById("qrResult");
+    const canvas = result.querySelector("canvas");
+    const image = result.querySelector("img");
+
+    let imageURL = "";
+
+    if (canvas) {
+        imageURL = canvas.toDataURL("image/png");
+    } else if (image) {
+        imageURL = image.src;
+    }
+
+    if (imageURL === "") {
+        document.getElementById("message").textContent =
+            "Please generate a QR code first.";
+        return;
+    }
+
+    const link = document.createElement("a");
+    link.href = imageURL;
+    link.download = "smart-business-hub-qr-code.png";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+}
+</script>
+
+</body>
+</html>
