@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Quotation Generator - Smart Business Hub</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+header{background:#172554;color:white;text-align:center;padding:25px 15px}
+header h1{margin:0 0 8px}
+header p{margin:0;color:#cbd5e1}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:12px;margin-bottom:18px;box-shadow:0 3px 12px #0000000d}
+h2{font-size:19px;margin-top:0;color:#1e3a8a}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:14px}
+textarea{resize:vertical}
+.items{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:600px}
+th,td{padding:9px;border-bottom:1px solid #e2e8f0;text-align:left}
+th{background:#eff6ff;font-size:13px}
+td input{min-width:70px}
+.remove{background:#dc2626;color:white;border:0;padding:9px;border-radius:5px;cursor:pointer}
+button{border:0;border-radius:7px;padding:12px 17px;font-weight:bold;cursor:pointer}
+.add{background:#dbeafe;color:#1d4ed8;margin-top:12px}
+.primary{background:#2563eb;color:white}
+.secondary{background:#0f766e;color:white}
+.danger{background:#fee2e2;color:#b91c1c}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.total{max-width:350px;margin-left:auto}
+.total div{display:flex;justify-content:space-between;padding:9px;border-bottom:1px solid #e2e8f0}
+.grand{font-size:20px;font-weight:bold;color:#1d4ed8}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:15px}.container{padding:10px}}
+@media print{
+body{background:white}
+header,.no-print,.actions,footer{display:none!important}
+.container{margin:0;padding:0;max-width:100%}
+.card{box-shadow:none;border:0;padding:10px}
+input,textarea,select{border:0;padding:3px}
+.remove{display:none}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Quotation Generator</h1>
+<p>Create Professional Price Quotations for Free</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Business Information</h2>
+<div class="grid">
+<div><label>Business Name</label><input id="business" placeholder="Your Business Name"></div>
+<div><label>Email Address</label><input id="email" type="email" placeholder="business@email.com"></div>
+<div><label>Phone Number</label><input id="phone" placeholder="Phone Number"></div>
+<div><label>Business Address</label><input id="address" placeholder="Business Address"></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Customer Information</h2>
+<div class="grid">
+<div><label>Customer Name</label><input id="customer" placeholder="Customer Name"></div>
+<div><label>Customer Email</label><input id="customerEmail" type="email" placeholder="customer@email.com"></div>
+<div><label>Quotation Number</label><input id="quoteNo"></div>
+<div><label>Quotation Date</label><input id="quoteDate" type="date"></div>
+<div><label>Valid Until</label><input id="validDate" type="date"></div>
+<div><label>Currency</label>
+<select id="currency">
+<option value="PKR">PKR</option>
+<option value="USD">USD</option>
+<option value="GBP">GBP</option>
+<option value="EUR">EUR</option>
+<option value="AED">AED</option>
+<option value="SAR">SAR</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Products / Services</h2>
+<div class="items">
+<table>
+<thead>
+<tr><th>Description</th><th>Quantity</th><th>Unit Price</th><th>Amount</th><th class="no-print">Remove</th></tr>
+</thead>
+<tbody id="items"></tbody>
+</table>
+</div>
+<button class="add no-print" onclick="addItem()">+ Add Item</button>
+</div>
+
+<div class="card">
+<h2>Quotation Summary</h2>
+<div class="grid">
+<div><label>Discount (%)</label><input type="number" id="discount" value="0" min="0" max="100" oninput="calculate()"></div>
+<div><label>Tax (%)</label><input type="number" id="tax" value="0" min="0" oninput="calculate()"></div>
+</div>
+<div class="total">
+<div><span>Subtotal</span><strong id="subtotal">PKR 0.00</strong></div>
+<div><span>Discount</span><strong id="discountAmount">PKR 0.00</strong></div>
+<div><span>Tax</span><strong id="taxAmount">PKR 0.00</strong></div>
+<div class="grand"><span>Total</span><span id="grandTotal">PKR 0.00</span></div>
+</div>
+</div>
+
+<div class="card">
+<h2>Additional Information</h2>
+<label>Terms & Conditions</label>
+<textarea id="terms" rows="3" placeholder="Example: This quotation is valid until the date mentioned above."></textarea>
+<br><br>
+<label>Notes</label>
+<textarea id="notes" rows="3" placeholder="Additional notes..."></textarea>
+</div>
+
+<div class="actions no-print">
+<button class="primary" onclick="downloadPDF()">Download PDF</button>
+<button class="secondary" onclick="window.print()">Print Quotation</button>
+<button class="danger" onclick="clearForm()">Clear Form</button>
+</div>
+
+</div>
+
+<footer>© 2026 Smart Business Hub. All Rights Reserved.</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+
+function today(){
+const d = new Date();
+return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+
+$("quoteDate").value = today();
+$("quoteNo").value = "QUO-" + Date.now().toString().slice(-7);
+
+function addItem(description="",qty=1,price=0){
+const row=document.createElement("tr");
+row.innerHTML=`
+<td><input class="description" placeholder="Product or Service" value="${description}"></td>
+<td><input class="qty" type="number" min="0" step="any" value="${qty}"></td>
+<td><input class="price" type="number" min="0" step="any" value="${price}"></td>
+<td class="amount">0.00</td>
+<td class="no-print"><button class="remove" type="button">X</button></td>`;
+row.querySelectorAll("input").forEach(input=>input.addEventListener("input",calculate));
+row.querySelector(".remove").addEventListener("click",()=>{row.remove();calculate()});
+$("items").appendChild(row);
+calculate();
+}
+
+function money(value){
+return $("currency").value+" "+Number(value).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function calculate(){
+let subtotal=0;
+document.querySelectorAll("#items tr").forEach(row=>{
+const qty=Math.max(0,Number(row.querySelector(".qty").value)||0);
+const price=Math.max(0,Number(row.querySelector(".price").value)||0);
+const amount=qty*price;
+row.querySelector(".amount").textContent=amount.toFixed(2);
+subtotal+=amount;
+});
+const discountRate=Math.min(100,Math.max(0,Number($("discount").value)||0));
+const taxRate=Math.max(0,Number($("tax").value)||0);
+const discount=subtotal*discountRate/100;
+const taxable=subtotal-discount;
+const tax=taxable*taxRate/100;
+const total=taxable+tax;
+$("subtotal").textContent=money(subtotal);
+$("discountAmount").textContent=money(discount);
+$("taxAmount").textContent=money(tax);
+$("grandTotal").textContent=money(total);
+return {subtotal,discount,tax,total};
+}
+
+$("currency").addEventListener("change",calculate);
+addItem();
+
+function get(id){return $(id).value.trim()}
+
+function downloadPDF(){
+if(!window.jspdf){
+alert("PDF library load nahi hui. Internet connection check karein aur dobara try karein.");
+return;
+}
+if(!get("business")||!get("customer")){
+alert("Please enter Business Name and Customer Name.");
+return;
+}
+const {jsPDF}=window.jspdf;
+const doc=new jsPDF();
+const totals=calculate();
+const currency=get("currency");
+let y=20;
+
+doc.setFontSize(21);
+doc.setTextColor(30,64,175);
+doc.text("QUOTATION",105,y,{align:"center"});
+y+=12;
+
+doc.setFontSize(12);
+doc.setTextColor(30,41,59);
+doc.text(get("business"),15,y);
+y+=7;
+doc.setFontSize(9);
+if(get("address")){doc.text("Address: "+get("address"),15,y);y+=5;}
+if(get("email")){doc.text("Email: "+get("email"),15,y);y+=5;}
+if(get("phone")){doc.text("Phone: "+get("phone"),15,y);y+=5;}
+
+y+=5;
+doc.setDrawColor(200);
+doc.line(15,y,195,y);
+y+=9;
+
+doc.setFontSize(10);
+doc.text("Quotation No: "+get("quoteNo"),15,y);
+doc.text("Date: "+get("quoteDate"),110,y);
+y+=7;
+doc.text("Valid Until: "+(get("validDate")||"Not specified"),15,y);
+y+=10;
+doc.setFontSize(12);
+doc.text("Customer: "+get("customer"),15,y);
+y+=6;
+doc.setFontSize(10);
+if(get("customerEmail")){doc.text("Email: "+get("customerEmail"),15,y);y+=8;}
+
+const rows=[];
+document.querySelectorAll("#items tr").forEach(row=>{
+const desc=row.querySelector(".description").value;
+const qty=Number(row.querySelector(".qty").value)||0;
+const price=Number(row.querySelector(".price").value)||0;
+if(desc) rows.push([desc,String(qty),price.toFixed(2),(qty*price).toFixed(2)]);
+});
+
+if(typeof doc.autoTable==="function"){
+doc.autoTable({
+startY:y,
+head:[["Description","Quantity","Unit Price","Amount"]],
+body:rows,
+theme:"grid",
+styles:{fontSize:9,cellPadding:3},
+headStyles:{fillColor:[37,99,235]}
+});
+y=doc.lastAutoTable.finalY+10;
+}else{
+doc.setFontSize(9);
+doc.text("Description | Qty | Unit Price | Amount",15,y);
+y+=7;
+rows.forEach(r=>{
+if(y>270){doc.addPage();y=20;}
+doc.text((r[0]+" | "+r[1]+" | "+r[2]+" | "+r[3]).slice(0,100),15,y);
+y+=7;
+});
+y+=5;
+}
+
+if(y>255){doc.addPage();y=20;}
+doc.setFontSize(10);
+doc.text("Subtotal: "+currency+" "+totals.subtotal.toFixed(2),130,y);y+=7;
+doc.text("Discount: "+currency+" "+totals.discount.toFixed(2),130,y);y+=7;
+doc.text("Tax: "+currency+" "+totals.tax.toFixed(2),130,y);y+=8;
+doc.setFontSize(14);
+doc.setTextColor(30,64,175);
+doc.text("Grand Total: "+currency+" "+totals.total.toFixed(2),130,y);y+=15;
+
+doc.setTextColor(30,41,59);
+doc.setFontSize(10);
+if(get("terms")){
+if(y>255){doc.addPage();y=20;}
+doc.text("Terms & Conditions:",15,y);y+=6;
+const lines=doc.splitTextToSize(get("terms"),175);
+doc.text(lines,15,y);y+=lines.length*5+7;
+}
+if(get("notes")){
+if(y>255){doc.addPage();y=20;}
+doc.text("Notes:",15,y);y+=6;
+doc.text(doc.splitTextToSize(get("notes"),175),15,y);
+}
+doc.save("Quotation-"+(get("quoteNo")||"document")+".pdf");
+}
+
+function clearForm(){
+if(!confirm("Are you sure you want to clear all information?"))return;
+document.querySelectorAll("input,textarea").forEach(el=>el.value="");
+$("quoteDate").value=today();
+$("quoteNo").value="QUO-"+Date.now().toString().slice(-7);
+$("discount").value=0;
+$("tax").value=0;
+$("items").innerHTML="";
+addItem();
+}
+</script>
+</body>
+</html>
