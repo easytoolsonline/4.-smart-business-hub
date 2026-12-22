@@ -1,0 +1,369 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salary Calculator - Smart Business Hub</title>
+<meta name="description" content="Free online salary calculator to calculate basic salary, allowances, overtime, deductions and net monthly salary.">
+
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f3f6fb;
+color:#263548;
+}
+header{
+background:#172554;
+color:white;
+text-align:center;
+padding:25px 15px;
+}
+header h1{margin:0 0 8px;font-size:27px}
+header p{margin:0;color:#dbeafe}
+.container{max-width:900px;margin:25px auto;padding:0 15px}
+.card{
+background:white;
+padding:22px;
+border-radius:12px;
+margin-bottom:20px;
+box-shadow:0 3px 14px #0000000c;
+}
+h2{color:#172554;margin-top:0;font-size:21px}
+.grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:14px;
+}
+.field{margin-bottom:14px}
+label{
+display:block;
+font-weight:bold;
+font-size:14px;
+margin-bottom:7px;
+}
+input,select{
+width:100%;
+padding:12px;
+border:1px solid #cbd5e1;
+border-radius:7px;
+font-size:15px;
+background:white;
+}
+button{
+border:0;
+padding:13px 18px;
+border-radius:7px;
+font-size:14px;
+font-weight:bold;
+cursor:pointer;
+margin:4px 3px 4px 0;
+}
+.primary{background:#2563eb;color:white}
+.secondary{background:#e2e8f0;color:#172554}
+.green{background:#dcfce7;color:#166534}
+.result{
+background:#eff6ff;
+padding:20px;
+border-radius:10px;
+margin-top:18px;
+}
+.result-row{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:11px 0;
+border-bottom:1px solid #dbeafe;
+}
+.result-row:last-child{border-bottom:0}
+.result-row strong{overflow-wrap:anywhere;text-align:right}
+.net{
+background:#dcfce7;
+padding:20px;
+border-radius:10px;
+margin-top:15px;
+text-align:center;
+}
+.net small{display:block;color:#166534;margin-bottom:8px}
+.net strong{font-size:28px;color:#166534;overflow-wrap:anywhere}
+.note{font-size:13px;color:#64748b;line-height:1.5}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+@media(max-width:600px){
+.grid{grid-template-columns:1fr}
+.card{padding:16px}
+header h1{font-size:23px}
+.result-row{font-size:14px}
+}
+@media print{
+body{background:white}
+header{background:white;color:black}
+header p{color:black}
+.no-print{display:none!important}
+.card{box-shadow:none;border:1px solid #ddd}
+.container{max-width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Salary Calculator</h1>
+<p>Calculate employee monthly salary easily</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Employee Information</h2>
+
+<div class="grid">
+<div class="field">
+<label for="employee">Employee Name</label>
+<input type="text" id="employee" placeholder="Enter employee name">
+</div>
+
+<div class="field">
+<label for="job">Job Title</label>
+<input type="text" id="job" placeholder="e.g. Manager">
+</div>
+
+<div class="field">
+<label for="month">Salary Month</label>
+<input type="month" id="month">
+</div>
+
+<div class="field">
+<label for="currency">Currency</label>
+<select id="currency">
+<option value="PKR">PKR - Pakistani Rupee</option>
+<option value="USD">USD - US Dollar</option>
+<option value="GBP">GBP - British Pound</option>
+<option value="AED">AED - UAE Dirham</option>
+<option value="SAR">SAR - Saudi Riyal</option>
+</select>
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Salary Details</h2>
+
+<div class="grid">
+<div class="field">
+<label for="basic">Basic Salary</label>
+<input type="number" id="basic" min="0" step="0.01" value="0">
+</div>
+
+<div class="field">
+<label for="allowance">Allowances</label>
+<input type="number" id="allowance" min="0" step="0.01" value="0">
+</div>
+
+<div class="field">
+<label for="bonus">Bonus / Other Income</label>
+<input type="number" id="bonus" min="0" step="0.01" value="0">
+</div>
+
+<div class="field">
+<label for="overtime">Overtime Amount</label>
+<input type="number" id="overtime" min="0" step="0.01" value="0">
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>Deductions</h2>
+
+<div class="grid">
+<div class="field">
+<label for="tax">Tax Deduction</label>
+<input type="number" id="tax" min="0" step="0.01" value="0">
+</div>
+
+<div class="field">
+<label for="other">Other Deductions</label>
+<input type="number" id="other" min="0" step="0.01" value="0">
+</div>
+</div>
+
+<p class="note">Enter deduction amounts manually. Tax is not automatically calculated according to any country's tax law.</p>
+</div>
+
+<div class="card">
+<h2>Salary Calculation</h2>
+
+<button class="primary no-print" onclick="calculateSalary()">Calculate Salary</button>
+<button class="secondary no-print" onclick="resetForm()">Reset</button>
+
+<div class="result" id="result" style="display:none">
+
+<h2>Salary Report</h2>
+
+<div class="result-row">
+<span>Employee</span>
+<strong id="rEmployee">-</strong>
+</div>
+
+<div class="result-row">
+<span>Job Title</span>
+<strong id="rJob">-</strong>
+</div>
+
+<div class="result-row">
+<span>Salary Month</span>
+<strong id="rMonth">-</strong>
+</div>
+
+<div class="result-row">
+<span>Basic Salary</span>
+<strong id="rBasic">0</strong>
+</div>
+
+<div class="result-row">
+<span>Allowances</span>
+<strong id="rAllowance">0</strong>
+</div>
+
+<div class="result-row">
+<span>Bonus / Other Income</span>
+<strong id="rBonus">0</strong>
+</div>
+
+<div class="result-row">
+<span>Overtime</span>
+<strong id="rOvertime">0</strong>
+</div>
+
+<div class="result-row">
+<span>Gross Salary</span>
+<strong id="rGross">0</strong>
+</div>
+
+<div class="result-row">
+<span>Tax Deduction</span>
+<strong id="rTax">0</strong>
+</div>
+
+<div class="result-row">
+<span>Other Deductions</span>
+<strong id="rOther">0</strong>
+</div>
+
+<div class="result-row">
+<span>Total Deductions</span>
+<strong id="rDeductions">0</strong>
+</div>
+
+<div class="net">
+<small>FINAL NET SALARY</small>
+<strong id="rNet">0</strong>
+</div>
+
+</div>
+
+<div class="no-print" id="reportButtons" style="display:none;margin-top:15px">
+<button class="green" onclick="window.print()">Print / Save PDF</button>
+</div>
+
+</div>
+</div>
+
+<footer>
+© 2026 Smart Business Hub. All Rights Reserved.
+</footer>
+
+<script>
+const fields = [
+"basic","allowance","bonus","overtime","tax","other"
+];
+
+function getNumber(id){
+const value = Number(document.getElementById(id).value);
+return Number.isFinite(value) && value >= 0 ? value : NaN;
+}
+
+function formatMoney(amount,currency){
+return new Intl.NumberFormat("en-US",{
+style:"currency",
+currency:currency
+}).format(amount);
+}
+
+function calculateSalary(){
+
+const values = {};
+
+for(const id of fields){
+values[id] = getNumber(id);
+
+if(!Number.isFinite(values[id])){
+alert("Please enter valid positive amounts in all salary fields.");
+return;
+}
+}
+
+const basic = values.basic;
+const allowance = values.allowance;
+const bonus = values.bonus;
+const overtime = values.overtime;
+const tax = values.tax;
+const other = values.other;
+
+const gross = basic + allowance + bonus + overtime;
+const deductions = tax + other;
+const net = gross - deductions;
+
+const currency = document.getElementById("currency").value;
+
+function show(id,value){
+document.getElementById(id).textContent =
+formatMoney(value,currency);
+}
+
+document.getElementById("rEmployee").textContent =
+document.getElementById("employee").value.trim() || "Not Provided";
+
+document.getElementById("rJob").textContent =
+document.getElementById("job").value.trim() || "Not Provided";
+
+document.getElementById("rMonth").textContent =
+document.getElementById("month").value || "Not Provided";
+
+show("rBasic",basic);
+show("rAllowance",allowance);
+show("rBonus",bonus);
+show("rOvertime",overtime);
+show("rGross",gross);
+show("rTax",tax);
+show("rOther",other);
+show("rDeductions",deductions);
+show("rNet",net);
+
+document.getElementById("result").style.display="block";
+document.getElementById("reportButtons").style.display="block";
+}
+
+function resetForm(){
+document.getElementById("employee").value="";
+document.getElementById("job").value="";
+document.getElementById("month").value="";
+document.getElementById("currency").value="PKR";
+
+fields.forEach(id=>{
+document.getElementById(id).value=0;
+});
+
+document.getElementById("result").style.display="none";
+document.getElementById("reportButtons").style.display="none";
+}
+
+document.getElementById("month").value =
+new Date().getFullYear()+"-"+
+String(new Date().getMonth()+1).padStart(2,"0");
+</script>
+
+</body>
+</html>
