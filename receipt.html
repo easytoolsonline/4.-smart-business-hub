@@ -1,0 +1,268 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Professional Receipt Generator - Smart Business Hub</title>
+<meta name="description" content="Create professional payment receipts online for free. Customize business details, payment methods and download receipts as PDF.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172033;padding:20px}
+.container{max-width:850px;margin:20px auto;background:white;padding:28px;border-radius:14px;box-shadow:0 5px 25px #00000012}
+h1{text-align:center;color:#173b70;margin-bottom:8px}
+.subtitle{text-align:center;color:#68758a;margin-bottom:25px}
+h2{font-size:18px;color:#173b70;border-bottom:1px solid #e5eaf2;padding-bottom:9px;margin-top:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:6px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccd5e2;border-radius:7px;font-size:14px}
+textarea{min-height:75px;resize:vertical}
+.field{margin-bottom:14px}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}
+button{border:0;padding:13px 20px;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer}
+.primary{background:#1769d2;color:white}
+.secondary{background:#e9eef6;color:#173b70}
+button:hover{opacity:.88}
+.preview{margin-top:30px;border:1px solid #dce3ed;padding:22px;border-radius:10px;background:#fff}
+.preview h2{text-align:center;border:0;font-size:23px}
+.preview p{line-height:1.6}
+.total{font-size:22px;font-weight:bold;text-align:right;color:#173b70;border-top:2px solid #dce3ed;padding-top:15px}
+.footer{text-align:center;color:#7b8798;font-size:12px;margin-top:25px}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.container{padding:17px}.buttons button{width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Professional Receipt Generator</h1>
+<p class="subtitle">Create and download professional payment receipts for free.</p>
+
+<h2>Business Information</h2>
+<div class="grid">
+<div class="field">
+<label>Business Name</label>
+<input id="business" placeholder="Your Business Name">
+</div>
+<div class="field">
+<label>Business Phone</label>
+<input id="phone" placeholder="Phone Number">
+</div>
+</div>
+<div class="field">
+<label>Business Address</label>
+<input id="address" placeholder="Business Address">
+</div>
+
+<h2>Receipt Information</h2>
+<div class="grid">
+<div class="field">
+<label>Receipt Number</label>
+<input id="receiptNo" value="REC-001">
+</div>
+<div class="field">
+<label>Payment Date</label>
+<input type="date" id="date">
+</div>
+<div class="field">
+<label>Customer Name</label>
+<input id="customer" placeholder="Customer Name">
+</div>
+<div class="field">
+<label>Customer Phone</label>
+<input id="customerPhone" placeholder="Customer Phone">
+</div>
+<div class="field">
+<label>Payment Method</label>
+<select id="method">
+<option>Cash</option>
+<option>Bank Transfer</option>
+<option>JazzCash</option>
+<option>EasyPaisa</option>
+<option>Debit/Credit Card</option>
+<option>Other</option>
+</select>
+</div>
+<div class="field">
+<label>Payment Status</label>
+<select id="status">
+<option>Paid</option>
+<option>Partially Paid</option>
+<option>Unpaid</option>
+</select>
+</div>
+<div class="field">
+<label>Currency</label>
+<select id="currency">
+<option value="PKR">PKR (Rs.)</option>
+<option value="USD">USD ($)</option>
+<option value="GBP">GBP (£)</option>
+<option value="AED">AED</option>
+<option value="SAR">SAR</option>
+</select>
+</div>
+<div class="field">
+<label>Amount</label>
+<input type="number" id="amount" min="0" step="0.01" placeholder="Enter Amount">
+</div>
+</div>
+
+<div class="field">
+<label>Payment For / Description</label>
+<textarea id="description" placeholder="Enter payment details"></textarea>
+</div>
+<div class="field">
+<label>Additional Notes</label>
+<textarea id="notes" placeholder="Thank you for your payment!"></textarea>
+</div>
+
+<div class="buttons">
+<button class="primary" onclick="downloadPDF()">Download Receipt PDF</button>
+<button class="secondary" onclick="window.print()">Print Receipt</button>
+<button class="secondary" onclick="clearForm()">Clear Form</button>
+</div>
+
+<div class="preview" id="receipt">
+<h2>PAYMENT RECEIPT</h2>
+<p><strong>Business:</strong> <span id="pBusiness">Your Business Name</span></p>
+<p><strong>Phone:</strong> <span id="pPhone">-</span></p>
+<p><strong>Address:</strong> <span id="pAddress">-</span></p>
+<hr>
+<p><strong>Receipt No:</strong> <span id="pNo">REC-001</span></p>
+<p><strong>Date:</strong> <span id="pDate">-</span></p>
+<p><strong>Customer:</strong> <span id="pCustomer">-</span></p>
+<p><strong>Customer Phone:</strong> <span id="pCustomerPhone">-</span></p>
+<p><strong>Payment Method:</strong> <span id="pMethod">Cash</span></p>
+<p><strong>Description:</strong> <span id="pDescription">-</span></p>
+<p><strong>Status:</strong> <span id="pStatus">Paid</span></p>
+<p class="total">Amount: <span id="pCurrency">PKR</span> <span id="pAmount">0.00</span></p>
+<p><strong>Notes:</strong> <span id="pNotes">Thank you for your payment!</span></p>
+<div class="footer">Thank you for your business!</div>
+</div>
+</div>
+
+<script>
+const fields = [
+["business","pBusiness","Your Business Name"],
+["phone","pPhone","-"],
+["address","pAddress","-"],
+["receiptNo","pNo","REC-001"],
+["customer","pCustomer","-"],
+["customerPhone","pCustomerPhone","-"],
+["method","pMethod","Cash"],
+["status","pStatus","Paid"],
+["description","pDescription","-"],
+["notes","pNotes","Thank you for your payment!"]
+];
+
+fields.forEach(([input,output,fallback])=>{
+document.getElementById(input).addEventListener("input",()=>{
+document.getElementById(output).textContent =
+document.getElementById(input).value || fallback;
+});
+document.getElementById(input).addEventListener("change",()=>{
+document.getElementById(output).textContent =
+document.getElementById(input).value || fallback;
+});
+});
+
+document.getElementById("amount").addEventListener("input",updateAmount);
+document.getElementById("currency").addEventListener("change",updateAmount);
+document.getElementById("date").addEventListener("change",updateDate);
+
+function updateAmount(){
+document.getElementById("pAmount").textContent =
+(Number(document.getElementById("amount").value)||0).toFixed(2);
+document.getElementById("pCurrency").textContent =
+document.getElementById("currency").value;
+}
+
+function updateDate(){
+document.getElementById("pDate").textContent =
+document.getElementById("date").value || "-";
+}
+
+document.getElementById("date").value =
+new Date().toISOString().split("T")[0];
+updateDate();
+
+function downloadPDF(){
+if(!document.getElementById("customer").value.trim()){
+alert("Please enter customer name.");
+return;
+}
+if(!document.getElementById("amount").value ||
+Number(document.getElementById("amount").value)<=0){
+alert("Please enter a valid amount.");
+return;
+}
+if(!window.jspdf){
+alert("PDF library could not load. Please check your internet connection and try again.");
+return;
+}
+
+const {jsPDF}=window.jspdf;
+const doc=new jsPDF();
+const currency=document.getElementById("currency").value;
+const amount=Number(document.getElementById("amount").value).toFixed(2);
+
+doc.setFont("helvetica","bold");
+doc.setFontSize(22);
+doc.text("PAYMENT RECEIPT",105,22,{align:"center"});
+
+doc.setFontSize(12);
+doc.setFont("helvetica","normal");
+let y=40;
+const lines=[
+["Business Name",document.getElementById("business").value],
+["Phone",document.getElementById("phone").value],
+["Address",document.getElementById("address").value],
+["Receipt Number",document.getElementById("receiptNo").value],
+["Payment Date",document.getElementById("date").value],
+["Customer Name",document.getElementById("customer").value],
+["Customer Phone",document.getElementById("customerPhone").value],
+["Payment Method",document.getElementById("method").value],
+["Payment Status",document.getElementById("status").value],
+["Description",document.getElementById("description").value]
+];
+
+lines.forEach(([label,value])=>{
+doc.setFont("helvetica","bold");
+doc.text(label+":",20,y);
+doc.setFont("helvetica","normal");
+const wrapped=doc.splitTextToSize(value || "-",115);
+doc.text(wrapped,75,y);
+y+=Math.max(9,wrapped.length*7);
+});
+
+y+=5;
+doc.setFont("helvetica","bold");
+doc.setFontSize(16);
+doc.text("Amount: "+currency+" "+amount,20,y);
+y+=15;
+
+doc.setFontSize(11);
+doc.setFont("helvetica","normal");
+doc.text("Notes:",20,y);
+const notes=doc.splitTextToSize(document.getElementById("notes").value || "-",165);
+doc.text(notes,20,y+7);
+doc.text("Thank you for your business!",105,280,{align:"center"});
+
+doc.save("payment-receipt.pdf");
+}
+
+function clearForm(){
+if(!confirm("Are you sure you want to clear all fields?"))return;
+document.querySelectorAll("input:not([type=date]),textarea").forEach(el=>el.value="");
+document.getElementById("date").value=new Date().toISOString().split("T")[0];
+document.getElementById("method").value="Cash";
+document.getElementById("status").value="Paid";
+document.getElementById("currency").value="PKR";
+fields.forEach(([input,output,fallback])=>{
+document.getElementById(output).textContent=fallback;
+});
+updateAmount();
+updateDate();
+}
+</script>
+</body>
+</html>
