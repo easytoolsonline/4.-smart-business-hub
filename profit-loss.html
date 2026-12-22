@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profit & Loss Calculator - Smart Business Hub</title>
+<meta name="description" content="Calculate business sales, expenses, net profit and loss for free with this easy online calculator.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;font-family:Arial,sans-serif;background:#f3f6fb;color:#263548}
+.container{max-width:850px;margin:20px auto;background:#fff;padding:28px;border-radius:14px;box-shadow:0 5px 25px #00000012}
+h1{text-align:center;color:#173b70;margin-bottom:8px}
+.subtitle{text-align:center;color:#68788a;margin-bottom:25px}
+h2{font-size:18px;color:#173b70;border-bottom:1px solid #e5eaf2;padding-bottom:9px;margin-top:25px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.field{margin-bottom:14px}
+label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select{width:100%;padding:12px;border:1px solid #ccd5e2;border-radius:7px;font-size:15px}
+button{border:0;padding:13px 20px;border-radius:7px;font-weight:bold;font-size:14px;cursor:pointer}
+.primary{background:#1769d2;color:#fff}
+.secondary{background:#e9eef6;color:#173b70}
+button:hover{opacity:.88}
+.buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.results{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-top:25px}
+.result{background:#f4f7fb;border:1px solid #e4eaf1;border-radius:10px;padding:18px;text-align:center}
+.result span{display:block;color:#68788a;font-size:13px;margin-bottom:8px}
+.result strong{font-size:23px;color:#173b70;overflow-wrap:anywhere}
+.profit{color:#13834b!important}
+.loss{color:#d13b3b!important}
+.summary{margin-top:20px;padding:18px;border-radius:9px;background:#eaf5ff;text-align:center;font-weight:bold;color:#173b70}
+.note{font-size:12px;color:#68788a;text-align:center;margin-top:20px}
+@media(max-width:600px){.grid,.results{grid-template-columns:1fr}.container{padding:18px}.buttons button{width:100%}}
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Profit & Loss Calculator</h1>
+<p class="subtitle">Calculate your business sales, expenses, profit and loss easily.</p>
+
+<h2>Business Information</h2>
+<div class="grid">
+<div class="field">
+<label>Business Name (Optional)</label>
+<input type="text" id="business" placeholder="Enter business name">
+</div>
+<div class="field">
+<label>Calculation Period</label>
+<select id="period">
+<option>Daily</option>
+<option>Weekly</option>
+<option selected>Monthly</option>
+<option>Yearly</option>
+<option>Custom Period</option>
+</select>
+</div>
+</div>
+
+<h2>Sales & Revenue</h2>
+<div class="grid">
+<div class="field">
+<label>Total Sales / Revenue</label>
+<input type="number" id="sales" min="0" step="0.01" placeholder="Enter total sales">
+</div>
+<div class="field">
+<label>Other Income</label>
+<input type="number" id="income" min="0" step="0.01" placeholder="Enter other income">
+</div>
+</div>
+
+<h2>Business Expenses</h2>
+<div class="grid">
+<div class="field">
+<label>Purchase / Product Cost</label>
+<input type="number" id="purchase" min="0" step="0.01" placeholder="Enter purchase cost">
+</div>
+<div class="field">
+<label>Rent</label>
+<input type="number" id="rent" min="0" step="0.01" placeholder="Enter rent">
+</div>
+<div class="field">
+<label>Salary / Wages</label>
+<input type="number" id="salary" min="0" step="0.01" placeholder="Enter salary">
+</div>
+<div class="field">
+<label>Utility Bills</label>
+<input type="number" id="utilities" min="0" step="0.01" placeholder="Enter bills">
+</div>
+<div class="field">
+<label>Marketing / Advertising</label>
+<input type="number" id="marketing" min="0" step="0.01" placeholder="Enter marketing cost">
+</div>
+<div class="field">
+<label>Other Expenses</label>
+<input type="number" id="other" min="0" step="0.01" placeholder="Enter other expenses">
+</div>
+</div>
+
+<h2>Currency</h2>
+<div class="field">
+<select id="currency">
+<option value="PKR">PKR (Rs.)</option>
+<option value="USD">USD ($)</option>
+<option value="GBP">GBP (£)</option>
+<option value="AED">AED</option>
+<option value="SAR">SAR</option>
+</select>
+</div>
+
+<div class="buttons">
+<button class="primary" onclick="calculate()">Calculate Profit / Loss</button>
+<button class="secondary" onclick="resetForm()">Reset</button>
+<button class="secondary" onclick="window.print()">Print Report</button>
+</div>
+
+<div class="results" id="results" style="display:none">
+<div class="result">
+<span>Total Revenue</span>
+<strong id="totalRevenue">0</strong>
+</div>
+<div class="result">
+<span>Total Expenses</span>
+<strong id="totalExpenses">0</strong>
+</div>
+<div class="result">
+<span>Net Profit / Loss</span>
+<strong id="netResult">0</strong>
+</div>
+<div class="result">
+<span>Profit Margin</span>
+<strong id="margin">0%</strong>
+</div>
+</div>
+
+<div class="summary" id="summary" style="display:none"></div>
+<p class="note">Smart Business Hub — Free Business Tools</p>
+</div>
+
+<script>
+function getValue(id){
+const value=document.getElementById(id).value;
+return value===""?0:Number(value);
+}
+
+function money(value){
+return document.getElementById("currency").value+" "+value.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function calculate(){
+const ids=["sales","income","purchase","rent","salary","utilities","marketing","other"];
+for(const id of ids){
+const el=document.getElementById(id);
+if(el.value!=="" && (!Number.isFinite(Number(el.value)) || Number(el.value)<0)){
+alert("Please enter valid non-negative amounts.");
+el.focus();
+return;
+}
+}
+
+const revenue=getValue("sales")+getValue("income");
+const expenses=getValue("purchase")+getValue("rent")+getValue("salary")+getValue("utilities")+getValue("marketing")+getValue("other");
+const net=revenue-expenses;
+const margin=revenue>0?(net/revenue)*100:0;
+
+document.getElementById("totalRevenue").textContent=money(revenue);
+document.getElementById("totalExpenses").textContent=money(expenses);
+document.getElementById("netResult").textContent=money(Math.abs(net));
+document.getElementById("netResult").className=net>=0?"profit":"loss";
+document.getElementById("margin").textContent=margin.toFixed(2)+"%";
+
+const summary=document.getElementById("summary");
+if(net>0){
+summary.textContent="Congratulations! Your business has made a profit of "+money(net)+".";
+}else if(net<0){
+summary.textContent="Your business has a loss of "+money(Math.abs(net))+".";
+}else{
+summary.textContent="Your business is at break-even. No profit and no loss.";
+}
+
+document.getElementById("results").style.display="grid";
+summary.style.display="block";
+}
+
+function resetForm(){
+if(!confirm("Clear all entered information?"))return;
+document.querySelectorAll('input[type="number"],input[type="text"]').forEach(el=>el.value="");
+document.getElementById("period").value="Monthly";
+document.getElementById("currency").value="PKR";
+document.getElementById("results").style.display="none";
+document.getElementById("summary").style.display="none";
+}
+</script>
+</body>
+</html>
