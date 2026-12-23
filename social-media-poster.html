@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Social Media Poster Maker - Smart Business Hub</title>
+<meta name="description" content="Create free professional social media promotional posters for your business. Customize colors, text and download PNG posters.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172b45}
+header{background:#10243a;color:white;text-align:center;padding:20px}
+header h1{margin:0;font-size:25px}
+header p{margin:7px 0 0;color:#cbd5e1}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel,.preview-box{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #00000010}
+h2{color:#1769aa;margin-top:0}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,textarea,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+textarea{min-height:70px;resize:vertical}
+button{border:0;padding:12px 17px;border-radius:7px;background:#1769aa;color:white;font-weight:bold;cursor:pointer;margin-top:15px}
+button:hover{background:#12558b}
+.download{background:#0b987d;width:100%}
+.download:hover{background:#08765f}
+.color-row{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+input[type=color]{height:45px;padding:4px;cursor:pointer}
+.poster-wrap{width:100%;max-width:450px;margin:auto}
+.poster{width:100%;aspect-ratio:4/5;background:linear-gradient(145deg,#10243a,#1769aa);color:white;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 22px;position:relative;overflow:hidden;border-radius:8px}
+.poster::before{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:#ffffff15;top:-110px;right:-100px}
+.poster::after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff12;bottom:-80px;left:-70px}
+.poster-content{position:relative;z-index:1;width:100%}
+.poster-tag{display:inline-block;background:#ffffff25;border:1px solid #ffffff70;padding:8px 16px;border-radius:30px;font-size:13px;margin-bottom:25px}
+.poster h1{font-size:38px;line-height:1.15;margin:10px 0 15px;overflow-wrap:anywhere}
+.poster h2{font-size:25px;color:inherit;margin:0 0 18px}
+.poster p{font-size:16px;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.poster-offer{font-size:30px;font-weight:bold;margin:20px 0}
+.poster-contact{border-top:1px solid #ffffff70;padding-top:17px;margin-top:22px;font-size:14px;line-height:1.7;overflow-wrap:anywhere}
+.poster-footer{font-size:11px;margin-top:25px;opacity:.85}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.poster-wrap{max-width:420px}}
+@media(max-width:400px){.poster h1{font-size:30px}.poster h2{font-size:21px}.poster{padding:20px 15px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Smart Business Hub</h1>
+<p>Free Social Media Poster Maker</p>
+</header>
+
+<div class="container">
+<div class="layout">
+
+<section class="panel">
+<h2>Design Your Poster</h2>
+
+<label>Business / Brand Name</label>
+<input id="brand" placeholder="Your Business Name">
+
+<label>Small Heading / Category</label>
+<input id="tag" placeholder="SPECIAL OFFER">
+
+<label>Main Poster Heading</label>
+<input id="heading" placeholder="BIG SALE">
+
+<label>Subheading</label>
+<input id="subheading" placeholder="Everything you need at amazing prices">
+
+<label>Offer / Discount</label>
+<input id="offer" placeholder="50% OFF">
+
+<label>Details / Description</label>
+<textarea id="details" placeholder="Write your offer details here..."></textarea>
+
+<label>Phone / WhatsApp</label>
+<input id="phone" placeholder="+92 300 1234567">
+
+<label>Website / Address</label>
+<input id="website" placeholder="www.example.com">
+
+<div class="color-row">
+<div>
+<label>Background Color</label>
+<input type="color" id="bgColor" value="#10243a">
+</div>
+<div>
+<label>Accent Color</label>
+<input type="color" id="accentColor" value="#1769aa">
+</div>
+</div>
+
+<label>Text Color</label>
+<input type="color" id="textColor" value="#ffffff">
+
+<label>Poster Format</label>
+<select id="format">
+<option value="4/5">Instagram / Facebook Post (4:5)</option>
+<option value="1/1">Square Post (1:1)</option>
+<option value="9/16">Instagram Story (9:16)</option>
+</select>
+
+<button class="download" onclick="downloadPoster()">Download Poster PNG</button>
+</section>
+
+<section class="preview-box">
+<h2>Live Poster Preview</h2>
+
+<div class="poster-wrap">
+<div class="poster" id="poster">
+<div class="poster-content">
+<div class="poster-tag" id="pTag">SPECIAL OFFER</div>
+<p id="pBrand" style="font-weight:bold;font-size:17px">YOUR BUSINESS</p>
+<h1 id="pHeading">BIG SALE</h1>
+<h2 id="pSubheading">Everything you need at amazing prices</h2>
+<div class="poster-offer" id="pOffer">50% OFF</div>
+<p id="pDetails">Write your offer details here...</p>
+<div class="poster-contact">
+<div id="pPhone">+92 300 1234567</div>
+<div id="pWebsite">www.example.com</div>
+</div>
+<div class="poster-footer">Designed with Smart Business Hub</div>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+</div>
+
+<footer>© 2026 Smart Business Hub. All Rights Reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+const fields = [
+"brand","tag","heading","subheading","offer",
+"details","phone","website"
+];
+
+function updatePoster(){
+document.getElementById("pBrand").textContent =
+document.getElementById("brand").value.trim() || "YOUR BUSINESS";
+
+document.getElementById("pTag").textContent =
+document.getElementById("tag").value.trim() || "SPECIAL OFFER";
+
+document.getElementById("pHeading").textContent =
+document.getElementById("heading").value.trim() || "BIG SALE";
+
+document.getElementById("pSubheading").textContent =
+document.getElementById("subheading").value.trim() || "Everything you need at amazing prices";
+
+document.getElementById("pOffer").textContent =
+document.getElementById("offer").value.trim() || "50% OFF";
+
+document.getElementById("pDetails").textContent =
+document.getElementById("details").value.trim() || "Write your offer details here...";
+
+document.getElementById("pPhone").textContent =
+document.getElementById("phone").value.trim();
+
+document.getElementById("pWebsite").textContent =
+document.getElementById("website").value.trim();
+
+const bg = document.getElementById("bgColor").value;
+const accent = document.getElementById("accentColor").value;
+const text = document.getElementById("textColor").value;
+
+const poster = document.getElementById("poster");
+poster.style.background = "linear-gradient(145deg," + bg + "," + accent + ")";
+poster.style.color = text;
+
+const tag = document.getElementById("pTag");
+tag.style.color = text;
+tag.style.borderColor = text;
+tag.style.background = "#ffffff25";
+
+document.getElementById("poster").style.aspectRatio =
+document.getElementById("format").value;
+}
+
+fields.concat(["bgColor","accentColor","textColor","format"]).forEach(id=>{
+document.getElementById(id).addEventListener("input",updatePoster);
+document.getElementById(id).addEventListener("change",updatePoster);
+});
+
+async function downloadPoster(){
+updatePoster();
+
+if(typeof html2canvas === "undefined"){
+alert("Image library load nahi hui. Internet connection check karein aur dobara try karein.");
+return;
+}
+
+const button = document.querySelector(".download");
+button.disabled = true;
+button.textContent = "Preparing Poster...";
+
+try{
+const poster = document.getElementById("poster");
+
+const canvas = await html2canvas(poster,{
+scale:3,
+backgroundColor:null,
+useCORS:true,
+logging:false
+});
+
+const link = document.createElement("a");
+const brand = document.getElementById("brand").value.trim()
+.replace(/[^a-z0-9]+/gi,"-")
+.replace(/^-|-$/g,"") || "Business";
+
+link.download = brand + "-Poster.png";
+link.href = canvas.toDataURL("image/png");
+link.click();
+}catch(error){
+alert("Poster download nahi ho saka. Please dobara try karein.");
+console.error(error);
+}finally{
+button.disabled = false;
+button.textContent = "Download Poster PNG";
+}
+}
+
+updatePoster();
+</script>
+
+</body>
+</html>
