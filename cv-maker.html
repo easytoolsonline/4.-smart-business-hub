@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free CV Maker - Smart Business Hub</title>
+<meta name="description" content="Create a professional CV online for free with Smart Business Hub. Enter your details and download your CV as a PDF.">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172b45}
+header{background:#10243a;color:white;padding:20px;text-align:center}
+header h1{margin:0;font-size:25px}
+header p{margin:8px 0 0;color:#cbd5e1}
+.container{max-width:1100px;margin:25px auto;padding:15px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.panel,.preview-box{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #00000010}
+h2{margin-top:0;color:#1769aa}
+label{display:block;font-weight:bold;margin:14px 0 6px}
+input,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+textarea{min-height:75px;resize:vertical}
+button{border:0;padding:12px 17px;border-radius:7px;background:#1769aa;color:white;font-weight:bold;cursor:pointer;margin-top:15px}
+button:hover{background:#12558b}
+.download{background:#0b987d;width:100%}
+.download:hover{background:#08765f}
+.cv{background:white;color:#26364a;padding:25px;min-height:650px;border:1px solid #dbe3ec;overflow-wrap:anywhere}
+.cv-header{border-bottom:3px solid #1769aa;padding-bottom:15px;margin-bottom:18px}
+.cv h1{margin:0;color:#10243a;font-size:27px}
+.cv h3{color:#1769aa;margin:20px 0 8px;border-bottom:1px solid #dbe3ec;padding-bottom:6px}
+.cv p{line-height:1.5;margin:5px 0;white-space:pre-wrap}
+.contact{font-size:12px;color:#526477;margin-top:8px}
+.cv-section{white-space:pre-wrap;line-height:1.5;font-size:14px}
+footer{text-align:center;padding:20px;color:#64748b}
+@media(max-width:750px){.layout{grid-template-columns:1fr}.cv{min-height:500px}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Smart Business Hub</h1>
+<p>Free Professional CV Maker</p>
+</header>
+
+<div class="container">
+<div class="layout">
+
+<section class="panel">
+<h2>Enter Your Details</h2>
+
+<label>Full Name</label>
+<input id="name" placeholder="Your full name">
+
+<label>Job Title</label>
+<input id="job" placeholder="e.g. Graphic Designer">
+
+<label>Email Address</label>
+<input id="email" type="email" placeholder="your@email.com">
+
+<label>Phone Number</label>
+<input id="phone" placeholder="+92 300 1234567">
+
+<label>Address / City</label>
+<input id="address" placeholder="Your city, country">
+
+<label>Professional Summary</label>
+<textarea id="summary" placeholder="Write a short introduction about yourself"></textarea>
+
+<label>Education</label>
+<textarea id="education" placeholder="Degree, Institute, Year"></textarea>
+
+<label>Work Experience</label>
+<textarea id="experience" placeholder="Job title, Company, Duration and responsibilities"></textarea>
+
+<label>Skills</label>
+<textarea id="skills" placeholder="Graphic Design, MS Office, Communication"></textarea>
+
+<label>Languages</label>
+<textarea id="languages" placeholder="English, Urdu"></textarea>
+
+<label>Certificates / Courses (Optional)</label>
+<textarea id="certificates" placeholder="Your certificates or courses"></textarea>
+
+<button class="download" onclick="downloadCV()">Download CV as PDF</button>
+</section>
+
+<section class="preview-box">
+<h2>Live CV Preview</h2>
+
+<div class="cv" id="cvPreview">
+<div class="cv-header">
+<h1 id="pName">Your Name</h1>
+<p id="pJob">Your Job Title</p>
+<div class="contact" id="pContact">Email | Phone | Address</div>
+</div>
+
+<h3>PROFESSIONAL SUMMARY</h3>
+<div class="cv-section" id="pSummary">Your professional summary will appear here.</div>
+
+<h3>EDUCATION</h3>
+<div class="cv-section" id="pEducation">Your education details will appear here.</div>
+
+<h3>WORK EXPERIENCE</h3>
+<div class="cv-section" id="pExperience">Your work experience will appear here.</div>
+
+<h3>SKILLS</h3>
+<div class="cv-section" id="pSkills">Your skills will appear here.</div>
+
+<h3>LANGUAGES</h3>
+<div class="cv-section" id="pLanguages">Your languages will appear here.</div>
+
+<h3>CERTIFICATES / COURSES</h3>
+<div class="cv-section" id="pCertificates">Your certificates will appear here.</div>
+</div>
+</section>
+
+</div>
+</div>
+
+<footer>© 2026 Smart Business Hub. All Rights Reserved.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<script>
+const fields = [
+"name","job","email","phone","address",
+"summary","education","experience","skills",
+"languages","certificates"
+];
+
+function updatePreview(){
+document.getElementById("pName").textContent =
+document.getElementById("name").value.trim() || "Your Name";
+
+document.getElementById("pJob").textContent =
+document.getElementById("job").value.trim() || "Your Job Title";
+
+let contact = [
+document.getElementById("email").value,
+document.getElementById("phone").value,
+document.getElementById("address").value
+].filter(Boolean);
+
+document.getElementById("pContact").textContent =
+contact.join(" | ") || "Email | Phone | Address";
+
+const mapping = {
+summary:"pSummary",
+education:"pEducation",
+experience:"pExperience",
+skills:"pSkills",
+languages:"pLanguages",
+certificates:"pCertificates"
+};
+
+Object.keys(mapping).forEach(id=>{
+document.getElementById(mapping[id]).textContent =
+document.getElementById(id).value.trim() || "Not provided";
+});
+}
+
+fields.forEach(id=>{
+document.getElementById(id).addEventListener("input",updatePreview);
+});
+
+function downloadCV(){
+updatePreview();
+
+if(!document.getElementById("name").value.trim()){
+alert("Please enter your full name first.");
+document.getElementById("name").focus();
+return;
+}
+
+if(typeof html2pdf === "undefined"){
+alert("PDF library load nahi hui. Internet connection check karke dobara try karein.");
+return;
+}
+
+const element = document.getElementById("cvPreview");
+const name = document.getElementById("name").value.trim()
+.replace(/[^a-z0-9]+/gi,"-")
+.replace(/^-|-$/g,"") || "My-CV";
+
+const options = {
+margin:10,
+filename:name+"-CV.pdf",
+image:{type:"jpeg",quality:0.98},
+html2canvas:{scale:2,useCORS:true},
+jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
+pagebreak:{mode:["css","legacy"]}
+};
+
+html2pdf().set(options).from(element).save();
+}
+
+updatePreview();
+</script>
+
+</body>
+</html>
