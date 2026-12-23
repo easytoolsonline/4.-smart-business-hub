@@ -4,191 +4,226 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free PDF Tools - Smart Business Hub</title>
-<meta name="description" content="Free online PDF tools. Convert images to PDF, merge images into one PDF and download your PDF files easily.">
+<title>Free Image to PDF Converter - Smart Business Hub</title>
+<meta name="description" content="Convert multiple images into one PDF online for free. Choose page size, orientation, image quality and arrange your images before downloading.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/pdf-tools.html">
 
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#f3f6fb;
- color:#172b45;
-}
-header{
- background:#10243a;
- color:white;
- padding:22px 15px;
- text-align:center;
-}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172b45}
+header{background:linear-gradient(120deg,#10243a,#1769aa);color:white;padding:25px 15px;text-align:center}
 header h1{margin:0;font-size:27px}
-header p{margin:9px 0 0;color:#cbd9e8}
-.container{
- max-width:850px;
- margin:25px auto;
- padding:15px;
-}
-.card{
- background:white;
- padding:22px;
- margin-bottom:20px;
- border-radius:14px;
- box-shadow:0 4px 18px rgba(0,0,0,.07);
-}
-h2{margin-top:0;color:#1769aa}
-input,select,button{
- width:100%;
- padding:13px;
- margin:8px 0;
- border:1px solid #ccd5df;
- border-radius:8px;
- font-size:15px;
-}
-button{
- background:#1769aa;
- color:white;
- border:0;
- cursor:pointer;
- font-weight:bold;
-}
-button:hover{background:#12558b}
-.secondary{background:#20a68d}
-.secondary:hover{background:#16846f}
-#preview{
- display:flex;
- flex-wrap:wrap;
- gap:12px;
- margin-top:15px;
-}
-.preview-item{
- width:110px;
- text-align:center;
- font-size:12px;
- overflow-wrap:anywhere;
-}
-.preview-item img{
- width:100px;
- height:100px;
- object-fit:cover;
- border:1px solid #ddd;
- border-radius:8px;
-}
-.note{
- background:#eaf4ff;
- padding:12px;
- border-radius:8px;
- color:#285477;
- font-size:14px;
- line-height:1.6;
-}
-footer{
- text-align:center;
- padding:20px;
- color:#667;
+header p{margin:9px 0 0;color:#d9e8f7}
+nav{background:white;padding:13px;text-align:center;box-shadow:0 2px 10px #0000000d}
+nav a{color:#1769aa;text-decoration:none;font-weight:bold}
+.container{max-width:950px;margin:28px auto;padding:15px}
+.card{background:white;padding:24px;margin-bottom:20px;border-radius:15px;box-shadow:0 5px 20px #10243a0c}
+h2{margin:0 0 12px;color:#1769aa}
+.description{color:#66778b;line-height:1.6}
+.upload-box{border:2px dashed #8eb7d9;background:#f5faff;border-radius:13px;padding:30px 15px;text-align:center;margin:20px 0}
+.upload-box strong{display:block;font-size:18px;color:#1769aa;margin-bottom:8px}
+.upload-box p{color:#66778b;font-size:14px}
+input[type=file]{max-width:100%;margin-top:12px}
+.settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin-top:20px}
+.field label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
+select{width:100%;padding:12px;border:1px solid #ccd5df;border-radius:8px;background:white;font-size:15px}
+button{padding:13px 17px;border:0;border-radius:9px;background:#1769aa;color:white;font-size:15px;font-weight:bold;cursor:pointer}
+button:hover{filter:brightness(.92)}
+button:disabled{opacity:.55;cursor:not-allowed}
+.main-btn{width:100%;margin-top:20px;background:#20a68d}
+.remove-btn{background:#e74c3c;padding:7px 10px;font-size:12px;margin-top:7px}
+.move-btn{background:#1769aa;padding:7px 10px;font-size:12px;margin-top:7px}
+#preview{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:13px;margin-top:20px}
+.preview-item{border:1px solid #e1e8ef;border-radius:11px;padding:10px;text-align:center;min-width:0}
+.preview-item img{width:100%;height:125px;object-fit:contain;background:#f5f7fa;border-radius:7px}
+.preview-item .filename{font-size:12px;color:#526477;overflow-wrap:anywhere;margin:8px 0}
+.preview-item .actions{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.preview-item .actions button{flex:1}
+.count{font-weight:bold;color:#1769aa;margin-top:15px}
+.note{background:#eaf4ff;padding:14px;border-radius:9px;color:#285477;font-size:14px;line-height:1.6;margin-top:18px}
+.success{color:#16846f;font-weight:bold;text-align:center;margin-top:15px}
+footer{text-align:center;padding:25px;color:#66778b;font-size:14px}
+@media(max-width:600px){
+ .settings{grid-template-columns:1fr}
+ .card{padding:18px}
+ header h1{font-size:23px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
 <h1>Smart Business Hub</h1>
-<p>Free Online PDF Tools</p>
+<p>Free Online Image to PDF Converter</p>
 </header>
 
-<div class="container">
+<nav>
+<a href="index.html">← Back to Home</a>
+</nav>
 
-<div class="card">
+<main class="container">
+
+<section class="card">
 <h2>Image to PDF Converter</h2>
-<p>Select one or multiple images and convert them into a single PDF file.</p>
+<p class="description">Convert multiple JPG, PNG and other supported images into one professional PDF document. Arrange or remove images before creating your PDF.</p>
 
+<div class="upload-box">
+<strong>Select Your Images</strong>
+<p>Choose one or multiple images from your device.</p>
 <input type="file" id="images" accept="image/*" multiple>
+</div>
 
-<label>PDF Page Size</label>
+<div class="settings">
+<div class="field">
+<label for="pageSize">PDF Page Size</label>
 <select id="pageSize">
 <option value="a4">A4 Size</option>
 <option value="letter">Letter Size</option>
 <option value="fit">Fit to Image</option>
 </select>
+</div>
 
-<label>Image Quality</label>
+<div class="field">
+<label for="orientation">Page Orientation</label>
+<select id="orientation">
+<option value="portrait">Portrait</option>
+<option value="landscape">Landscape</option>
+</select>
+</div>
+
+<div class="field">
+<label for="quality">Image Quality</label>
 <select id="quality">
 <option value="0.7">Normal</option>
 <option value="0.85" selected>High</option>
 <option value="0.95">Very High</option>
 </select>
+</div>
 
+<div class="field">
+<label for="margin">Page Margin</label>
+<select id="margin">
+<option value="5">Small</option>
+<option value="10" selected>Normal</option>
+<option value="20">Large</option>
+</select>
+</div>
+</div>
+
+<div class="count" id="count">0 images selected</div>
 <div id="preview"></div>
 
-<button onclick="convertPDF()">Convert Images to PDF</button>
+<button class="main-btn" id="convertBtn" onclick="convertPDF()">Create & Download PDF</button>
 
-<p class="note">
-Your selected images are processed in your browser. They are not uploaded to our server.
-</p>
+<div class="note">
+<strong>Privacy:</strong> Your images are processed directly in your browser. They are not uploaded to our server.
 </div>
+<div id="message" class="success"></div>
+</section>
 
-<div class="card">
-<h2>PDF Information</h2>
-<p>This tool currently converts images into PDF. Select your images above to create a PDF document.</p>
-</div>
-
-<div class="card">
+<section class="card">
 <h2>How to Use</h2>
 <ol>
-<li>Choose one or more images.</li>
-<li>Select your preferred PDF page size.</li>
-<li>Choose image quality.</li>
-<li>Click Convert Images to PDF.</li>
-<li>Your PDF file will download automatically.</li>
+<li>Select one or more images from your device.</li>
+<li>Preview your images and arrange their order.</li>
+<li>Choose PDF page size and orientation.</li>
+<li>Select your preferred image quality and margin.</li>
+<li>Click Create & Download PDF.</li>
 </ol>
-</div>
+</section>
 
-</div>
+<section class="card">
+<h2>About This Free PDF Tool</h2>
+<p class="description">Smart Business Hub Image to PDF Converter helps you combine multiple images into a single PDF document. It is useful for documents, notes, assignments, receipts and business records. No account or registration is required.</p>
+</section>
 
-<footer>
-© 2026 Smart Business Hub. All Rights Reserved.
-</footer>
+</main>
+
+<footer>© 2026 Smart Business Hub. All Rights Reserved.</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
+let selectedFiles = [];
+
 const imageInput = document.getElementById("images");
 const preview = document.getElementById("preview");
+const count = document.getElementById("count");
+const message = document.getElementById("message");
+const convertBtn = document.getElementById("convertBtn");
 
 imageInput.addEventListener("change", function(){
- preview.innerHTML = "";
-
- Array.from(this.files).forEach(file=>{
-  if(!file.type.startsWith("image/")) return;
-
-  const reader = new FileReader();
-
-  reader.onload = function(e){
-   const item = document.createElement("div");
-   item.className = "preview-item";
-
-   const img = document.createElement("img");
-   img.src = e.target.result;
-
-   const name = document.createElement("div");
-   name.textContent = file.name;
-
-   item.appendChild(img);
-   item.appendChild(name);
-   preview.appendChild(item);
-  };
-
-  reader.readAsDataURL(file);
- });
+ const newFiles = Array.from(this.files).filter(file => file.type.startsWith("image/"));
+ selectedFiles = [...selectedFiles, ...newFiles];
+ this.value = "";
+ renderPreview();
+ message.textContent = "";
 });
 
+function renderPreview(){
+ preview.innerHTML = "";
+ count.textContent = selectedFiles.length + (selectedFiles.length === 1 ? " image selected" : " images selected");
+
+ selectedFiles.forEach((file,index)=>{
+  const item = document.createElement("div");
+  item.className = "preview-item";
+
+  const img = document.createElement("img");
+  const url = URL.createObjectURL(file);
+  img.src = url;
+  img.onload = () => URL.revokeObjectURL(url);
+
+  const name = document.createElement("div");
+  name.className = "filename";
+  name.textContent = (index+1) + ". " + file.name;
+
+  const actions = document.createElement("div");
+  actions.className = "actions";
+
+  const up = document.createElement("button");
+  up.className = "move-btn";
+  up.textContent = "↑";
+  up.title = "Move up";
+  up.disabled = index === 0;
+  up.onclick = () => moveFile(index,-1);
+
+  const down = document.createElement("button");
+  down.className = "move-btn";
+  down.textContent = "↓";
+  down.title = "Move down";
+  down.disabled = index === selectedFiles.length-1;
+  down.onclick = () => moveFile(index,1);
+
+  const remove = document.createElement("button");
+  remove.className = "remove-btn";
+  remove.textContent = "Remove";
+  remove.onclick = () => removeFile(index);
+
+  actions.append(up,down,remove);
+  item.append(img,name,actions);
+  preview.appendChild(item);
+ });
+}
+
+function moveFile(index,direction){
+ const newIndex = index + direction;
+ if(newIndex < 0 || newIndex >= selectedFiles.length) return;
+
+ [selectedFiles[index],selectedFiles[newIndex]] =
+ [selectedFiles[newIndex],selectedFiles[index]];
+
+ renderPreview();
+}
+
+function removeFile(index){
+ selectedFiles.splice(index,1);
+ renderPreview();
+ message.textContent = "";
+}
+
 async function convertPDF(){
-
- const files = Array.from(imageInput.files);
-
- if(files.length === 0){
+ if(selectedFiles.length === 0){
   alert("Please select at least one image.");
   return;
  }
@@ -198,43 +233,38 @@ async function convertPDF(){
   return;
  }
 
- const button = document.querySelector("button");
- button.disabled = true;
- button.textContent = "Creating PDF...";
+ convertBtn.disabled = true;
+ convertBtn.textContent = "Creating PDF...";
+ message.textContent = "";
 
  try{
-
-  const { jsPDF } = window.jspdf;
+  const {jsPDF} = window.jspdf;
   const pageSize = document.getElementById("pageSize").value;
+  const orientation = document.getElementById("orientation").value;
   const quality = Number(document.getElementById("quality").value);
+  const margin = Number(document.getElementById("margin").value);
 
-  let pdf;
+  const format = pageSize === "fit" ? "a4" : pageSize;
+  const pdf = new jsPDF({
+   orientation:orientation,
+   unit:"mm",
+   format:format
+  });
 
-  if(pageSize === "fit"){
-   pdf = new jsPDF({orientation:"portrait",unit:"mm",format:"a4"});
-  }else{
-   pdf = new jsPDF({
-    orientation:"portrait",
-    unit:"mm",
-    format:pageSize
-   });
-  }
-
-  for(let i=0;i<files.length;i++){
-
-   const file = files[i];
+  for(let i=0;i<selectedFiles.length;i++){
+   const file = selectedFiles[i];
 
    const dataURL = await new Promise((resolve,reject)=>{
     const reader = new FileReader();
-    reader.onload = ()=>resolve(reader.result);
-    reader.onerror = ()=>reject(new Error("Could not read image."));
+    reader.onload = () => resolve(reader.result);
+    reader.onerror = () => reject(new Error("Could not read image."));
     reader.readAsDataURL(file);
    });
 
    const img = await new Promise((resolve,reject)=>{
     const image = new Image();
-    image.onload = ()=>resolve(image);
-    image.onerror = ()=>reject(new Error("Could not load image."));
+    image.onload = () => resolve(image);
+    image.onerror = () => reject(new Error("Could not load image."));
     image.src = dataURL;
    });
 
@@ -243,24 +273,21 @@ async function convertPDF(){
    canvas.height = img.naturalHeight;
 
    const ctx = canvas.getContext("2d");
+   if(!ctx) throw new Error("Image processing is not supported.");
+
    ctx.fillStyle = "#ffffff";
    ctx.fillRect(0,0,canvas.width,canvas.height);
    ctx.drawImage(img,0,0);
 
    const imageData = canvas.toDataURL("image/jpeg",quality);
 
-   if(i>0) pdf.addPage();
+   if(i > 0) pdf.addPage(format,orientation);
 
    const pageWidth = pdf.internal.pageSize.getWidth();
    const pageHeight = pdf.internal.pageSize.getHeight();
 
-   let maxWidth = pageWidth - 20;
-   let maxHeight = pageHeight - 20;
-
-   if(pageSize === "fit"){
-    maxWidth = pageWidth - 20;
-    maxHeight = pageHeight - 20;
-   }
+   let maxWidth = pageWidth - margin*2;
+   let maxHeight = pageHeight - margin*2;
 
    const ratio = Math.min(
     maxWidth / img.naturalWidth,
@@ -277,15 +304,13 @@ async function convertPDF(){
   }
 
   pdf.save("Smart-Business-Hub-Images.pdf");
-
-  alert("Your PDF has been created successfully!");
-
+  message.textContent = "Your PDF has been created successfully!";
  }catch(error){
   console.error(error);
-  alert("Something went wrong. Please try again with different images.");
+  alert("Something went wrong. Try fewer or smaller images.");
  }finally{
-  button.disabled = false;
-  button.textContent = "Convert Images to PDF";
+  convertBtn.disabled = false;
+  convertBtn.textContent = "Create & Download PDF";
  }
 }
 </script>
