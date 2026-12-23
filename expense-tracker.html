@@ -4,93 +4,136 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Business Expense Tracker - Smart Business Hub</title>
-<meta name="description" content="Track daily business expenses, manage spending and download expense reports with this free online expense tracker.">
+<title>Professional Income & Expense Tracker - Smart Business Hub</title>
+<meta name="description" content="Free business income and expense manager. Track income, expenses, monthly balance, categories and download financial reports.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/expense-tracker.html">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#202938}
-header{background:#172554;color:white;padding:24px 15px;text-align:center}
-header h1{margin:0 0 8px;font-size:27px}
-header p{margin:0;color:#dbeafe}
-.container{max-width:950px;margin:25px auto;padding:0 15px}
-.card{background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 3px 14px #0000000c}
-h2{margin-top:0;color:#172554;font-size:21px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172b45}
+header{background:linear-gradient(120deg,#10243a,#1769aa);color:white;padding:25px 15px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{color:#dceafa;margin:9px 0 0}
+nav{background:white;padding:13px;text-align:center;box-shadow:0 2px 10px #0000000c}
+nav a{color:#1769aa;text-decoration:none;font-weight:bold}
+.container{max-width:1100px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:22px;border-radius:14px;margin-bottom:20px;box-shadow:0 4px 18px #0000000b}
+h2{margin:0 0 17px;color:#1769aa;font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 label{display:block;font-weight:bold;font-size:14px;margin-bottom:7px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px;background:white}
-textarea{resize:vertical;min-height:70px}
-.field{margin-bottom:14px}
-button{border:0;padding:12px 17px;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
-.primary{background:#2563eb;color:white}
-.secondary{background:#e2e8f0;color:#172554}
-.danger{background:#fee2e2;color:#b91c1c}
-.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.stat{padding:17px;border-radius:9px;background:#eff6ff}
-.stat small{display:block;color:#475569;margin-bottom:8px}
-.stat strong{font-size:21px;color:#1d4ed8;overflow-wrap:anywhere}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccd5df;border-radius:8px;font-size:15px;background:white}
+textarea{resize:vertical;min-height:75px}
+.field{margin-bottom:13px}
+button{border:0;padding:12px 16px;border-radius:8px;font-size:14px;font-weight:bold;cursor:pointer;margin:4px 3px 4px 0}
+button:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:#1769aa;color:white}
+.green{background:#20a68d;color:white}
+.gray{background:#e8eef5;color:#172b45}
+.red{background:#fee2e2;color:#b91c1c}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.stat{padding:19px;border-radius:11px;background:#eff6ff;min-width:0}
+.stat:nth-child(2){background:#e9f9f2}
+.stat:nth-child(3){background:#fff3ed}
+.stat:nth-child(4){background:#f1edff}
+.stat small{display:block;color:#64748b;margin-bottom:9px;font-weight:bold}
+.stat strong{font-size:21px;overflow-wrap:anywhere;color:#1769aa}
+.stat:nth-child(2) strong{color:#16846f}
+.stat:nth-child(3) strong{color:#d15b36}
+.stat:nth-child(4) strong{color:#7048bd}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:650px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #e2e8f0;font-size:14px}
-th{background:#eff6ff;color:#172554}
+table{width:100%;border-collapse:collapse;min-width:750px}
+th,td{text-align:left;padding:12px;border-bottom:1px solid #e7edf3;font-size:14px}
+th{background:#eff6ff;color:#1769aa}
+.type-income{color:#16846f;font-weight:bold}
+.type-expense{color:#d15b36;font-weight:bold}
+.actions{white-space:nowrap}
+.actions button{padding:7px 10px;font-size:12px}
 .empty{text-align:center;padding:25px;color:#64748b}
-footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
-@media(max-width:600px){
-.grid,.summary{grid-template-columns:1fr}
+.badge{display:inline-block;padding:5px 9px;border-radius:20px;background:#eaf4ff;color:#1769aa;font-size:12px;font-weight:bold}
+.note{background:#eaf4ff;color:#285477;padding:13px;border-radius:9px;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#64748b;font-size:13px}
+@media(max-width:800px){
+.summary{grid-template-columns:repeat(2,1fr)}
+.filters{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:550px){
+.grid,.filters,.summary{grid-template-columns:1fr}
 .card{padding:16px}
 header h1{font-size:23px}
 }
 @media print{
+.no-print,form,.actions,nav{display:none!important}
 body{background:white}
 header{background:white;color:black}
 header p{color:black}
-.no-print,form,.delete-col{display:none!important}
 .card{box-shadow:none;border:1px solid #ddd}
-.container{max-width:100%;margin:10px auto}
+.container{max-width:100%;margin:5px auto}
 }
 </style>
 </head>
 <body>
 
 <header>
-<h1>Business Expense Tracker</h1>
-<p>Manage your daily business expenses easily</p>
+<h1>Smart Business Hub</h1>
+<p>Professional Income & Expense Manager</p>
 </header>
 
-<div class="container">
+<nav><a href="index.html">← Back to Home</a></nav>
 
-<div class="card">
-<h2>Add New Expense</h2>
-<form id="expenseForm">
+<main class="container">
+
+<section class="card">
+<h2>Add Financial Record</h2>
+
+<form id="recordForm">
+<input type="hidden" id="editId">
+
 <div class="grid">
 <div class="field">
-<label for="expenseDate">Expense Date</label>
-<input type="date" id="expenseDate" required>
+<label for="recordType">Record Type</label>
+<select id="recordType" required>
+<option value="Expense">Expense</option>
+<option value="Income">Income</option>
+</select>
 </div>
+
+<div class="field">
+<label for="recordDate">Date</label>
+<input type="date" id="recordDate" required>
+</div>
+
 <div class="field">
 <label for="category">Category</label>
 <select id="category" required>
-<option value="">Select Category</option>
-<option>Rent</option>
-<option>Salary</option>
-<option>Electricity</option>
-<option>Internet</option>
-<option>Transport</option>
-<option>Food</option>
-<option>Office Supplies</option>
-<option>Marketing</option>
-<option>Purchase / Stock</option>
-<option>Maintenance</option>
-<option>Other</option>
+<option value="Sales">Sales</option>
+<option value="Service Income">Service Income</option>
+<option value="Other Income">Other Income</option>
+<option value="Rent">Rent</option>
+<option value="Salary">Salary</option>
+<option value="Electricity">Electricity</option>
+<option value="Internet">Internet</option>
+<option value="Transport">Transport</option>
+<option value="Food">Food</option>
+<option value="Office Supplies">Office Supplies</option>
+<option value="Marketing">Marketing</option>
+<option value="Purchase / Stock">Purchase / Stock</option>
+<option value="Maintenance">Maintenance</option>
+<option value="Other">Other</option>
 </select>
 </div>
+
 <div class="field">
-<label for="description">Expense Description</label>
-<input type="text" id="description" placeholder="e.g. Office electricity bill" required>
+<label for="description">Description</label>
+<input type="text" id="description" placeholder="Enter details" required maxlength="150">
 </div>
+
 <div class="field">
 <label for="amount">Amount</label>
 <input type="number" id="amount" min="0.01" step="0.01" placeholder="Enter amount" required>
 </div>
+
 <div class="field">
 <label for="payment">Payment Method</label>
 <select id="payment">
@@ -102,6 +145,7 @@ header p{color:black}
 <option>Other</option>
 </select>
 </div>
+
 <div class="field">
 <label for="currency">Currency</label>
 <select id="currency">
@@ -113,40 +157,80 @@ header p{color:black}
 </select>
 </div>
 </div>
-<button type="submit" class="primary">+ Add Expense</button>
-<button type="reset" class="secondary">Clear Form</button>
-</form>
-</div>
 
-<div class="card">
-<h2>Expense Summary</h2>
+<button type="submit" class="primary" id="saveBtn">+ Add Record</button>
+<button type="reset" class="gray" onclick="resetForm()">Clear Form</button>
+<button type="button" class="gray" id="cancelEdit" onclick="resetForm()" style="display:none">Cancel Edit</button>
+</form>
+</section>
+
+<section class="card">
+<h2>Financial Overview</h2>
+
 <div class="summary">
+<div class="stat">
+<small>Total Income</small>
+<strong id="totalIncome">PKR 0.00</strong>
+</div>
 <div class="stat">
 <small>Total Expenses</small>
 <strong id="totalExpenses">PKR 0.00</strong>
 </div>
 <div class="stat">
+<small>Net Balance</small>
+<strong id="netBalance">PKR 0.00</strong>
+</div>
+<div class="stat">
 <small>Total Records</small>
 <strong id="totalRecords">0</strong>
 </div>
-<div class="stat">
-<small>This Month</small>
-<strong id="monthlyExpenses">PKR 0.00</strong>
 </div>
-</div>
-</div>
+<p class="note" style="margin-top:15px">Amounts in different currencies are shown separately in the summary. They are not added together without currency conversion.</p>
+</section>
 
-<div class="card">
-<h2>Expense History</h2>
-<div class="grid no-print">
+<section class="card">
+<h2>Monthly Report</h2>
+<div class="grid">
 <div class="field">
-<label for="filterMonth">Filter by Month</label>
+<label for="reportMonth">Select Month</label>
+<input type="month" id="reportMonth">
+</div>
+<div class="field">
+<label>Selected Month Records</label>
+<div class="stat"><strong id="monthRecords">0</strong></div>
+</div>
+</div>
+<div class="summary" style="margin-top:12px">
+<div class="stat"><small>Monthly Income</small><strong id="monthIncome">PKR 0.00</strong></div>
+<div class="stat"><small>Monthly Expenses</small><strong id="monthExpense">PKR 0.00</strong></div>
+<div class="stat"><small>Monthly Balance</small><strong id="monthBalance">PKR 0.00</strong></div>
+<div class="stat"><small>Month</small><strong id="monthName" style="font-size:15px">Current Month</strong></div>
+</div>
+</section>
+
+<section class="card">
+<h2>Financial Records</h2>
+
+<div class="filters no-print">
+<div class="field">
+<label for="filterMonth">Filter Month</label>
 <input type="month" id="filterMonth">
 </div>
 <div class="field">
-<label for="filterCategory">Filter by Category</label>
+<label for="filterType">Record Type</label>
+<select id="filterType">
+<option value="">All Records</option>
+<option value="Income">Income</option>
+<option value="Expense">Expense</option>
+</select>
+</div>
+<div class="field">
+<label for="filterCategory">Category</label>
 <select id="filterCategory">
 <option value="">All Categories</option>
+<option>Sales</option>
+<option>Service Income</option>
+<option>Other Income</option>
 <option>Rent</option>
 <option>Salary</option>
 <option>Electricity</option>
@@ -162,10 +246,16 @@ header p{color:black}
 </div>
 </div>
 
-<div class="no-print">
-<button class="secondary" onclick="clearFilters()">Show All</button>
+<div class="field no-print">
+<label for="searchRecord">Search Records</label>
+<input type="search" id="searchRecord" placeholder="Search description or category...">
+</div>
+
+<div class="no-print" style="margin-bottom:15px">
+<button class="gray" onclick="clearFilters()">Show All</button>
 <button class="primary" onclick="downloadCSV()">Download Excel CSV</button>
-<button class="primary" onclick="window.print()">Print / Save PDF</button>
+<button class="green" onclick="window.print()">Print / Save PDF</button>
+<button class="red" onclick="clearAllRecords()">Delete All Records</button>
 </div>
 
 <div class="table-wrap">
@@ -173,206 +263,300 @@ header p{color:black}
 <thead>
 <tr>
 <th>Date</th>
+<th>Type</th>
 <th>Category</th>
 <th>Description</th>
 <th>Payment</th>
 <th>Amount</th>
-<th class="delete-col">Action</th>
+<th class="actions">Actions</th>
 </tr>
 </thead>
-<tbody id="expenseList"></tbody>
+<tbody id="recordList"></tbody>
 </table>
 </div>
-<p id="emptyMessage" class="empty">No expenses added yet.</p>
-</div>
+<p id="emptyMessage" class="empty">No financial records added yet.</p>
+</section>
 
+<section class="card">
+<h2>Category Summary</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Category</th><th>Record Type</th><th>Total Amount</th><th>Records</th></tr>
+</thead>
+<tbody id="categoryList"></tbody>
+</table>
 </div>
+<p id="categoryEmpty" class="empty">No category data available.</p>
+</section>
 
-<footer>
-© 2026 Smart Business Hub. All Rights Reserved.
-</footer>
+</main>
+
+<footer>© 2026 Smart Business Hub. All Rights Reserved.</footer>
 
 <script>
-const form = document.getElementById("expenseForm");
-const dateInput = document.getElementById("expenseDate");
-const monthFilter = document.getElementById("filterMonth");
-const categoryFilter = document.getElementById("filterCategory");
+const form = document.getElementById("recordForm");
+const dateInput = document.getElementById("recordDate");
 
-let expenses = [];
+let records = [];
 
-try {
-expenses = JSON.parse(localStorage.getItem("sbh_expenses")) || [];
-if (!Array.isArray(expenses)) expenses = [];
-} catch(error) {
-expenses = [];
-}
+try{
+ records = JSON.parse(localStorage.getItem("sbh_financial_records")) || [];
+ if(!Array.isArray(records)) records = [];
+}catch(e){records=[];}
 
 const today = new Date();
-dateInput.value = today.getFullYear() + "-" +
-String(today.getMonth()+1).padStart(2,"0") + "-" +
-String(today.getDate()).padStart(2,"0");
+const todayString = today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
+const currentMonth = todayString.slice(0,7);
 
-function saveExpenses(){
-localStorage.setItem("sbh_expenses",JSON.stringify(expenses));
+dateInput.value = todayString;
+document.getElementById("reportMonth").value = currentMonth;
+
+function saveRecords(){
+ localStorage.setItem("sbh_financial_records",JSON.stringify(records));
 }
 
 function money(amount,currency){
-return new Intl.NumberFormat("en-US",{
-style:"currency",
-currency:currency
-}).format(amount);
+ try{
+  return new Intl.NumberFormat("en-US",{style:"currency",currency:currency}).format(amount);
+ }catch(e){
+  return currency+" "+Number(amount).toFixed(2);
+ }
 }
 
-function escapeHTML(value){
-return String(value).replace(/[&<>"']/g,function(char){
-return {
-"&":"&amp;",
-"<":"&lt;",
-">":"&gt;",
-'"':"&quot;",
-"'":"&#039;"
-}[char];
-});
+function safe(value){
+ return String(value ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+ }[c]));
+}
+
+function getTotals(items,type){
+ const result={};
+ items.filter(x=>x.type===type).forEach(x=>{
+  result[x.currency]=(result[x.currency]||0)+Number(x.amount);
+ });
+ return result;
+}
+
+function formatTotals(totals){
+ const keys=Object.keys(totals);
+ if(!keys.length) return "PKR 0.00";
+ return keys.map(k=>money(totals[k],k)).join(" | ");
 }
 
 form.addEventListener("submit",function(e){
-e.preventDefault();
+ e.preventDefault();
 
-const expense = {
-id: Date.now().toString() + Math.random().toString(16).slice(2),
-date: dateInput.value,
-category: document.getElementById("category").value,
-description: document.getElementById("description").value.trim(),
-amount: Number(document.getElementById("amount").value),
-payment: document.getElementById("payment").value,
-currency: document.getElementById("currency").value
-};
+ const editId=document.getElementById("editId").value;
+ const record={
+  id:editId || Date.now().toString()+Math.random().toString(16).slice(2),
+  type:document.getElementById("recordType").value,
+  date:dateInput.value,
+  category:document.getElementById("category").value,
+  description:document.getElementById("description").value.trim(),
+  amount:Number(document.getElementById("amount").value),
+  payment:document.getElementById("payment").value,
+  currency:document.getElementById("currency").value
+ };
 
-if(!expense.date || !expense.category || !expense.description ||
-!Number.isFinite(expense.amount) || expense.amount <= 0){
-alert("Please enter valid expense details.");
-return;
-}
+ if(!record.date || !record.description || !Number.isFinite(record.amount) || record.amount<=0){
+  alert("Please enter valid record details.");
+  return;
+ }
 
-expenses.push(expense);
-saveExpenses();
-form.reset();
+ if(editId){
+  records=records.map(x=>x.id===editId?record:x);
+ }else{
+  records.push(record);
+ }
 
-dateInput.value = today.getFullYear() + "-" +
-String(today.getMonth()+1).padStart(2,"0") + "-" +
-String(today.getDate()).padStart(2,"0");
-
-render();
+ saveRecords();
+ resetForm();
+ render();
 });
 
-function deleteExpense(id){
-if(!confirm("Are you sure you want to delete this expense?")) return;
-expenses = expenses.filter(item => item.id !== id);
-saveExpenses();
-render();
+function resetForm(){
+ form.reset();
+ document.getElementById("editId").value="";
+ dateInput.value=todayString;
+ document.getElementById("saveBtn").textContent="+ Add Record";
+ document.getElementById("cancelEdit").style.display="none";
+}
+
+function editRecord(id){
+ const item=records.find(x=>x.id===id);
+ if(!item)return;
+
+ document.getElementById("editId").value=item.id;
+ document.getElementById("recordType").value=item.type;
+ dateInput.value=item.date;
+ document.getElementById("category").value=item.category;
+ document.getElementById("description").value=item.description;
+ document.getElementById("amount").value=item.amount;
+ document.getElementById("payment").value=item.payment;
+ document.getElementById("currency").value=item.currency;
+
+ document.getElementById("saveBtn").textContent="Save Changes";
+ document.getElementById("cancelEdit").style.display="inline-block";
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function deleteRecord(id){
+ if(!confirm("Delete this financial record?"))return;
+ records=records.filter(x=>x.id!==id);
+ saveRecords();
+ render();
+}
+
+function clearAllRecords(){
+ if(!records.length){
+  alert("There are no records to delete.");
+  return;
+ }
+ if(!confirm("Are you sure? This will permanently delete all records stored in this browser."))return;
+ records=[];
+ saveRecords();
+ resetForm();
+ render();
+}
+
+function getFiltered(){
+ const month=document.getElementById("filterMonth").value;
+ const type=document.getElementById("filterType").value;
+ const category=document.getElementById("filterCategory").value;
+ const search=document.getElementById("searchRecord").value.toLowerCase().trim();
+
+ return records.filter(x=>
+  (!month||x.date.startsWith(month)) &&
+  (!type||x.type===type) &&
+  (!category||x.category===category) &&
+  (!search||(x.description+" "+x.category+" "+x.payment).toLowerCase().includes(search))
+ );
 }
 
 function clearFilters(){
-monthFilter.value = "";
-categoryFilter.value = "";
-render();
-}
-
-function getFilteredExpenses(){
-return expenses.filter(item=>{
-const monthMatch = !monthFilter.value ||
-item.date.startsWith(monthFilter.value);
-const categoryMatch = !categoryFilter.value ||
-item.category === categoryFilter.value;
-return monthMatch && categoryMatch;
-});
+ document.getElementById("filterMonth").value="";
+ document.getElementById("filterType").value="";
+ document.getElementById("filterCategory").value="";
+ document.getElementById("searchRecord").value="";
+ render();
 }
 
 function render(){
-const filtered = getFilteredExpenses();
-const tbody = document.getElementById("expenseList");
-tbody.innerHTML = "";
+ const filtered=getFiltered().sort((a,b)=>b.date.localeCompare(a.date));
+ const tbody=document.getElementById("recordList");
+ tbody.innerHTML="";
 
-filtered.sort((a,b)=>b.date.localeCompare(a.date));
+ filtered.forEach(x=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML=`
+   <td>${safe(x.date)}</td>
+   <td class="${x.type==="Income"?"type-income":"type-expense"}">${safe(x.type)}</td>
+   <td>${safe(x.category)}</td>
+   <td>${safe(x.description)}</td>
+   <td>${safe(x.payment)}</td>
+   <td>${safe(money(x.amount,x.currency))}</td>
+   <td class="actions">
+    <button class="primary" onclick="editRecord('${safe(x.id)}')">Edit</button>
+    <button class="red" onclick="deleteRecord('${safe(x.id)}')">Delete</button>
+   </td>`;
+  tbody.appendChild(tr);
+ });
 
-filtered.forEach(item=>{
-const tr = document.createElement("tr");
-tr.innerHTML = `
-<td>${escapeHTML(item.date)}</td>
-<td>${escapeHTML(item.category)}</td>
-<td>${escapeHTML(item.description)}</td>
-<td>${escapeHTML(item.payment)}</td>
-<td>${escapeHTML(money(item.amount,item.currency))}</td>
-<td class="delete-col">
-<button class="danger" onclick="deleteExpense('${item.id}')">Delete</button>
-</td>
-`;
-tbody.appendChild(tr);
-});
+ document.getElementById("emptyMessage").style.display=filtered.length?"none":"block";
 
-document.getElementById("emptyMessage").style.display =
-filtered.length ? "none" : "block";
+ const income=getTotals(records,"Income");
+ const expense=getTotals(records,"Expense");
+ const balance={};
 
-const total = filtered.reduce((sum,item)=>sum+item.amount,0);
-const currencies = [...new Set(filtered.map(item=>item.currency))];
+ new Set([...Object.keys(income),...Object.keys(expense)]).forEach(currency=>{
+  balance[currency]=(income[currency]||0)-(expense[currency]||0);
+ });
 
-document.getElementById("totalExpenses").textContent =
-currencies.length === 0 ? "PKR 0.00" :
-currencies.length === 1 ? money(total,currencies[0]) :
-"Multiple currencies";
+ document.getElementById("totalIncome").textContent=formatTotals(income);
+ document.getElementById("totalExpenses").textContent=formatTotals(expense);
+ document.getElementById("netBalance").textContent=formatTotals(balance);
+ document.getElementById("totalRecords").textContent=records.length;
 
-document.getElementById("totalRecords").textContent = filtered.length;
+ renderMonthly();
+ renderCategories();
+}
 
-const currentMonth = today.getFullYear() + "-" +
-String(today.getMonth()+1).padStart(2,"0");
+function renderMonthly(){
+ const month=document.getElementById("reportMonth").value||currentMonth;
+ const items=records.filter(x=>x.date.startsWith(month));
+ const income=getTotals(items,"Income");
+ const expense=getTotals(items,"Expense");
+ const balance={};
 
-const monthly = expenses.filter(item=>item.date.startsWith(currentMonth));
-const monthlyCurrencies = [...new Set(monthly.map(item=>item.currency))];
-const monthlyTotal = monthly.reduce((sum,item)=>sum+item.amount,0);
+ new Set([...Object.keys(income),...Object.keys(expense)]).forEach(currency=>{
+  balance[currency]=(income[currency]||0)-(expense[currency]||0);
+ });
 
-document.getElementById("monthlyExpenses").textContent =
-monthlyCurrencies.length === 0 ? "PKR 0.00" :
-monthlyCurrencies.length === 1 ? money(monthlyTotal,monthlyCurrencies[0]) :
-"Multiple currencies";
+ document.getElementById("monthIncome").textContent=formatTotals(income);
+ document.getElementById("monthExpense").textContent=formatTotals(expense);
+ document.getElementById("monthBalance").textContent=formatTotals(balance);
+ document.getElementById("monthRecords").textContent=items.length;
+
+ const parts=month.split("-");
+ const date=new Date(Number(parts[0]),Number(parts[1])-1,1);
+ document.getElementById("monthName").textContent=
+ date.toLocaleDateString("en-US",{month:"short",year:"numeric"});
+}
+
+function renderCategories(){
+ const tbody=document.getElementById("categoryList");
+ tbody.innerHTML="";
+ const groups={};
+
+ records.forEach(x=>{
+  const key=x.category+"|"+x.type+"|"+x.currency;
+  if(!groups[key])groups[key]={category:x.category,type:x.type,currency:x.currency,total:0,count:0};
+  groups[key].total+=Number(x.amount);
+  groups[key].count++;
+ });
+
+ Object.values(groups).sort((a,b)=>a.category.localeCompare(b.category)).forEach(g=>{
+  const tr=document.createElement("tr");
+  tr.innerHTML=`
+   <td>${safe(g.category)}</td>
+   <td>${safe(g.type)}</td>
+   <td>${safe(money(g.total,g.currency))}</td>
+   <td>${g.count}</td>`;
+  tbody.appendChild(tr);
+ });
+
+ document.getElementById("categoryEmpty").style.display=Object.keys(groups).length?"none":"block";
 }
 
 function downloadCSV(){
-const data = getFilteredExpenses();
-if(!data.length){
-alert("No expenses available to download.");
-return;
+ const data=getFiltered();
+ if(!data.length){
+  alert("No records available to download.");
+  return;
+ }
+
+ const rows=[
+  ["Date","Type","Category","Description","Payment Method","Amount","Currency"],
+  ...data.map(x=>[x.date,x.type,x.category,x.description,x.payment,x.amount,x.currency])
+ ];
+
+ const csv=rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\r\n");
+ const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const link=document.createElement("a");
+ link.href=url;
+ link.download="Smart-Business-Hub-Financial-Report.csv";
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-const rows = [
-["Date","Category","Description","Payment Method","Amount","Currency"],
-...data.map(item=>[
-item.date,item.category,item.description,item.payment,
-item.amount,item.currency
-])
-];
-
-const csv = rows.map(row=>row.map(value=>
-'"'+String(value).replace(/"/g,'""')+'"'
-).join(",")).join("\n");
-
-const blob = new Blob(["\uFEFF"+csv],{
-type:"text/csv;charset=utf-8;"
+["filterMonth","filterType","filterCategory","searchRecord"].forEach(id=>{
+ document.getElementById(id).addEventListener("input",render);
 });
-
-const url = URL.createObjectURL(blob);
-const link = document.createElement("a");
-link.href = url;
-link.download = "business-expenses.csv";
-link.click();
-URL.revokeObjectURL(url);
-}
-
-monthFilter.addEventListener("change",render);
-categoryFilter.addEventListener("change",render);
+document.getElementById("reportMonth").addEventListener("change",renderMonthly);
 
 render();
 </script>
-
 </body>
 </html>
-
