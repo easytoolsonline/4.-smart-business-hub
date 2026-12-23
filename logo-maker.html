@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Professional Logo Maker - Smart Business Hub</title>
-<meta name="description" content="Create professional business logos online for free. Customize symbols, fonts, colors, layouts and download high-quality PNG or SVG logos.">
+<meta name="description" content="Upload and customize your Canva logos online. Move, resize, add text, change backgrounds and download professional logos for free.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/logo-maker.html">
 
@@ -25,14 +25,10 @@ header{
 }
 header h1{margin:0;font-size:27px}
 header p{color:#cbd9e8;margin:9px 0 0}
-.container{
- max-width:1100px;
- margin:25px auto;
- padding:15px;
-}
+.container{max-width:1150px;margin:25px auto;padding:15px}
 .main{
  display:grid;
- grid-template-columns:350px 1fr;
+ grid-template-columns:340px 1fr;
  gap:20px;
  align-items:start;
 }
@@ -58,11 +54,8 @@ input,select{
  font-size:14px;
  background:white;
 }
-input[type=color]{
- height:43px;
- padding:4px;
- cursor:pointer;
-}
+input[type=color]{height:43px;padding:4px}
+input[type=range]{padding:0}
 button{
  border:0;
  border-radius:8px;
@@ -72,62 +65,15 @@ button{
  cursor:pointer;
 }
 button:disabled{opacity:.5;cursor:not-allowed}
-.primary{
- background:#1769aa;
- color:white;
- width:100%;
- margin-top:14px;
-}
-.primary:hover{background:#12558b}
-.green{
- background:#159b80;
- color:white;
- width:100%;
- margin-top:10px;
-}
-.dark{
- background:#10243a;
- color:white;
- width:100%;
- margin-top:10px;
-}
-.symbols{
- display:grid;
- grid-template-columns:repeat(4,1fr);
- gap:8px;
-}
-.symbol{
- border:1px solid #dce3eb;
- background:#f7f9fc;
- min-height:60px;
- font-size:25px;
- color:#1769aa;
-}
-.symbol.active{
- border:2px solid #1769aa;
- background:#eaf4ff;
-}
-.palettes{
- display:grid;
- grid-template-columns:repeat(5,1fr);
- gap:8px;
- margin-top:8px;
-}
-.palette{
- height:32px;
- border:2px solid white;
- outline:1px solid #ddd;
- border-radius:6px;
- cursor:pointer;
-}
+.primary{background:#1769aa;color:white;width:100%;margin-top:12px}
+.green{background:#159b80;color:white;width:100%;margin-top:10px}
+.dark{background:#10243a;color:white;width:100%;margin-top:10px}
+.danger{background:#b83232;color:white;width:100%;margin-top:10px}
 .preview-area{
- min-height:390px;
- border:1px solid #e0e6ee;
+ width:100%;
+ overflow:hidden;
+ border:1px solid #dce3eb;
  border-radius:12px;
- display:flex;
- justify-content:center;
- align-items:center;
- padding:20px;
  background-color:#fff;
  background-image:
  linear-gradient(45deg,#eee 25%,transparent 25%),
@@ -137,34 +83,28 @@ button:disabled{opacity:.5;cursor:not-allowed}
  background-size:20px 20px;
  background-position:0 0,0 10px,10px -10px,-10px 0;
 }
-#logoPreview{
- width:100%;
- max-width:650px;
- height:auto;
+canvas{
  display:block;
+ width:100%;
+ height:auto;
+ touch-action:none;
+ cursor:grab;
 }
-.small{
- font-size:12px;
- color:#718096;
+canvas:active{cursor:grabbing}
+.small{font-size:12px;color:#718096;line-height:1.6}
+.info{
+ background:#eaf4ff;
+ padding:12px;
+ border-radius:8px;
+ color:#285477;
+ font-size:13px;
  line-height:1.6;
+ margin-top:12px;
 }
-.download-row{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:10px;
-}
-.feature-list{
- line-height:1.9;
- font-size:14px;
-}
-footer{
- text-align:center;
- padding:25px;
- color:#64748b;
-}
+.download-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+footer{text-align:center;padding:25px;color:#64748b}
 @media(max-width:750px){
  .main{grid-template-columns:1fr}
- .preview-area{min-height:280px}
 }
 </style>
 </head>
@@ -173,122 +113,100 @@ footer{
 
 <header>
 <h1>Smart Business Hub</h1>
-<p>Professional Logo Maker</p>
+<p>Professional Logo Maker & Editor</p>
 </header>
 
 <div class="container">
-
 <div class="main">
 
 <div>
 
 <div class="card">
-<h2>1. Business Details</h2>
+<h2>1. Upload Your Canva Logo</h2>
 
-<label>Business / Brand Name</label>
-<input id="brand" maxlength="24" value="NOVA STUDIO" placeholder="Enter business name">
+<label>Select Logo Image</label>
+<input type="file" id="upload" accept="image/png,image/jpeg,image/webp">
 
-<label>Tagline / Slogan</label>
-<input id="tagline" maxlength="45" value="CREATIVE IDEAS" placeholder="Your brand tagline">
+<p class="small">Canva se PNG, JPG ya WebP download karke yahan upload karein.</p>
 
-<label>Short Initials (Optional)</label>
-<input id="initials" maxlength="4" placeholder="Example: NS">
+<button class="danger" id="removeImage">Remove Uploaded Logo</button>
 
-<label>Logo Style</label>
-<select id="style">
-<option value="modern">Modern Professional</option>
-<option value="minimal">Minimal Luxury</option>
-<option value="bold">Bold Business</option>
-<option value="elegant">Elegant Premium</option>
-<option value="tech">Technology</option>
-<option value="creative">Creative Brand</option>
-</select>
-
-<label>Logo Layout</label>
-<select id="layout">
-<option value="horizontal">Icon + Text (Horizontal)</option>
-<option value="vertical">Icon Above Text</option>
-<option value="icon">Icon Only</option>
-<option value="text">Text Only</option>
-</select>
+<div class="info">
+Uploaded logo ko preview par mouse se drag karke move karein. Neeche right corner ke handle ko drag karke size change karein.
+</div>
 </div>
 
 <div class="card">
-<h2>2. Choose Your Symbol</h2>
-<div class="symbols" id="symbols">
-<button class="symbol active" data-icon="crown">♛</button>
-<button class="symbol" data-icon="leaf">❧</button>
-<button class="symbol" data-icon="bolt">ϟ</button>
-<button class="symbol" data-icon="diamond">◇</button>
-<button class="symbol" data-icon="flower">✿</button>
-<button class="symbol" data-icon="orbit">◎</button>
-<button class="symbol" data-icon="building">▥</button>
-<button class="symbol" data-icon="star">✦</button>
-</div>
+<h2>2. Logo Position & Size</h2>
 
-<label>Icon Shape</label>
-<select id="shape">
-<option value="none">No Shape</option>
-<option value="circle">Circle</option>
-<option value="square">Rounded Square</option>
-<option value="shield">Shield</option>
-</select>
+<label>Logo Size</label>
+<input type="range" id="logoSize" min="10" max="180" value="100">
+
+<label>Move Left / Right</label>
+<input type="range" id="moveX" min="-450" max="450" value="0">
+
+<label>Move Up / Down</label>
+<input type="range" id="moveY" min="-300" max="300" value="0">
+
+<button class="dark" id="centerLogo">Center Logo</button>
 </div>
 
 <div class="card">
-<h2>3. Brand Colors</h2>
+<h2>3. Add Business Text</h2>
 
-<label>Choose a Color Theme</label>
-<div class="palettes">
-<button class="palette" style="background:linear-gradient(90deg,#10243a 50%,#20b8a6 50%)" data-c1="#10243a" data-c2="#20b8a6"></button>
-<button class="palette" style="background:linear-gradient(90deg,#111 50%,#d4af37 50%)" data-c1="#111111" data-c2="#d4af37"></button>
-<button class="palette" style="background:linear-gradient(90deg,#183c76 50%,#62a8ff 50%)" data-c1="#183c76" data-c2="#62a8ff"></button>
-<button class="palette" style="background:linear-gradient(90deg,#502052 50%,#e5a4d4 50%)" data-c1="#502052" data-c2="#e5a4d4"></button>
-<button class="palette" style="background:linear-gradient(90deg,#155b42 50%,#b5d99c 50%)" data-c1="#155b42" data-c2="#b5d99c"></button>
-</div>
+<label>Business Name</label>
+<input id="brand" maxlength="35" placeholder="Enter Business Name">
 
-<label>Primary Color</label>
-<input type="color" id="color1" value="#10243a">
+<label>Tagline</label>
+<input id="tagline" maxlength="55" placeholder="Enter Your Tagline">
 
-<label>Secondary Color</label>
-<input type="color" id="color2" value="#20b8a6">
-
-<label>Text Color</label>
-<input type="color" id="textColor" value="#10243a">
-
-<label>Background</label>
-<select id="background">
-<option value="transparent">Transparent</option>
-<option value="#ffffff">White</option>
-<option value="#10243a">Dark Navy</option>
-<option value="#f1f5f9">Light Grey</option>
+<label>Text Position</label>
+<select id="textPosition">
+<option value="bottom">Below Logo</option>
+<option value="top">Above Logo</option>
+<option value="center">Center</option>
 </select>
-</div>
-
-<div class="card">
-<h2>4. Typography</h2>
 
 <label>Font Style</label>
 <select id="font">
 <option value="Arial">Modern Sans</option>
 <option value="Georgia">Classic Serif</option>
-<option value="Verdana">Clean Professional</option>
-<option value="Trebuchet MS">Creative Modern</option>
+<option value="Verdana">Professional</option>
+<option value="Trebuchet MS">Creative</option>
 <option value="Times New Roman">Luxury Serif</option>
 </select>
 
-<label>Font Weight</label>
-<select id="weight">
-<option value="700">Bold</option>
-<option value="400">Regular</option>
-<option value="900">Extra Bold</option>
+<label>Text Size</label>
+<input type="range" id="textSize" min="15" max="90" value="45">
+
+<label>Text Color</label>
+<input type="color" id="textColor" value="#ffffff">
+</div>
+
+<div class="card">
+<h2>4. Background & Design</h2>
+
+<label>Background Color</label>
+<input type="color" id="backgroundColor" value="#101010">
+
+<label>Background Style</label>
+<select id="backgroundStyle">
+<option value="solid">Solid Color</option>
+<option value="gradient">Premium Gradient</option>
+<option value="transparent">Transparent</option>
 </select>
 
-<label>Letter Spacing</label>
-<select id="spacing">
-<option value="1">Normal</option>
-<option value="2">Wide</option>
-<option value="4">Extra Wide</option>
+<label>Border Color</label>
+<input type="color" id="borderColor" value="#d4af37">
+
+<label>Border Thickness</label>
+<input type="range" id="borderSize" min="0" max="20" value="0">
+
+<label>Canvas Shape</label>
+<select id="canvasShape">
+<option value="square">Square</option>
+<option value="landscape">Landscape</option>
+<option value="portrait">Portrait</option>
 </select>
 </div>
 
@@ -297,36 +215,43 @@ footer{
 <div>
 
 <div class="card">
-<h2>Live Logo Preview</h2>
-<p class="small">Your professional logo will update automatically as you change settings.</p>
+<h2>Live Logo Editor</h2>
+<p class="small">Drag your uploaded logo on the canvas. Use the bottom-right handle to resize it.</p>
 
-<div class="preview-area" id="previewArea">
-<svg id="logoPreview" viewBox="0 0 700 350" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="preview-area">
+<canvas id="canvas" width="1000" height="1000"></canvas>
 </div>
 
 <div class="download-row">
-<button class="primary" id="pngBtn">Download PNG</button>
-<button class="green" id="svgBtn">Download SVG</button>
+<button class="primary" id="downloadPNG">Download PNG</button>
+<button class="green" id="downloadJPG">Download JPG</button>
 </div>
 
-<button class="dark" id="resetBtn">Reset Design</button>
-<p class="small">PNG is suitable for social media and websites. SVG is a scalable vector file suitable for professional design workflows.</p>
-</div>
-
-<div class="card">
-<h2>Professional Logo Tips</h2>
-<ul class="feature-list">
-<li>Keep your business name short and clear.</li>
-<li>Choose colors that match your brand.</li>
-<li>Use simple symbols for a memorable logo.</li>
-<li>Use transparent backgrounds for flexible use.</li>
-<li>Download SVG for scalable artwork.</li>
-</ul>
+<button class="dark" id="downloadSVG">Download SVG</button>
+<button class="dark" id="reset">Reset Design</button>
 </div>
 
 <div class="card">
-<h2>Free Logo Design</h2>
-<p class="small">Create your own business logo without registration. Your design is generated in your browser.</p>
+<h2>How to Edit a Canva Logo</h2>
+<ol class="small" style="line-height:2">
+<li>Open Canva and download your logo as PNG or JPG.</li>
+<li>Upload the downloaded image above.</li>
+<li>Drag it to your preferred position.</li>
+<li>Resize it using the size slider or corner handle.</li>
+<li>Add a new business name or tagline if required.</li>
+<li>Change background, border and text colors.</li>
+<li>Download your finished design.</li>
+</ol>
+</div>
+
+<div class="card">
+<h2>Important Information</h2>
+<p class="small">
+This editor works with image files. If a Canva logo is downloaded as PNG or JPG, its original text and symbols are usually combined into one image. You can move and resize the complete image, but cannot independently change its original letters or symbols here.
+</p>
+<p class="small">
+Your uploaded image is processed in your browser and is not uploaded to our server.
+</p>
 </div>
 
 </div>
@@ -338,259 +263,401 @@ footer{
 </footer>
 
 <script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+let logo = null;
+let logoX = 250;
+let logoY = 180;
+let logoW = 500;
+let logoH = 500;
+let dragging = false;
+let resizing = false;
+let pointerStartX = 0;
+let pointerStartY = 0;
+let originalW = 0;
+let originalH = 0;
+let originalX = 0;
+let originalY = 0;
+
 const $ = id => document.getElementById(id);
 
-const fields = [
-"brand","tagline","initials","style","layout","shape",
-"color1","color2","textColor","background","font","weight","spacing"
-];
+function setCanvasShape(){
+ const shape = $("canvasShape").value;
 
-let selectedIcon = "crown";
+ if(shape==="square"){
+  canvas.width=1000;
+  canvas.height=1000;
+ }else if(shape==="landscape"){
+  canvas.width=1400;
+  canvas.height=900;
+ }else{
+  canvas.width=900;
+  canvas.height=1200;
+ }
 
-const iconPaths = {
-crown:'<path d="M12 18H88L82 44H18Z"/><path d="M18 44L10 20L34 35L50 8L66 35L90 20L82 44"/><path d="M25 56H75"/>',
-leaf:'<path d="M15 80C20 30 55 10 88 12C88 55 60 90 15 80Z"/><path d="M18 80C38 58 55 42 82 18"/>',
-bolt:'<path d="M55 5L20 52H46L35 95L82 38H55Z"/>',
-diamond:'<path d="M50 5L92 50L50 95L8 50Z"/><path d="M8 50H92M30 27L50 95L70 27"/>',
-flower:'<circle cx="50" cy="50" r="12"/><circle cx="50" cy="22" r="15"/><circle cx="78" cy="50" r="15"/><circle cx="50" cy="78" r="15"/><circle cx="22" cy="50" r="15"/>',
-orbit:'<circle cx="50" cy="50" r="12"/><ellipse cx="50" cy="50" rx="43" ry="19" transform="rotate(-35 50 50)"/><circle cx="83" cy="24" r="5"/>',
-building:'<path d="M12 90V35L50 10L88 35V90Z"/><path d="M35 90V65H65V90M30 42H38M62 42H70M30 54H38M62 54H70"/>',
-star:'<path d="M50 5L62 36L95 38L70 59L78 92L50 74L22 92L30 59L5 38L38 36Z"/>'
-};
-
-function esc(str){
- return String(str).replace(/[&<>"']/g, c=>({
- "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"
- }[c]));
+ logoX=(canvas.width-logoW)/2;
+ logoY=(canvas.height-logoH)/2;
+ draw();
 }
 
-function updateLogo(){
+function drawBackground(){
+ const style=$("backgroundStyle").value;
+ const color=$("backgroundColor").value;
 
- const brand = $("brand").value.trim() || "YOUR BRAND";
- const tagline = $("tagline").value.trim();
- const initials = $("initials").value.trim();
- const layout = $("layout").value;
- const shape = $("shape").value;
- const style = $("style").value;
- const c1 = $("color1").value;
- const c2 = $("color2").value;
- const tc = $("textColor").value;
- const font = esc($("font").value);
- const weight = $("weight").value;
- const spacing = $("spacing").value;
+ if(style==="transparent"){
+  return;
+ }
 
- let icon = iconPaths[selectedIcon];
- let symbol = "";
+ if(style==="gradient"){
+  const gradient=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+  gradient.addColorStop(0,color);
+  gradient.addColorStop(1,"#253c59");
+  ctx.fillStyle=gradient;
+ }else{
+  ctx.fillStyle=color;
+ }
 
- if(layout !== "text"){
-  let shapeSVG = "";
+ ctx.fillRect(0,0,canvas.width,canvas.height);
+}
 
-  if(shape==="circle"){
-   shapeSVG = `<circle cx="50" cy="50" r="46" fill="${c1}"/>`;
-  }else if(shape==="square"){
-   shapeSVG = `<rect x="5" y="5" width="90" height="90" rx="18" fill="${c1}"/>`;
-  }else if(shape==="shield"){
-   shapeSVG = `<path d="M50 4L91 20V55Q87 79 50 96Q13 79 9 55V20Z" fill="${c1}"/>`;
+function draw(){
+ ctx.clearRect(0,0,canvas.width,canvas.height);
+ drawBackground();
+
+ const borderSize=Number($("borderSize").value);
+
+ if(borderSize>0){
+  ctx.strokeStyle=$("borderColor").value;
+  ctx.lineWidth=borderSize;
+  ctx.strokeRect(
+   borderSize/2,
+   borderSize/2,
+   canvas.width-borderSize,
+   canvas.height-borderSize
+  );
+ }
+
+ if(logo){
+  ctx.drawImage(logo,logoX,logoY,logoW,logoH);
+ }
+
+ const brand=$("brand").value.trim();
+ const tagline=$("tagline").value.trim();
+ const position=$("textPosition").value;
+ const font=$("font").value;
+ const size=Number($("textSize").value);
+ const textColor=$("textColor").value;
+
+ if(brand || tagline){
+  ctx.textAlign="center";
+  ctx.fillStyle=textColor;
+  ctx.font="bold "+size+"px "+font;
+
+  let centerX=canvas.width/2;
+  let centerY=canvas.height/2;
+
+  if(position==="bottom"){
+   centerY=logo ? Math.min(canvas.height-100,logoY+logoH+size+30) : canvas.height/2;
+  }else if(position==="top"){
+   centerY=logo ? Math.max(size+30,logoY-size-30) : canvas.height/2;
   }
 
-  let iconColor = shape==="none" ? c1 : "#ffffff";
-  if(style==="elegant") iconColor = shape==="none" ? c2 : "#ffffff";
+  if(brand){
+   ctx.fillText(brand,centerX,centerY);
+  }
 
-  const inner = initials
-   ? `<text x="50" y="59" text-anchor="middle" font-size="29" font-weight="bold" fill="${shape==="none"?c1:"#ffffff"}" font-family="${font}">${esc(initials)}</text>`
-   : `<g fill="none" stroke="${iconColor}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${icon}</g>`;
-
-  symbol = `<g transform="translate(0 0)">${shapeSVG}${inner}</g>`;
+  if(tagline){
+   ctx.font="normal "+Math.max(16,size*0.42)+"px "+font;
+   ctx.fillText(tagline,centerX,centerY+Math.max(25,size*0.65));
+  }
  }
 
- let textSVG = "";
- let nameColor = tc;
+ if(logo){
+  ctx.strokeStyle="#20b8a6";
+  ctx.lineWidth=3;
+  ctx.setLineDash([10,8]);
+  ctx.strokeRect(logoX,logoY,logoW,logoH);
+  ctx.setLineDash([]);
 
- if(style==="bold") nameColor = c1;
- if(style==="elegant") nameColor = c1;
-
- if(layout==="horizontal"){
-  textSVG = `
-  <g transform="translate(135 0)">
-   <text x="0" y="49" font-family="${font}" font-size="39" font-weight="${weight}" letter-spacing="${spacing}" fill="${nameColor}">${esc(brand)}</text>
-   <rect x="0" y="65" width="45" height="4" rx="2" fill="${c2}"/>
-   <text x="0" y="94" font-family="${font}" font-size="16" letter-spacing="3" fill="${c1}">${esc(tagline)}</text>
-  </g>`;
- }else if(layout==="vertical"){
-  textSVG = `
-  <g transform="translate(0 140)">
-   <text x="350" y="50" text-anchor="middle" font-family="${font}" font-size="39" font-weight="${weight}" letter-spacing="${spacing}" fill="${nameColor}">${esc(brand)}</text>
-   <rect x="320" y="66" width="60" height="4" rx="2" fill="${c2}"/>
-   <text x="350" y="96" text-anchor="middle" font-family="${font}" font-size="16" letter-spacing="3" fill="${c1}">${esc(tagline)}</text>
-  </g>`;
- }else if(layout==="text"){
-  textSVG = `
-  <g transform="translate(0 0)">
-   <text x="350" y="160" text-anchor="middle" font-family="${font}" font-size="48" font-weight="${weight}" letter-spacing="${spacing}" fill="${nameColor}">${esc(brand)}</text>
-   <rect x="320" y="179" width="60" height="4" rx="2" fill="${c2}"/>
-   <text x="350" y="212" text-anchor="middle" font-family="${font}" font-size="17" letter-spacing="3" fill="${c1}">${esc(tagline)}</text>
-  </g>`;
+  ctx.fillStyle="#20b8a6";
+  ctx.fillRect(logoX+logoW-18,logoY+logoH-18,24,24);
  }
-
- let iconSVG = "";
-
- if(layout==="horizontal"){
-  iconSVG = `<g transform="translate(30 0) scale(1)">${symbol}</g>`;
- }else if(layout==="vertical"){
-  iconSVG = `<g transform="translate(300 12)">${symbol}</g>`;
- }else if(layout==="icon"){
-  iconSVG = `<g transform="translate(300 125) scale(1)">${symbol}</g>`;
- }
-
- let svg = "";
-
- if(layout==="horizontal"){
-  svg = `<svg id="logoPreview" viewBox="0 0 700 130" xmlns="http://www.w3.org/2000/svg">${iconSVG}${textSVG}</svg>`;
- }else if(layout==="vertical"){
-  svg = `<svg id="logoPreview" viewBox="0 0 700 270" xmlns="http://www.w3.org/2000/svg">${iconSVG}${textSVG}</svg>`;
- }else if(layout==="icon"){
-  svg = `<svg id="logoPreview" viewBox="0 0 700 350" xmlns="http://www.w3.org/2000/svg">${iconSVG}</svg>`;
- }else{
-  svg = `<svg id="logoPreview" viewBox="0 0 700 350" xmlns="http://www.w3.org/2000/svg">${textSVG}</svg>`;
- }
-
- $("previewArea").style.background = $("background").value==="transparent"
-  ? "repeating-conic-gradient(#eeeeee 0% 25%, white 0% 50%) 50% / 20px 20px"
-  : $("background").value;
-
- $("logoPreview").outerHTML = svg;
 }
 
-fields.forEach(id=>{
- $(id).addEventListener("input",updateLogo);
- $(id).addEventListener("change",updateLogo);
-});
+$("upload").addEventListener("change",function(){
+ const file=this.files[0];
 
-document.querySelectorAll(".symbol").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".symbol").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  selectedIcon = btn.dataset.icon;
-  updateLogo();
- });
-});
+ if(!file)return;
 
-document.querySelectorAll(".palette").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  $("color1").value = btn.dataset.c1;
-  $("color2").value = btn.dataset.c2;
-  $("textColor").value = btn.dataset.c1;
-  updateLogo();
- });
-});
-
-function getSVG(){
- const svg = $("logoPreview").cloneNode(true);
- const bg = $("background").value;
-
- if(bg !== "transparent"){
-  const rect = document.createElementNS("http://www.w3.org/2000/svg","rect");
-  rect.setAttribute("width","100%");
-  rect.setAttribute("height","100%");
-  rect.setAttribute("fill",bg);
-  svg.insertBefore(rect,svg.firstChild);
+ if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
+  alert("Please upload PNG, JPG or WebP image.");
+  this.value="";
+  return;
  }
 
- svg.setAttribute("xmlns","http://www.w3.org/2000/svg");
- return new XMLSerializer().serializeToString(svg);
+ const reader=new FileReader();
+
+ reader.onload=function(e){
+  const img=new Image();
+
+  img.onload=function(){
+   logo=img;
+
+   const maxWidth=canvas.width*0.65;
+   const maxHeight=canvas.height*0.65;
+   const scale=Math.min(maxWidth/img.width,maxHeight/img.height,1);
+
+   logoW=img.width*scale;
+   logoH=img.height*scale;
+
+   logoX=(canvas.width-logoW)/2;
+   logoY=(canvas.height-logoH)/2;
+
+   $("logoSize").value=100;
+   $("moveX").value=0;
+   $("moveY").value=0;
+
+   draw();
+  };
+
+  img.onerror=function(){
+   alert("Could not open this image.");
+  };
+
+  img.src=e.target.result;
+ };
+
+ reader.readAsDataURL(file);
+});
+
+function pointerPosition(e){
+ const rect=canvas.getBoundingClientRect();
+
+ return {
+  x:(e.clientX-rect.left)*(canvas.width/rect.width),
+  y:(e.clientY-rect.top)*(canvas.height/rect.height)
+ };
 }
 
-$("svgBtn").addEventListener("click",()=>{
- try{
-  const data = getSVG();
-  const blob = new Blob([data],{type:"image/svg+xml;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "Smart-Business-Hub-Logo.svg";
+canvas.addEventListener("pointerdown",function(e){
+ if(!logo)return;
+
+ const p=pointerPosition(e);
+ const handle=25;
+
+ if(
+  p.x>=logoX+logoW-handle &&
+  p.x<=logoX+logoW+handle &&
+  p.y>=logoY+logoH-handle &&
+  p.y<=logoY+logoH+handle
+ ){
+  resizing=true;
+  pointerStartX=p.x;
+  pointerStartY=p.y;
+  originalW=logoW;
+  originalH=logoH;
+ }else if(
+  p.x>=logoX &&
+  p.x<=logoX+logoW &&
+  p.y>=logoY &&
+  p.y<=logoY+logoH
+ ){
+  dragging=true;
+  pointerStartX=p.x;
+  pointerStartY=p.y;
+  originalX=logoX;
+  originalY=logoY;
+ }
+
+ if(dragging||resizing){
+  canvas.setPointerCapture(e.pointerId);
+ }
+});
+
+canvas.addEventListener("pointermove",function(e){
+ const p=pointerPosition(e);
+
+ if(dragging){
+  logoX=originalX+(p.x-pointerStartX);
+  logoY=originalY+(p.y-pointerStartY);
+  updatePositionSliders();
+  draw();
+ }
+
+ if(resizing){
+  const difference=Math.max(
+   -originalW+30,
+   p.x-pointerStartX
+  );
+
+  const ratio=originalH/originalW;
+  logoW=Math.max(30,originalW+difference);
+  logoH=logoW*ratio;
+
+  $("logoSize").value=Math.min(180,Math.round(logoW/5));
+  draw();
+ }
+});
+
+function stopPointer(){
+ dragging=false;
+ resizing=false;
+}
+
+canvas.addEventListener("pointerup",stopPointer);
+canvas.addEventListener("pointercancel",stopPointer);
+
+function updatePositionSliders(){
+ const centerX=(canvas.width-logoW)/2;
+ const centerY=(canvas.height-logoH)/2;
+
+ $("moveX").value=Math.max(-450,Math.min(450,Math.round(logoX-centerX)));
+ $("moveY").value=Math.max(-300,Math.min(300,Math.round(logoY-centerY)));
+}
+
+$("logoSize").addEventListener("input",function(){
+ if(!logo)return;
+
+ const scale=Number(this.value)/100;
+ const ratio=logo.width/logo.height;
+
+ logoW=500*scale;
+ logoH=logoW/ratio;
+
+ logoX=(canvas.width-logoW)/2;
+ logoY=(canvas.height-logoH)/2;
+
+ updatePositionSliders();
+ draw();
+});
+
+$("moveX").addEventListener("input",function(){
+ if(!logo)return;
+ logoX=(canvas.width-logoW)/2+Number(this.value);
+ draw();
+});
+
+$("moveY").addEventListener("input",function(){
+ if(!logo)return;
+ logoY=(canvas.height-logoH)/2+Number(this.value);
+ draw();
+});
+
+$("centerLogo").addEventListener("click",function(){
+ if(!logo)return;
+ logoX=(canvas.width-logoW)/2;
+ logoY=(canvas.height-logoH)/2;
+ $("moveX").value=0;
+ $("moveY").value=0;
+ draw();
+});
+
+[
+"brand","tagline","textPosition","font","textSize",
+"textColor","backgroundColor","backgroundStyle",
+"borderColor","borderSize"
+].forEach(id=>{
+ $(id).addEventListener("input",draw);
+ $(id).addEventListener("change",draw);
+});
+
+$("canvasShape").addEventListener("change",setCanvasShape);
+
+$("removeImage").addEventListener("click",function(){
+ logo=null;
+ $("upload").value="";
+ logoW=500;
+ logoH=500;
+ draw();
+});
+
+function downloadFile(type,filename){
+ const transparent=$("backgroundStyle").value==="transparent";
+
+ canvas.toBlob(function(blob){
+  if(!blob){
+   alert("Download failed. Please try again.");
+   return;
+  }
+
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a");
+  a.href=url;
+  a.download=filename;
   a.click();
-  setTimeout(()=>URL.revokeObjectURL(url),1000);
- }catch(e){
-  alert("Could not download SVG. Please try again.");
+
+  setTimeout(()=>URL.revokeObjectURL(url),1500);
+ },type,type==="image/jpeg"?0.95:undefined);
+}
+
+$("downloadPNG").addEventListener("click",()=>{
+ downloadFile("image/png","Smart-Business-Hub-Logo.png");
+});
+
+$("downloadJPG").addEventListener("click",()=>{
+ const oldStyle=$("backgroundStyle").value;
+
+ if(oldStyle==="transparent"){
+  $("backgroundStyle").value="solid";
+  draw();
+ }
+
+ downloadFile("image/jpeg","Smart-Business-Hub-Logo.jpg");
+
+ if(oldStyle==="transparent"){
+  $("backgroundStyle").value=oldStyle;
+  draw();
  }
 });
 
-$("pngBtn").addEventListener("click",()=>{
- const button = $("pngBtn");
- button.disabled = true;
- button.textContent = "Preparing PNG...";
+$("downloadSVG").addEventListener("click",function(){
+ const pngURL=canvas.toDataURL("image/png");
 
- try{
-  const svgData = getSVG();
-  const blob = new Blob([svgData],{type:"image/svg+xml;charset=utf-8"});
-  const url = URL.createObjectURL(blob);
-  const img = new Image();
+ const svg=
+ `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}">
+ <image href="${pngURL}" width="${canvas.width}" height="${canvas.height}"/>
+ </svg>`;
 
-  img.onload = ()=>{
-   const canvas = document.createElement("canvas");
-   canvas.width = 2100;
-   canvas.height = Math.round(2100 * img.height / img.width);
+ const blob=new Blob([svg],{type:"image/svg+xml"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="Smart-Business-Hub-Logo.svg";
+ a.click();
 
-   const ctx = canvas.getContext("2d");
-   ctx.drawImage(img,0,0,canvas.width,canvas.height);
-
-   canvas.toBlob(png=>{
-    if(!png){
-     alert("PNG export failed. Please try again.");
-    }else{
-     const downloadURL = URL.createObjectURL(png);
-     const a = document.createElement("a");
-     a.href = downloadURL;
-     a.download = "Smart-Business-Hub-Logo.png";
-     a.click();
-     setTimeout(()=>URL.revokeObjectURL(downloadURL),1000);
-    }
-
-    URL.revokeObjectURL(url);
-    button.disabled = false;
-    button.textContent = "Download PNG";
-   },"image/png");
-  };
-
-  img.onerror = ()=>{
-   URL.revokeObjectURL(url);
-   alert("Could not create image. Please try again.");
-   button.disabled = false;
-   button.textContent = "Download PNG";
-  };
-
-  img.src = url;
- }catch(e){
-  alert("Something went wrong. Please try again.");
-  button.disabled = false;
-  button.textContent = "Download PNG";
- }
+ setTimeout(()=>URL.revokeObjectURL(url),1500);
 });
 
-$("resetBtn").addEventListener("click",()=>{
- $("brand").value = "NOVA STUDIO";
- $("tagline").value = "CREATIVE IDEAS";
- $("initials").value = "";
- $("style").value = "modern";
- $("layout").value = "horizontal";
- $("shape").value = "none";
- $("color1").value = "#10243a";
- $("color2").value = "#20b8a6";
- $("textColor").value = "#10243a";
- $("background").value = "transparent";
- $("font").value = "Arial";
- $("weight").value = "700";
- $("spacing").value = "1";
+$("reset").addEventListener("click",function(){
+ logo=null;
+ $("upload").value="";
+ $("brand").value="";
+ $("tagline").value="";
+ $("textPosition").value="bottom";
+ $("font").value="Arial";
+ $("textSize").value=45;
+ $("textColor").value="#ffffff";
+ $("backgroundColor").value="#101010";
+ $("backgroundStyle").value="solid";
+ $("borderColor").value="#d4af37";
+ $("borderSize").value=0;
+ $("canvasShape").value="square";
+ $("logoSize").value=100;
+ $("moveX").value=0;
+ $("moveY").value=0;
 
- selectedIcon = "crown";
- document.querySelectorAll(".symbol").forEach(b=>{
-  b.classList.toggle("active",b.dataset.icon==="crown");
- });
+ canvas.width=1000;
+ canvas.height=1000;
+ logoW=500;
+ logoH=500;
+ logoX=250;
+ logoY=180;
 
- updateLogo();
+ draw();
 });
 
-updateLogo();
+draw();
 </script>
 
 </body>
