@@ -4,253 +4,1088 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>Smart Business Hub - Free Online Business Tools</title>
-<meta name="description" content="Smart Business Hub provides free online business tools including invoice generator, CV maker, business card maker, social media poster maker, quotation maker, receipt generator, salary calculator, QR code generator, expense tracker, profit loss calculator and word counter.">
-<meta name="keywords" content="free business tools, CV maker, resume builder, invoice generator, business card maker, social media poster maker, quotation maker, receipt generator, salary calculator, QR code generator, expense tracker, profit loss calculator, word counter">
-<meta name="author" content="Smart Business Hub">
+
+<meta name="description" content="Smart Business Hub offers free online business tools including invoice generator, CV maker, logo maker, PDF tools, business card maker, QR code generator and calculators.">
+
+<meta name="keywords" content="free online business tools, invoice generator, CV maker, logo maker, PDF tools, business card maker, QR code generator, salary calculator, quotation maker">
+
 <meta name="robots" content="index, follow">
+
 <link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/">
 
+<meta property="og:title" content="Smart Business Hub - Free Online Business Tools">
+<meta property="og:description" content="Create invoices, CVs, logos, business cards and more with free online tools.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easytoolsonline.github.io/4.-smart-business-hub/">
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Arial,Helvetica,sans-serif;background:#f4f7fb;color:#172033;line-height:1.6}
-header{background:#10213f;color:white;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:bold;color:white}
-.logo span{color:#35c6e8}
-nav{display:flex;gap:22px;flex-wrap:wrap}
-nav a{color:white;text-decoration:none;font-size:15px;transition:.3s}
-nav a:hover{color:#35c6e8}
-.hero{background:linear-gradient(135deg,#10213f,#164b78);color:white;text-align:center;padding:85px 20px}
-.hero h1{font-size:42px;margin-bottom:15px}
-.hero p{font-size:18px;max-width:700px;margin:auto;color:#e0edfa}
-.hero-button{display:inline-block;margin-top:28px;padding:13px 28px;background:#25c3e6;color:#10213f;text-decoration:none;font-weight:bold;border-radius:7px;transition:.3s}
-.hero-button:hover{background:white;transform:translateY(-2px)}
-.stats{display:flex;justify-content:center;gap:50px;flex-wrap:wrap;padding:28px 15px;background:white;text-align:center}
-.stat h2{color:#087ca9;font-size:26px}
-.stat p{color:#657086;font-size:14px}
-.container{max-width:1200px;margin:auto;padding:60px 20px}
-.section-title{text-align:center;margin-bottom:12px;font-size:32px;color:#10213f}
-.section-description{text-align:center;color:#667085;max-width:700px;margin:0 auto 35px}
-.search-box{max-width:550px;margin:0 auto 35px}
-.search-box input{width:100%;padding:15px 18px;border:1px solid #d5dce8;border-radius:8px;font-size:16px;outline:none}
-.search-box input:focus{border-color:#16a9d2;box-shadow:0 0 0 3px rgba(22,169,210,.12)}
-.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.tool-card{background:white;padding:27px 23px;border-radius:12px;border:1px solid #e5eaf2;box-shadow:0 4px 15px rgba(16,33,63,.05);transition:.3s}
-.tool-card:hover{transform:translateY(-5px);box-shadow:0 10px 25px rgba(16,33,63,.11)}
-.tool-icon{font-size:38px;margin-bottom:12px}
-.tool-card h3{color:#10213f;font-size:20px;margin-bottom:9px}
-.tool-card p{color:#687386;font-size:14px;min-height:48px;margin-bottom:18px}
-.tool-link{display:inline-block;background:#087fa9;color:white;text-decoration:none;padding:10px 17px;border-radius:6px;font-size:14px;font-weight:bold;transition:.3s}
-.tool-link:hover{background:#10213f}
-.coming-soon{display:inline-block;background:#e9eef5;color:#667085;padding:10px 17px;border-radius:6px;font-size:14px;font-weight:bold}
-.no-results{display:none;text-align:center;color:#667085;padding:25px;grid-column:1/-1}
-.about-section{background:white;padding:65px 20px}
-.about-content{max-width:850px;margin:auto;text-align:center}
-.about-content h2{font-size:30px;color:#10213f;margin-bottom:18px}
-.about-content p{color:#667085;margin-bottom:14px}
-.cta{background:linear-gradient(135deg,#10213f,#164b78);color:white;text-align:center;padding:55px 20px}
-.cta h2{font-size:29px;margin-bottom:12px}
-.cta p{color:#dceafa;margin-bottom:20px}
-footer{background:#0b1830;color:white;text-align:center;padding:28px 15px}
-.footer-links{display:flex;justify-content:center;gap:20px;flex-wrap:wrap;margin-bottom:15px}
-.footer-links a{color:#d5e4f4;text-decoration:none;font-size:14px}
-.footer-links a:hover{color:#35c6e8}
-footer p{color:#aab8ca;font-size:13px}
-@media(max-width:850px){
-.tools-grid{grid-template-columns:repeat(2,1fr)}
-.hero h1{font-size:34px}
+:root{
+ --navy:#10243a;
+ --blue:#1769aa;
+ --cyan:#20b8a6;
+ --light:#f4f7fb;
+ --white:#ffffff;
+ --text:#26374a;
+ --muted:#718096;
+ --border:#e4eaf1;
+ --shadow:0 10px 35px rgba(16,36,58,.08);
 }
-@media(max-width:550px){
-header{justify-content:center;text-align:center}
-nav{justify-content:center;gap:14px}
-.tools-grid{grid-template-columns:1fr}
-.hero{padding:65px 18px}
-.hero h1{font-size:29px}
-.hero p{font-size:16px}
-.stats{gap:25px}
-.section-title{font-size:27px}
+
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
 }
+
+html{
+ scroll-behavior:smooth;
+}
+
+body{
+ font-family:Arial,Helvetica,sans-serif;
+ background:var(--light);
+ color:var(--text);
+ line-height:1.6;
+}
+
+a{
+ text-decoration:none;
+ color:inherit;
+}
+
+button,input{
+ font-family:inherit;
+}
+
+/* NAVIGATION */
+
+.navbar{
+ background:var(--navy);
+ color:white;
+ position:sticky;
+ top:0;
+ z-index:1000;
+ box-shadow:0 4px 20px rgba(0,0,0,.12);
+}
+
+.nav-container{
+ max-width:1200px;
+ margin:auto;
+ padding:15px 22px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:20px;
+}
+
+.logo{
+ display:flex;
+ align-items:center;
+ gap:11px;
+ font-size:21px;
+ font-weight:800;
+ letter-spacing:.2px;
+}
+
+.logo-icon{
+ width:42px;
+ height:42px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:12px;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ font-size:23px;
+}
+
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:26px;
+}
+
+.nav-links a{
+ color:#d9e5f1;
+ font-size:14px;
+ font-weight:600;
+ transition:.2s;
+}
+
+.nav-links a:hover{
+ color:var(--cyan);
+}
+
+.nav-button{
+ background:var(--cyan);
+ color:var(--navy)!important;
+ padding:10px 18px;
+ border-radius:8px;
+}
+
+/* HERO */
+
+.hero{
+ background:linear-gradient(120deg,#10243a 0%,#123b61 60%,#1769aa 100%);
+ color:white;
+ padding:85px 20px 95px;
+ position:relative;
+ overflow:hidden;
+}
+
+.hero:before{
+ content:"";
+ position:absolute;
+ width:400px;
+ height:400px;
+ border-radius:50%;
+ background:rgba(32,184,166,.09);
+ top:-180px;
+ right:-100px;
+}
+
+.hero:after{
+ content:"";
+ position:absolute;
+ width:280px;
+ height:280px;
+ border-radius:50%;
+ border:1px solid rgba(255,255,255,.08);
+ bottom:-170px;
+ left:8%;
+}
+
+.hero-inner{
+ max-width:1000px;
+ margin:auto;
+ text-align:center;
+ position:relative;
+ z-index:1;
+}
+
+.hero-label{
+ display:inline-block;
+ background:rgba(32,184,166,.15);
+ color:#64e4d2;
+ border:1px solid rgba(32,184,166,.3);
+ padding:8px 17px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:1.2px;
+ margin-bottom:22px;
+}
+
+.hero h1{
+ font-size:clamp(35px,6vw,60px);
+ line-height:1.12;
+ margin-bottom:20px;
+ font-weight:800;
+ letter-spacing:-1.5px;
+}
+
+.hero h1 span{
+ color:#4de0cd;
+}
+
+.hero-description{
+ max-width:700px;
+ margin:0 auto 30px;
+ color:#d4e2ef;
+ font-size:17px;
+ line-height:1.8;
+}
+
+.hero-buttons{
+ display:flex;
+ justify-content:center;
+ gap:13px;
+ flex-wrap:wrap;
+}
+
+.hero-button{
+ display:inline-block;
+ padding:14px 25px;
+ border-radius:9px;
+ font-size:14px;
+ font-weight:bold;
+ transition:.25s;
+}
+
+.hero-primary{
+ background:var(--cyan);
+ color:var(--navy);
+}
+
+.hero-secondary{
+ color:white;
+ border:1px solid rgba(255,255,255,.4);
+}
+
+.hero-button:hover{
+ transform:translateY(-3px);
+}
+
+/* STATS */
+
+.stats{
+ max-width:950px;
+ margin:-34px auto 0;
+ position:relative;
+ z-index:5;
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ padding:0 20px;
+}
+
+.stat-card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:12px;
+ padding:20px 12px;
+ text-align:center;
+ box-shadow:var(--shadow);
+}
+
+.stat-card strong{
+ display:block;
+ font-size:22px;
+ color:var(--blue);
+}
+
+.stat-card span{
+ color:var(--muted);
+ font-size:12px;
+ font-weight:600;
+}
+
+/* COMMON SECTIONS */
+
+.section{
+ max-width:1200px;
+ margin:auto;
+ padding:75px 22px;
+}
+
+.section-heading{
+ text-align:center;
+ margin-bottom:35px;
+}
+
+.section-tag{
+ color:var(--blue);
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:1.6px;
+ text-transform:uppercase;
+ margin-bottom:8px;
+}
+
+.section-heading h2{
+ color:var(--navy);
+ font-size:clamp(26px,4vw,36px);
+ margin-bottom:10px;
+}
+
+.section-heading p{
+ color:var(--muted);
+ max-width:650px;
+ margin:auto;
+ font-size:15px;
+}
+
+/* SEARCH */
+
+.search-box{
+ max-width:650px;
+ margin:0 auto 35px;
+ position:relative;
+}
+
+.search-box input{
+ width:100%;
+ padding:17px 20px 17px 50px;
+ border:1px solid #dce4ed;
+ border-radius:12px;
+ background:white;
+ outline:none;
+ font-size:15px;
+ box-shadow:0 5px 20px rgba(16,36,58,.05);
+}
+
+.search-box input:focus{
+ border-color:var(--cyan);
+ box-shadow:0 0 0 3px rgba(32,184,166,.12);
+}
+
+.search-icon{
+ position:absolute;
+ left:18px;
+ top:13px;
+ font-size:21px;
+}
+
+/* CATEGORY FILTERS */
+
+.filters{
+ display:flex;
+ justify-content:center;
+ flex-wrap:wrap;
+ gap:9px;
+ margin-bottom:32px;
+}
+
+.filter-btn{
+ border:1px solid var(--border);
+ background:white;
+ color:#526274;
+ padding:9px 17px;
+ border-radius:30px;
+ font-size:12px;
+ font-weight:700;
+ cursor:pointer;
+ transition:.2s;
+}
+
+.filter-btn:hover,
+.filter-btn.active{
+ background:var(--navy);
+ color:white;
+ border-color:var(--navy);
+}
+
+/* TOOL CARDS */
+
+.tools-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:20px;
+}
+
+.tool-card{
+ background:white;
+ border:1px solid var(--border);
+ border-radius:14px;
+ padding:23px;
+ display:flex;
+ flex-direction:column;
+ min-height:245px;
+ transition:transform .25s,box-shadow .25s,border-color .25s;
+ position:relative;
+ overflow:hidden;
+}
+
+.tool-card:hover{
+ transform:translateY(-6px);
+ box-shadow:var(--shadow);
+ border-color:#c4d9eb;
+}
+
+.tool-icon{
+ width:54px;
+ height:54px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ border-radius:13px;
+ background:#eaf3fc;
+ font-size:27px;
+ margin-bottom:18px;
+}
+
+.tool-card h3{
+ font-size:17px;
+ color:var(--navy);
+ margin-bottom:8px;
+}
+
+.tool-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.7;
+ margin-bottom:18px;
+ flex:1;
+}
+
+.tool-bottom{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:10px;
+}
+
+.tool-category{
+ font-size:10px;
+ color:var(--blue);
+ font-weight:800;
+ background:#edf5fc;
+ padding:6px 10px;
+ border-radius:20px;
+}
+
+.tool-link{
+ color:var(--blue);
+ font-size:13px;
+ font-weight:800;
+}
+
+.tool-link:hover{
+ color:var(--cyan);
+}
+
+.coming{
+ position:absolute;
+ top:15px;
+ right:14px;
+ background:#fff4df;
+ color:#a56a13;
+ font-size:10px;
+ padding:5px 9px;
+ border-radius:20px;
+ font-weight:bold;
+}
+
+.no-results{
+ grid-column:1/-1;
+ background:white;
+ padding:35px;
+ text-align:center;
+ border-radius:12px;
+ color:var(--muted);
+ display:none;
+}
+
+/* WHY US */
+
+.why-section{
+ background:white;
+}
+
+.why-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:22px;
+}
+
+.why-card{
+ padding:25px;
+ border:1px solid var(--border);
+ border-radius:13px;
+ background:#fff;
+}
+
+.why-icon{
+ font-size:30px;
+ margin-bottom:13px;
+}
+
+.why-card h3{
+ color:var(--navy);
+ font-size:17px;
+ margin-bottom:8px;
+}
+
+.why-card p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+}
+
+/* ABOUT */
+
+.about-box{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:45px;
+ align-items:center;
+}
+
+.about-visual{
+ background:linear-gradient(135deg,#10243a,#1769aa);
+ border-radius:18px;
+ min-height:280px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:white;
+ text-align:center;
+ padding:30px;
+}
+
+.about-symbol{
+ font-size:75px;
+ margin-bottom:10px;
+}
+
+.about-visual h3{
+ font-size:25px;
+}
+
+.about-text h2{
+ font-size:31px;
+ color:var(--navy);
+ margin-bottom:15px;
+}
+
+.about-text p{
+ color:var(--muted);
+ font-size:14px;
+ line-height:1.9;
+ margin-bottom:15px;
+}
+
+.about-points{
+ list-style:none;
+ margin-top:18px;
+}
+
+.about-points li{
+ margin:10px 0;
+ font-size:14px;
+ color:#45576b;
+}
+
+.about-points li span{
+ color:var(--cyan);
+ font-weight:bold;
+ margin-right:8px;
+}
+
+/* CTA */
+
+.cta{
+ max-width:1150px;
+ margin:0 auto 75px;
+ padding:55px 25px;
+ background:linear-gradient(115deg,#10243a,#1769aa);
+ border-radius:18px;
+ text-align:center;
+ color:white;
+}
+
+.cta h2{
+ font-size:30px;
+ margin-bottom:12px;
+}
+
+.cta p{
+ color:#d7e5f2;
+ margin-bottom:22px;
+ font-size:14px;
+}
+
+.cta a{
+ display:inline-block;
+ background:var(--cyan);
+ color:var(--navy);
+ padding:13px 24px;
+ border-radius:8px;
+ font-weight:bold;
+ font-size:14px;
+}
+
+/* FOOTER */
+
+footer{
+ background:#0b1b2c;
+ color:#d4e0ec;
+ padding:55px 22px 20px;
+}
+
+.footer-inner{
+ max-width:1200px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:2fr 1fr 1fr;
+ gap:40px;
+}
+
+.footer-brand{
+ font-size:21px;
+ font-weight:800;
+ color:white;
+ margin-bottom:12px;
+}
+
+.footer-column h3{
+ color:white;
+ font-size:15px;
+ margin-bottom:15px;
+}
+
+.footer-column p{
+ color:#aebdcb;
+ font-size:13px;
+ line-height:1.8;
+}
+
+.footer-column a{
+ display:block;
+ color:#aebdcb;
+ font-size:13px;
+ margin:9px 0;
+}
+
+.footer-column a:hover{
+ color:var(--cyan);
+}
+
+.footer-bottom{
+ max-width:1200px;
+ margin:35px auto 0;
+ padding-top:18px;
+ border-top:1px solid rgba(255,255,255,.12);
+ text-align:center;
+ color:#95a6b7;
+ font-size:12px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+ .tools-grid{grid-template-columns:repeat(2,1fr)}
+ .why-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:650px){
+ .nav-container{padding:12px 15px}
+ .logo{font-size:17px}
+ .logo-icon{width:36px;height:36px}
+ .nav-links{gap:12px}
+ .nav-links a{font-size:12px}
+ .nav-links a:not(.nav-button){display:none}
+ .hero{padding:65px 18px 80px}
+ .hero-description{font-size:14px}
+ .stats{gap:8px;padding:0 12px}
+ .stat-card{padding:15px 5px}
+ .stat-card strong{font-size:18px}
+ .stat-card span{font-size:10px}
+ .section{padding:58px 15px}
+ .tools-grid{grid-template-columns:1fr}
+ .tool-card{min-height:220px}
+ .why-grid{grid-template-columns:1fr}
+ .about-box{grid-template-columns:1fr;gap:25px}
+ .about-visual{min-height:230px}
+ .about-text h2{font-size:26px}
+ .cta{margin:0 15px 55px;padding:40px 18px}
+ .cta h2{font-size:25px}
+ .footer-inner{grid-template-columns:1fr;gap:25px}
+ .download-row{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 
 <body>
 
-<header>
-<div class="logo">Smart <span>Business Hub</span></div>
-<nav>
+<!-- NAVIGATION -->
+
+<nav class="navbar">
+<div class="nav-container">
+
+<a href="index.html" class="logo">
+<span class="logo-icon">🛠️</span>
+<span>Smart Business Hub</span>
+</a>
+
+<div class="nav-links">
 <a href="#home">Home</a>
-<a href="#tools">Free Tools</a>
+<a href="#tools">Our Tools</a>
 <a href="#about">About Us</a>
-<a href="#contact">Contact</a>
+<a href="#tools" class="nav-button">Explore Tools</a>
+</div>
+
+</div>
 </nav>
-</header>
+
+<!-- HERO -->
 
 <section class="hero" id="home">
-<h1>Free Online Business Tools</h1>
-<p>Make your business work easier with simple and free online tools. Create invoices, quotations, receipts, professional CVs and manage your business calculations.</p>
-<a href="#tools" class="hero-button">Explore Free Tools</a>
+<div class="hero-inner">
+
+<div class="hero-label">FREE ONLINE BUSINESS TOOLS</div>
+
+<h1>
+Everything You Need.<br>
+<span>One Smart Hub.</span>
+</h1>
+
+<p class="hero-description">
+Create professional invoices, build impressive CVs, design business logos, generate QR codes and manage your business with our collection of free online tools.
+</p>
+
+<div class="hero-buttons">
+<a href="#tools" class="hero-button hero-primary">Explore All Tools →</a>
+<a href="#about" class="hero-button hero-secondary">Discover Our Hub</a>
+</div>
+
+</div>
 </section>
 
-<section class="stats">
-<div class="stat"><h2>100%</h2><p>Free to Use</p></div>
-<div class="stat"><h2>Online</h2><p>Easy Access</p></div>
-<div class="stat"><h2>Simple</h2><p>Easy to Use</p></div>
-</section>
+<!-- STATS -->
 
-<main class="container" id="tools">
-<h2 class="section-title">Our Free Business Tools</h2>
-<p class="section-description">Choose a tool below to simplify your daily business tasks. More useful tools will be added in the future.</p>
+<div class="stats">
+<div class="stat-card">
+<strong>13+</strong>
+<span>Useful Online Tools</span>
+</div>
+
+<div class="stat-card">
+<strong>Free</strong>
+<span>To Use</span>
+</div>
+
+<div class="stat-card">
+<strong>Easy</strong>
+<span>To Get Started</span>
+</div>
+</div>
+
+<!-- TOOLS -->
+
+<section class="section" id="tools">
+
+<div class="section-heading">
+<div class="section-tag">OUR ONLINE TOOLS</div>
+<h2>Explore Our Professional Tools</h2>
+<p>Everything in one place to help you create, calculate, design and manage your business work.</p>
+</div>
 
 <div class="search-box">
-<input type="search" id="toolSearch" placeholder="Search for a business tool..." aria-label="Search business tools">
+<span class="search-icon">⌕</span>
+<input type="search" id="toolSearch" placeholder="Search tools... e.g. Invoice, Logo, CV">
+</div>
+
+<div class="filters">
+<button class="filter-btn active" data-filter="all">All Tools</button>
+<button class="filter-btn" data-filter="business">Business</button>
+<button class="filter-btn" data-filter="design">Design</button>
+<button class="filter-btn" data-filter="documents">Documents</button>
+<button class="filter-btn" data-filter="calculators">Calculators</button>
 </div>
 
 <div class="tools-grid" id="toolsGrid">
 
-<article class="tool-card" data-name="cv maker resume builder">
+<article class="tool-card" data-category="documents" data-search="cv maker resume builder professional job application">
 <div class="tool-icon">📄</div>
-<h3>CV Maker</h3>
-<p>Create a professional CV and resume for job applications.</p>
-<a class="tool-link" href="cv-maker.html">Open Tool →</a>
+<h3>Professional CV Maker</h3>
+<p>Create a professional CV and resume with attractive layouts and download your document.</p>
+<div class="tool-bottom">
+<span class="tool-category">Documents</span>
+<a href="cv-maker.html" class="tool-link">Open Tool →</a>
+</div>
 </article>
 
-<article class="tool-card" data-name="invoice generator">
+<article class="tool-card" data-category="business" data-search="invoice generator billing invoice maker">
 <div class="tool-icon">🧾</div>
 <h3>Invoice Generator</h3>
-<p>Create professional invoices for your customers and business.</p>
-<a class="tool-link" href="invoice.html">Open Tool →</a>
+<p>Create professional business invoices with item details, calculations and PDF download.</p>
+<div class="tool-bottom">
+<span class="tool-category">Business</span>
+<a href="invoice.html" class="tool-link">Open Tool →</a>
+</div>
 </article>
 
-<article class="tool-card" data-name="business card maker">
+<article class="tool-card" data-category="design" data-search="business card maker visiting card designer">
 <div class="tool-icon">💳</div>
 <h3>Business Card Maker</h3>
-<p>Create attractive business cards for your professional identity.</p>
-<a class="tool-link" href="business-card.html">Open Tool →</a>
+<p>Design attractive business cards with custom colors, details and image download.</p>
+<div class="tool-bottom">
+<span class="tool-category">Design</span>
+<a href="business-card.html" class="tool-link">Open Tool →</a>
+</div>
 </article>
 
-<article class="tool-card" data-name="qr code generator">
+<article class="tool-card" data-category="design" data-search="logo maker logo designer upload canva edit png svg">
+<div class="tool-icon">🎨</div>
+<h3>Professional Logo Maker</h3>
+<p>Create logos or upload your Canva logo to move, resize, customize and download.</p>
+<div class="tool-bottom">
+<span class="tool-category">Design</span>
+<a href="logo-maker.html" class="tool-link">Open Tool →</a>
+</div>
+</article>
+
+<article class="tool-card" data-category="design" data-search="social media poster maker instagram facebook poster design">
+<div class="tool-icon">🖼️</div>
+<h3>Social Media Poster Maker</h3>
+<p>Create promotional posters for your business, offers and social media pages.</p>
+<div class="tool-bottom">
+<span class="tool-category">Design</span>
+<a href="social-media-poster.html" class="tool-link">Open Tool →</a>
+</div>
+</article>
+
+<article class="tool-card" data-category="business" data-search="quotation generator quotation maker estimate">
+<div class="tool-icon">📑</div>
+<h3>Quotation Generator</h3>
+<p>Prepare professional quotations and estimates for customers and clients.</p>
+<div class="tool-bottom">
+<span class="tool-category">Business</span>
+<a href="quotation.html" class="tool-link">Open Tool →</a>
+</div>
+</article>
+
+<article class="tool-card" data-category="business" data-search="receipt generator payment receipt">
+<div class="tool-icon">🧮</div>
+<h3>Receipt Generator</h3>
+<p>Create clean payment receipts for your business transactions and customers.</p>
+<div class="tool-bottom">
+<span class="tool-category">Business</span>
+<a href="receipt.html" class="tool-link">Open Tool →</a>
+</div>
+</article>
+
+<article class="tool-card" data-category="business" data-search="expense tracker business expenses spending management">
+<div class="tool-icon">💰</div>
+<h3>Business Expense Tracker</h3>
+<p>Record and organize your daily business expenses in one simple place.</p>
+<div class="tool-bottom">
+<span class="tool-category">Business</span>
+<a href="expense-tracker.html" class="tool-link">Open Tool →</a>
+</div>
+</article>
+
+<article class="tool-card" data-category="calculators" data-search="profit loss calculator business profit income expenses">
+<div class="tool-icon">📊</div>
+<h3>Profit & Loss Calculator</h3>
+<p>Calculate your business profit or loss using sales and expenses.</p>
+<div class="tool-bottom">
+<span class="tool-category">Calculators</span>
+<a href="profit-loss.html" class="tool-link">Open Tool →</a>
+</div>
+</article>
+
+<article class="tool-card" data-category="calculators" data-search="salary calculator net salary tax allowances">
+<div class="tool-icon">💵</div>
+<h3>Salary Calculator</h3>
+<p>Calculate gross salary, deductions, allowances and your final net salary.</p>
+<div class="tool-bottom">
+<span class="tool-category">Calculators</span>
+<a href="salary.html" class="tool-link">Open Tool →</a>
+</div>
+</article>
+
+<article class="tool-card" data-category="design" data-search="qr code generator create qr code">
 <div class="tool-icon">📱</div>
 <h3>QR Code Generator</h3>
-<p>Generate QR codes for websites, contact details and more.</p>
-<a class="tool-link" href="qr.html">Open Tool →</a>
+<p>Generate QR codes for links, text and other useful information.</p>
+<div class="tool-bottom">
+<span class="tool-category">Design</span>
+<a href="qr.html" class="tool-link">Open Tool →</a>
+</div>
 </article>
 
-<article class="tool-card" data-name="profit loss calculator">
-<div class="tool-icon">📊</div>
-<h3>Profit &amp; Loss Calculator</h3>
-<p>Calculate your business profit, expenses and overall loss.</p>
-<a class="tool-link" href="profit-loss.html">Open Tool →</a>
-</article>
-
-<article class="tool-card" data-name="salary calculator">
-<div class="tool-icon">💰</div>
-<h3>Salary Calculator</h3>
-<p>Calculate basic salary, allowances, overtime and monthly net earnings.</p>
-<a class="tool-link" href="salary.html">Open Tool →</a>
-</article>
-
-<article class="tool-card" data-name="quotation generator">
-<div class="tool-icon">📋</div>
-<h3>Quotation Generator</h3>
-<p>Prepare professional quotations for your customers.</p>
-<a class="tool-link" href="quotation.html">Open Tool →</a>
-</article>
-
-<article class="tool-card" data-name="receipt generator">
-<div class="tool-icon">🧾</div>
-<h3>Receipt Generator</h3>
-<p>Create payment receipts and keep your transaction records.</p>
-<a class="tool-link" href="receipt.html">Open Tool →</a>
-</article>
-
-<article class="tool-card" data-name="business expense tracker">
-<div class="tool-icon">💸</div>
-<h3>Business Expense Tracker</h3>
-<p>Record and manage your daily business expenses.</p>
-<a class="tool-link" href="expense-tracker.html">Open Tool →</a>
-</article>
-
-<article class="tool-card" data-name="social media poster maker">
-<div class="tool-icon">🎨</div>
-<h3>Social Media Poster Maker</h3>
-<p>Create attractive promotional posters for social media and download them as PNG images.</p>
-<a class="tool-link" href="social-media-poster.html">Open Tool →</a>
-</article>
-
-<article class="tool-card" data-name="pdf tools">
-<div class="tool-icon">📑</div>
+<article class="tool-card" data-category="documents" data-search="pdf tools image to pdf convert images pdf">
+<div class="tool-icon">📚</div>
 <h3>PDF Tools</h3>
-<p>Useful tools for creating and managing PDF documents.</p>
-<span class="coming-soon">Coming Soon</span>
+<p>Convert multiple images into a PDF document and download your file.</p>
+<div class="tool-bottom">
+<span class="tool-category">Documents</span>
+<a href="pdf-tools.html" class="tool-link">Open Tool →</a>
+</div>
 </article>
 
-<article class="tool-card" data-name="logo maker">
-<div class="tool-icon">✨</div>
-<h3>Logo Maker</h3>
-<p>Explore creative logo ideas for your business and brand.</p>
-<span class="coming-soon">Coming Soon</span>
-</article>
-
-<article class="tool-card" data-name="word counter character counter">
-<div class="tool-icon">📝</div>
+<article class="tool-card" data-category="documents" data-search="word counter text words characters">
+<div class="tool-icon">✍️</div>
 <h3>Word Counter</h3>
 <p>Count words, characters, sentences and paragraphs in your text.</p>
-<a class="tool-link" href="word-counter.html">Open Tool →</a>
+<div class="tool-bottom">
+<span class="tool-category">Documents</span>
+<a href="word-counter.html" class="tool-link">Open Tool →</a>
+</div>
 </article>
 
-<p class="no-results" id="noResults">No matching tools found. Please try another search.</p>
-
+<div class="no-results" id="noResults">
+<h3>No tools found</h3>
+<p>Try searching with another word.</p>
 </div>
-</main>
 
-<section class="about-section" id="about">
-<div class="about-content">
-<h2>About Smart Business Hub</h2>
-<p>Smart Business Hub is an online platform offering simple, useful and free tools for business owners, freelancers, students and professionals.</p>
-<p>Our goal is to make everyday business tasks easier. You can create invoices, quotations and receipts, calculate salaries, build professional CVs, design promotional posters and manage business expenses.</p>
-<p>We are continuously working to add more helpful tools and improve the experience for our visitors.</p>
 </div>
 </section>
 
-<section class="cta" id="contact">
-<h2>Make Your Business Tasks Easier</h2>
-<p>Start using our free online business tools today.</p>
-<a href="#tools" class="hero-button">Explore Tools</a>
+<!-- WHY CHOOSE US -->
+
+<section class="why-section">
+<div class="section">
+
+<div class="section-heading">
+<div class="section-tag">WHY SMART BUSINESS HUB</div>
+<h2>Simple Tools. Smarter Work.</h2>
+<p>Useful online solutions designed to make everyday tasks easier.</p>
+</div>
+
+<div class="why-grid">
+
+<div class="why-card">
+<div class="why-icon">⚡</div>
+<h3>Easy to Use</h3>
+<p>Simple interfaces help you complete everyday tasks without complicated steps.</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">🆓</div>
+<h3>Free Online Access</h3>
+<p>Explore our available tools online without paying a tool access fee.</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">🔒</div>
+<h3>Browser-Based Processing</h3>
+<p>Tools that process files in your browser can help keep your selected files on your device.</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">📱</div>
+<h3>Mobile Friendly</h3>
+<p>Use our responsive tools on supported mobile phones, tablets and computers.</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">🎯</div>
+<h3>Useful Solutions</h3>
+<p>Find business, document, design and calculation tools in one convenient place.</p>
+</div>
+
+<div class="why-card">
+<div class="why-icon">🚀</div>
+<h3>Work More Efficiently</h3>
+<p>Save time on common tasks and focus more on your creative and business work.</p>
+</div>
+
+</div>
+</div>
 </section>
+
+<!-- ABOUT -->
+
+<section class="section" id="about">
+
+<div class="about-box">
+
+<div class="about-visual">
+<div>
+<div class="about-symbol">🛠️</div>
+<h3>Smart Business Hub</h3>
+<p style="color:#d4e2ef;font-size:13px;margin-top:8px">Your Everyday Digital Toolkit</p>
+</div>
+</div>
+
+<div class="about-text">
+<div class="section-tag">ABOUT OUR PLATFORM</div>
+<h2>Making Everyday Digital Work Easier</h2>
+
+<p>
+Smart Business Hub is an online platform offering useful tools for business owners, freelancers, students and everyday users.
+</p>
+
+<p>
+From creating invoices and CVs to designing logos, preparing business cards and calculating expenses, our goal is to bring practical digital solutions together in one easy-to-use place.
+</p>
+
+<ul class="about-points">
+<li><span>✓</span> Useful online business tools</li>
+<li><span>✓</span> Creative design solutions</li>
+<li><span>✓</span> Document and PDF utilities</li>
+<li><span>✓</span> Simple and convenient experience</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<!-- CTA -->
+
+<section class="cta">
+<h2>Ready to Get Things Done?</h2>
+<p>Explore our collection of free online tools and simplify your everyday work.</p>
+<a href="#tools">Explore All Tools →</a>
+</section>
+
+<!-- FOOTER -->
 
 <footer>
-<div class="footer-links">
-<a href="index.html">Home</a>
-<a href="#tools">Free Tools</a>
-<a href="#about">About Us</a>
-<a href="#contact">Contact</a>
+<div class="footer-inner">
+
+<div class="footer-column">
+<div class="footer-brand">🛠️ Smart Business Hub</div>
+<p>
+Your everyday digital toolkit for business, design, documents and calculations. Explore useful online tools and make your work easier.
+</p>
 </div>
-<p>© 2026 Smart Business Hub. All Rights Reserved.</p>
+
+<div class="footer-column">
+<h3>Quick Links</h3>
+<a href="index.html">Home</a>
+<a href="#tools">Our Tools</a>
+<a href="#about">About Us</a>
+</div>
+
+<div class="footer-column">
+<h3>Useful Information</h3>
+<a href="privacy.html">Privacy Policy</a>
+<a href="terms.html">Terms & Conditions</a>
+</div>
+
+</div>
+
+<div class="footer-bottom">
+© 2026 Smart Business Hub. All Rights Reserved.
+</div>
 </footer>
 
 <script>
 const searchInput=document.getElementById("toolSearch");
-const toolCards=document.querySelectorAll(".tool-card");
+const cards=Array.from(document.querySelectorAll(".tool-card"));
+const filterButtons=document.querySelectorAll(".filter-btn");
 const noResults=document.getElementById("noResults");
 
-searchInput.addEventListener("input",function(){
-const searchValue=this.value.toLowerCase().trim();
-let visibleCount=0;
+let activeCategory="all";
 
-toolCards.forEach(function(card){
-const toolName=card.getAttribute("data-name").toLowerCase();
-const toolText=card.innerText.toLowerCase();
+function filterTools(){
 
-if(toolName.includes(searchValue)||toolText.includes(searchValue)){
-card.style.display="";
-visibleCount++;
-}else{
-card.style.display="none";
+ const search=searchInput.value.toLowerCase().trim();
+ let visibleCount=0;
+
+ cards.forEach(card=>{
+
+  const category=card.dataset.category;
+  const keywords=card.dataset.search.toLowerCase();
+  const text=card.innerText.toLowerCase();
+
+  const matchesSearch=
+   keywords.includes(search) || text.includes(search);
+
+  const matchesCategory=
+   activeCategory==="all" || category===activeCategory;
+
+  if(matchesSearch && matchesCategory){
+   card.style.display="flex";
+   visibleCount++;
+  }else{
+   card.style.display="none";
+  }
+ });
+
+ noResults.style.display=visibleCount===0?"block":"none";
 }
-});
 
-noResults.style.display=visibleCount===0?"block":"none";
+searchInput.addEventListener("input",filterTools);
+
+filterButtons.forEach(button=>{
+
+ button.addEventListener("click",()=>{
+
+  filterButtons.forEach(btn=>btn.classList.remove("active"));
+
+  button.classList.add("active");
+
+  activeCategory=button.dataset.filter;
+
+  filterTools();
+ });
 });
 </script>
 
