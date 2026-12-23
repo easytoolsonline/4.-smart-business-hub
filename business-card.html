@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Business Card Maker - Smart Business Hub</title>
+<meta name="description" content="Create and download professional business cards online for free. Add your name, business, contact details and choose your card colors.">
+<meta name="robots" content="index, follow">
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fa;
+ color:#172b43;
+}
+header{
+ background:#10243a;
+ color:white;
+ text-align:center;
+ padding:22px 15px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0;color:#cbd8e8}
+.container{
+ max-width:1000px;
+ margin:30px auto;
+ padding:20px;
+}
+.card{
+ background:white;
+ padding:25px;
+ border-radius:14px;
+ box-shadow:0 4px 18px rgba(0,0,0,.07);
+ margin-bottom:25px;
+}
+h2{margin-top:0}
+label{
+ display:block;
+ font-weight:bold;
+ margin:14px 0 6px;
+}
+input,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #ccd5df;
+ border-radius:8px;
+ font-size:15px;
+ outline:none;
+}
+input:focus,textarea:focus{border-color:#1769aa}
+.color-row{
+ display:flex;
+ gap:20px;
+ flex-wrap:wrap;
+ margin-top:15px;
+}
+.color-row input{
+ width:65px;
+ height:45px;
+ padding:3px;
+ cursor:pointer;
+}
+button{
+ border:0;
+ padding:13px 20px;
+ border-radius:8px;
+ background:#1769aa;
+ color:white;
+ font-size:15px;
+ cursor:pointer;
+ margin-top:18px;
+}
+button:hover{background:#125486}
+.preview{
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:25px 5px;
+ overflow-x:auto;
+}
+.business-card{
+ width:100%;
+ max-width:500px;
+ min-width:300px;
+ aspect-ratio:1.75/1;
+ background:#10243a;
+ color:white;
+ border-radius:12px;
+ padding:27px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ box-shadow:0 8px 25px rgba(0,0,0,.18);
+ overflow:hidden;
+}
+.business-card h2{
+ font-size:clamp(19px,4vw,29px);
+ margin:0 0 5px;
+ overflow-wrap:anywhere;
+}
+.business-card .company{
+ font-size:clamp(12px,2.5vw,17px);
+ color:#42d2e9;
+ font-weight:bold;
+ margin-bottom:17px;
+ overflow-wrap:anywhere;
+}
+.business-card .line{
+ height:3px;
+ width:55px;
+ background:#42d2e9;
+ margin-bottom:15px;
+}
+.details{
+ font-size:clamp(10px,2vw,14px);
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+.back{
+ display:inline-block;
+ margin-top:15px;
+ color:#1769aa;
+ text-decoration:none;
+ font-weight:bold;
+}
+@media(max-width:550px){
+ .container{padding:12px}
+ .card{padding:18px}
+ .business-card{padding:18px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <h1>Smart Business Hub</h1>
+ <p>Free Online Business Card Maker</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+ <h2>Create Your Business Card</h2>
+ <p>Enter your information and customize your professional business card.</p>
+
+ <label for="personName">Your Name</label>
+ <input id="personName" type="text" placeholder="e.g. Ahmed Khan" maxlength="45">
+
+ <label for="companyName">Business / Company Name</label>
+ <input id="companyName" type="text" placeholder="e.g. ABC Solutions" maxlength="45">
+
+ <label for="jobTitle">Job Title / Profession</label>
+ <input id="jobTitle" type="text" placeholder="e.g. Graphic Designer" maxlength="45">
+
+ <label for="phone">Phone Number</label>
+ <input id="phone" type="tel" placeholder="e.g. +92 300 1234567" maxlength="30">
+
+ <label for="email">Email Address</label>
+ <input id="email" type="email" placeholder="e.g. example@email.com" maxlength="60">
+
+ <label for="address">Address / Website</label>
+ <input id="address" type="text" placeholder="e.g. Faisalabad, Pakistan" maxlength="65">
+
+ <div class="color-row">
+  <div>
+   <label for="bgColor">Card Background</label>
+   <input type="color" id="bgColor" value="#10243a">
+  </div>
+  <div>
+   <label for="accentColor">Accent Color</label>
+   <input type="color" id="accentColor" value="#42d2e9">
+  </div>
+ </div>
+
+ <button onclick="updateCard()">Update Card</button>
+ <button onclick="downloadCard()">Download PNG</button>
+</div>
+
+<div class="card">
+ <h2>Business Card Preview</h2>
+
+ <div class="preview">
+  <div class="business-card" id="businessCard">
+   <h2 id="previewName">Your Name</h2>
+   <div class="company" id="previewCompany">Your Business Name</div>
+   <div class="line" id="previewLine"></div>
+   <div class="details">
+    <div id="previewJob">Your Profession</div>
+    <div id="previewPhone">Phone: Your Number</div>
+    <div id="previewEmail">Email: Your Email</div>
+    <div id="previewAddress">Address: Your Location</div>
+   </div>
+  </div>
+ </div>
+ <p>Check your design above before downloading.</p>
+</div>
+
+<a class="back" href="index.html">← Back to Home</a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<script>
+function getValue(id, fallback){
+ const value=document.getElementById(id).value.trim();
+ return value || fallback;
+}
+
+function updateCard(){
+ document.getElementById("previewName").textContent=
+ getValue("personName","Your Name");
+
+ document.getElementById("previewCompany").textContent=
+ getValue("companyName","Your Business Name");
+
+ document.getElementById("previewJob").textContent=
+ getValue("jobTitle","Your Profession");
+
+ document.getElementById("previewPhone").textContent=
+ "Phone: "+getValue("phone","Your Number");
+
+ document.getElementById("previewEmail").textContent=
+ "Email: "+getValue("email","Your Email");
+
+ document.getElementById("previewAddress").textContent=
+ "Address: "+getValue("address","Your Location");
+
+ const bg=document.getElementById("bgColor").value;
+ const accent=document.getElementById("accentColor").value;
+
+ document.getElementById("businessCard").style.background=bg;
+ document.getElementById("previewCompany").style.color=accent;
+ document.getElementById("previewLine").style.background=accent;
+}
+
+function downloadCard(){
+ updateCard();
+
+ const card=document.getElementById("businessCard");
+
+ if(typeof html2canvas==="undefined"){
+  alert("Download library could not load. Please check your internet connection and try again.");
+  return;
+ }
+
+ html2canvas(card,{
+  scale:3,
+  backgroundColor:null,
+  useCORS:true
+ }).then(function(canvas){
+  const link=document.createElement("a");
+  link.download="my-business-card.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+ }).catch(function(){
+  alert("Sorry, the card could not be downloaded. Please try again.");
+ });
+}
+
+document.querySelectorAll("input").forEach(function(input){
+ input.addEventListener("input",updateCard);
+});
+
+updateCard();
+</script>
+
+</body>
+</html>
