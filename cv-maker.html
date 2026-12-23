@@ -4,36 +4,189 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free CV Maker - Smart Business Hub</title>
-<meta name="description" content="Create a professional CV online for free with Smart Business Hub. Enter your details and download your CV as a PDF.">
+<title>Free Professional CV Maker - Smart Business Hub</title>
+<meta name="description" content="Create a professional CV for free. Customize colors, sidebar, borders and profile photo, then download your CV as PDF.">
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172b45}
-header{background:#10243a;color:white;padding:20px;text-align:center}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#172b45;
+}
+header{
+ background:#10243a;
+ color:white;
+ text-align:center;
+ padding:20px;
+}
 header h1{margin:0;font-size:25px}
-header p{margin:8px 0 0;color:#cbd5e1}
-.container{max-width:1100px;margin:25px auto;padding:15px}
-.layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
-.panel,.preview-box{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 14px #00000010}
-h2{margin-top:0;color:#1769aa}
-label{display:block;font-weight:bold;margin:14px 0 6px}
-input,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:7px;font-size:15px}
+header p{margin:7px 0 0;color:#cbd5e1}
+.container{max-width:1250px;margin:25px auto;padding:15px}
+.layout{
+ display:grid;
+ grid-template-columns:360px minmax(0,1fr);
+ gap:22px;
+ align-items:start;
+}
+.panel,.preview-box{
+ background:white;
+ padding:22px;
+ border-radius:12px;
+ box-shadow:0 3px 14px #00000010;
+}
+.panel h2,.preview-box h2{color:#1769aa;margin-top:0}
+label{
+ display:block;
+ font-weight:bold;
+ margin:14px 0 6px;
+ font-size:14px;
+}
+input,textarea,select{
+ width:100%;
+ padding:11px;
+ border:1px solid #cbd5e1;
+ border-radius:7px;
+ font-size:14px;
+ font-family:Arial,sans-serif;
+}
+input[type="color"]{
+ height:45px;
+ padding:4px;
+ cursor:pointer;
+}
+input[type="file"]{background:#f8fafc}
 textarea{min-height:75px;resize:vertical}
-button{border:0;padding:12px 17px;border-radius:7px;background:#1769aa;color:white;font-weight:bold;cursor:pointer;margin-top:15px}
-button:hover{background:#12558b}
-.download{background:#0b987d;width:100%}
-.download:hover{background:#08765f}
-.cv{background:white;color:#26364a;padding:25px;min-height:650px;border:1px solid #dbe3ec;overflow-wrap:anywhere}
-.cv-header{border-bottom:3px solid #1769aa;padding-bottom:15px;margin-bottom:18px}
-.cv h1{margin:0;color:#10243a;font-size:27px}
-.cv h3{color:#1769aa;margin:20px 0 8px;border-bottom:1px solid #dbe3ec;padding-bottom:6px}
-.cv p{line-height:1.5;margin:5px 0;white-space:pre-wrap}
-.contact{font-size:12px;color:#526477;margin-top:8px}
-.cv-section{white-space:pre-wrap;line-height:1.5;font-size:14px}
-footer{text-align:center;padding:20px;color:#64748b}
-@media(max-width:750px){.layout{grid-template-columns:1fr}.cv{min-height:500px}}
+hr{border:0;border-top:1px solid #e2e8f0;margin:22px 0}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:7px;
+ background:#1769aa;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin-top:15px;
+}
+button:hover{opacity:.9}
+.download{background:#0b987d;width:100%;font-size:16px}
+.hint{font-size:12px;color:#64748b;margin-top:5px}
+.cv{
+ --accent:#1769aa;
+ --side:#10243a;
+ --border:#1769aa;
+ background:white;
+ color:#26364a;
+ width:100%;
+ max-width:800px;
+ min-height:850px;
+ margin:auto;
+ display:grid;
+ grid-template-columns:32% 68%;
+ border:3px solid var(--border);
+ overflow:hidden;
+}
+.cv-sidebar{
+ background:var(--side);
+ color:white;
+ padding:25px 18px;
+ min-width:0;
+}
+.photo-wrap{
+ width:145px;
+ height:145px;
+ margin:0 auto 22px;
+ border-radius:50%;
+ overflow:hidden;
+ border:4px solid white;
+ background:#dbe4ef;
+}
+.photo-wrap img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ display:none;
+}
+.photo-placeholder{
+ width:100%;
+ height:100%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#526477;
+ font-size:13px;
+ text-align:center;
+}
+.cv-sidebar h3{
+ font-size:15px;
+ border-bottom:2px solid var(--accent);
+ padding-bottom:7px;
+ margin:24px 0 10px;
+ color:white;
+}
+.cv-sidebar p{
+ font-size:12px;
+ line-height:1.6;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ margin:5px 0;
+}
+.cv-main{
+ padding:32px 25px;
+ min-width:0;
+}
+.cv-main-header{
+ border-bottom:3px solid var(--accent);
+ padding-bottom:18px;
+ margin-bottom:20px;
+}
+.cv-main-header h1{
+ font-size:27px;
+ margin:0 0 7px;
+ color:var(--accent);
+ overflow-wrap:anywhere;
+}
+.cv-main-header p{
+ font-size:15px;
+ color:#64748b;
+ margin:0;
+}
+.cv-main h3{
+ color:var(--accent);
+ font-size:16px;
+ border-bottom:1px solid #dbe3ec;
+ padding-bottom:7px;
+ margin:22px 0 10px;
+}
+.cv-main .section-content{
+ font-size:13px;
+ line-height:1.65;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+}
+.cv-contact{
+ font-size:12px;
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+@media(max-width:900px){
+ .layout{grid-template-columns:1fr}
+ .cv{max-width:100%}
+}
+@media(max-width:500px){
+ .cv{grid-template-columns:34% 66%;min-height:650px}
+ .cv-sidebar{padding:15px 10px}
+ .cv-main{padding:20px 12px}
+ .photo-wrap{width:90px;height:90px}
+ .cv-main-header h1{font-size:20px}
+ .cv-main h3,.cv-sidebar h3{font-size:13px}
+ .cv-main .section-content,.cv-sidebar p{font-size:11px}
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -45,7 +198,7 @@ footer{text-align:center;padding:20px;color:#64748b}
 <div class="layout">
 
 <section class="panel">
-<h2>Enter Your Details</h2>
+<h2>Enter Your CV Details</h2>
 
 <label>Full Name</label>
 <input id="name" placeholder="Your full name">
@@ -62,6 +215,14 @@ footer{text-align:center;padding:20px;color:#64748b}
 <label>Address / City</label>
 <input id="address" placeholder="Your city, country">
 
+<label>Profile Picture</label>
+<input id="photo" type="file" accept="image/*">
+<p class="hint">Upload your picture in JPG, PNG or another image format.</p>
+
+<hr>
+
+<h2>Professional Details</h2>
+
 <label>Professional Summary</label>
 <textarea id="summary" placeholder="Write a short introduction about yourself"></textarea>
 
@@ -77,40 +238,76 @@ footer{text-align:center;padding:20px;color:#64748b}
 <label>Languages</label>
 <textarea id="languages" placeholder="English, Urdu"></textarea>
 
-<label>Certificates / Courses (Optional)</label>
+<label>Certificates / Courses</label>
 <textarea id="certificates" placeholder="Your certificates or courses"></textarea>
 
+<hr>
+
+<h2>Customize CV Design</h2>
+
+<label>CV Main Colour</label>
+<input type="color" id="accentColor" value="#1769aa">
+
+<label>Sidebar Background Colour</label>
+<input type="color" id="sidebarColor" value="#10243a">
+
+<label>CV Border Colour</label>
+<input type="color" id="borderColor" value="#1769aa">
+
 <button class="download" onclick="downloadCV()">Download CV as PDF</button>
+
 </section>
 
 <section class="preview-box">
 <h2>Live CV Preview</h2>
 
 <div class="cv" id="cvPreview">
-<div class="cv-header">
+
+<aside class="cv-sidebar">
+
+<div class="photo-wrap">
+<div class="photo-placeholder" id="photoPlaceholder">Your Photo</div>
+<img id="previewPhoto" alt="Profile photo">
+</div>
+
+<h3>CONTACT</h3>
+<div class="cv-contact">
+<p id="pEmail">Email address</p>
+<p id="pPhone">Phone number</p>
+<p id="pAddress">Your address</p>
+</div>
+
+<h3>SKILLS</h3>
+<p id="pSkills">Your skills will appear here.</p>
+
+<h3>LANGUAGES</h3>
+<p id="pLanguages">Your languages will appear here.</p>
+
+<h3>CERTIFICATES</h3>
+<p id="pCertificates">Your certificates will appear here.</p>
+
+</aside>
+
+<main class="cv-main">
+
+<div class="cv-main-header">
 <h1 id="pName">Your Name</h1>
 <p id="pJob">Your Job Title</p>
-<div class="contact" id="pContact">Email | Phone | Address</div>
 </div>
 
 <h3>PROFESSIONAL SUMMARY</h3>
-<div class="cv-section" id="pSummary">Your professional summary will appear here.</div>
+<div class="section-content" id="pSummary">Your professional summary will appear here.</div>
 
 <h3>EDUCATION</h3>
-<div class="cv-section" id="pEducation">Your education details will appear here.</div>
+<div class="section-content" id="pEducation">Your education details will appear here.</div>
 
 <h3>WORK EXPERIENCE</h3>
-<div class="cv-section" id="pExperience">Your work experience will appear here.</div>
+<div class="section-content" id="pExperience">Your work experience will appear here.</div>
 
-<h3>SKILLS</h3>
-<div class="cv-section" id="pSkills">Your skills will appear here.</div>
-
-<h3>LANGUAGES</h3>
-<div class="cv-section" id="pLanguages">Your languages will appear here.</div>
-
-<h3>CERTIFICATES / COURSES</h3>
-<div class="cv-section" id="pCertificates">Your certificates will appear here.</div>
+</main>
 </div>
+
+<p class="hint">Your CV preview updates automatically when you change your details or colours.</p>
 </section>
 
 </div>
@@ -127,22 +324,6 @@ const fields = [
 "languages","certificates"
 ];
 
-function updatePreview(){
-document.getElementById("pName").textContent =
-document.getElementById("name").value.trim() || "Your Name";
-
-document.getElementById("pJob").textContent =
-document.getElementById("job").value.trim() || "Your Job Title";
-
-let contact = [
-document.getElementById("email").value,
-document.getElementById("phone").value,
-document.getElementById("address").value
-].filter(Boolean);
-
-document.getElementById("pContact").textContent =
-contact.join(" | ") || "Email | Phone | Address";
-
 const mapping = {
 summary:"pSummary",
 education:"pEducation",
@@ -152,17 +333,74 @@ languages:"pLanguages",
 certificates:"pCertificates"
 };
 
-Object.keys(mapping).forEach(id=>{
+function updatePreview(){
+
+document.getElementById("pName").textContent =
+document.getElementById("name").value.trim() || "Your Name";
+
+document.getElementById("pJob").textContent =
+document.getElementById("job").value.trim() || "Your Job Title";
+
+document.getElementById("pEmail").textContent =
+document.getElementById("email").value.trim() || "Email address";
+
+document.getElementById("pPhone").textContent =
+document.getElementById("phone").value.trim() || "Phone number";
+
+document.getElementById("pAddress").textContent =
+document.getElementById("address").value.trim() || "Your address";
+
+Object.keys(mapping).forEach(function(id){
 document.getElementById(mapping[id]).textContent =
 document.getElementById(id).value.trim() || "Not provided";
 });
+
+const cv = document.getElementById("cvPreview");
+
+cv.style.setProperty("--accent",
+document.getElementById("accentColor").value);
+
+cv.style.setProperty("--side",
+document.getElementById("sidebarColor").value);
+
+cv.style.setProperty("--border",
+document.getElementById("borderColor").value);
 }
 
-fields.forEach(id=>{
+fields.forEach(function(id){
 document.getElementById(id).addEventListener("input",updatePreview);
 });
 
+["accentColor","sidebarColor","borderColor"].forEach(function(id){
+document.getElementById(id).addEventListener("input",updatePreview);
+});
+
+document.getElementById("photo").addEventListener("change",function(event){
+
+const file = event.target.files[0];
+
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+alert("Please select a valid image file.");
+event.target.value="";
+return;
+}
+
+const reader = new FileReader();
+
+reader.onload = function(e){
+const img = document.getElementById("previewPhoto");
+img.src = e.target.result;
+img.style.display = "block";
+document.getElementById("photoPlaceholder").style.display = "none";
+};
+
+reader.readAsDataURL(file);
+});
+
 function downloadCV(){
+
 updatePreview();
 
 if(!document.getElementById("name").value.trim()){
@@ -177,16 +415,25 @@ return;
 }
 
 const element = document.getElementById("cvPreview");
+
 const name = document.getElementById("name").value.trim()
 .replace(/[^a-z0-9]+/gi,"-")
 .replace(/^-|-$/g,"") || "My-CV";
 
 const options = {
-margin:10,
+margin:0,
 filename:name+"-CV.pdf",
 image:{type:"jpeg",quality:0.98},
-html2canvas:{scale:2,useCORS:true},
-jsPDF:{unit:"mm",format:"a4",orientation:"portrait"},
+html2canvas:{
+scale:2,
+useCORS:true,
+backgroundColor:"#ffffff"
+},
+jsPDF:{
+unit:"mm",
+format:"a4",
+orientation:"portrait"
+},
 pagebreak:{mode:["css","legacy"]}
 };
 
