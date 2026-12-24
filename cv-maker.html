@@ -4,45 +4,126 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Professional CV Maker - Smart Business Hub</title>
-<meta name="description" content="Create a professional CV for free. Customize colors, sidebar, borders and profile photo, then download your CV as PDF.">
+
+<title>Free Professional CV Maker Online | Smart Business Hub</title>
+<meta name="description" content="Create a professional CV online for free. Add your photo, skills, education and experience. Customize colours, fonts and borders, then download your CV as PDF.">
+<meta name="keywords" content="free CV maker, online CV maker, resume builder, free resume maker, professional CV template">
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/cv-maker.html">
+
+<meta property="og:title" content="Free Professional CV Maker | Smart Business Hub">
+<meta property="og:description" content="Create a professional CV for free with customizable colours, borders and PDF download.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easytoolsonline.github.io/4.-smart-business-hub/cv-maker.html">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Professional CV Maker">
+<meta name="twitter:description" content="Build and download a professional CV online for free.">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebApplication",
+  "name":"Free Professional CV Maker",
+  "url":"https://easytoolsonline.github.io/4.-smart-business-hub/cv-maker.html",
+  "applicationCategory":"BusinessApplication",
+  "operatingSystem":"Any",
+  "description":"A free online CV maker to create, customize and download professional resumes as PDF.",
+  "offers":{
+    "@type":"Offer",
+    "price":"0",
+    "priceCurrency":"USD"
+  },
+  "publisher":{
+    "@type":"Organization",
+    "name":"Smart Business Hub",
+    "url":"https://easytoolsonline.github.io/4.-smart-business-hub/"
+  }
+}
+</script>
 
 <style>
 *{box-sizing:border-box}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#f1f5f9;
  color:#172b45;
 }
+
 header{
  background:#10243a;
  color:white;
  text-align:center;
- padding:20px;
+ padding:24px 15px;
 }
-header h1{margin:0;font-size:25px}
-header p{margin:7px 0 0;color:#cbd5e1}
-.container{max-width:1250px;margin:25px auto;padding:15px}
+
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0;color:#cbd5e1}
+
+nav{
+ background:white;
+ padding:13px;
+ text-align:center;
+ border-bottom:1px solid #e2e8f0;
+}
+
+nav a{
+ color:#1769aa;
+ text-decoration:none;
+ margin:0 10px;
+ font-size:14px;
+ font-weight:bold;
+}
+
+nav a:hover{text-decoration:underline}
+
+.container{
+ max-width:1300px;
+ margin:25px auto;
+ padding:15px;
+}
+
+.intro,.content-section{
+ background:white;
+ padding:23px;
+ border-radius:12px;
+ margin-bottom:22px;
+ line-height:1.8;
+ box-shadow:0 3px 14px #00000008;
+}
+
+.intro h2,.content-section h2{color:#1769aa;margin-top:0}
+
 .layout{
  display:grid;
- grid-template-columns:360px minmax(0,1fr);
+ grid-template-columns:370px minmax(0,1fr);
  gap:22px;
  align-items:start;
 }
+
 .panel,.preview-box{
  background:white;
  padding:22px;
  border-radius:12px;
  box-shadow:0 3px 14px #00000010;
 }
-.panel h2,.preview-box h2{color:#1769aa;margin-top:0}
+
+.panel h2,.preview-box h2{
+ color:#1769aa;
+ margin-top:0;
+ font-size:21px;
+}
+
 label{
  display:block;
  font-weight:bold;
- margin:14px 0 6px;
+ margin:15px 0 6px;
  font-size:14px;
 }
+
 input,textarea,select{
  width:100%;
  padding:11px;
@@ -50,15 +131,39 @@ input,textarea,select{
  border-radius:7px;
  font-size:14px;
  font-family:Arial,sans-serif;
+ background:white;
+ color:#172b45;
 }
+
+input:focus,textarea:focus,select:focus{
+ outline:2px solid #93c5fd;
+ border-color:#1769aa;
+}
+
 input[type="color"]{
  height:45px;
  padding:4px;
  cursor:pointer;
 }
+
 input[type="file"]{background:#f8fafc}
-textarea{min-height:75px;resize:vertical}
-hr{border:0;border-top:1px solid #e2e8f0;margin:22px 0}
+
+input[type="range"]{
+ padding:0;
+ accent-color:#1769aa;
+}
+
+textarea{
+ min-height:80px;
+ resize:vertical;
+}
+
+hr{
+ border:0;
+ border-top:1px solid #e2e8f0;
+ margin:23px 0;
+}
+
 button{
  border:0;
  padding:12px 17px;
@@ -68,31 +173,64 @@ button{
  font-weight:bold;
  cursor:pointer;
  margin-top:15px;
+ font-size:14px;
 }
+
 button:hover{opacity:.9}
-.download{background:#0b987d;width:100%;font-size:16px}
-.hint{font-size:12px;color:#64748b;margin-top:5px}
+
+.download{
+ background:#0b987d;
+ width:100%;
+ font-size:16px;
+ padding:15px;
+}
+
+.reset{
+ background:#64748b;
+ width:100%;
+}
+
+.hint{
+ font-size:12px;
+ color:#64748b;
+ margin-top:5px;
+ line-height:1.5;
+}
+
+.range-value{
+ font-size:13px;
+ color:#1769aa;
+ font-weight:bold;
+}
+
 .cv{
  --accent:#1769aa;
  --side:#10243a;
  --border:#1769aa;
+ --border-width:3px;
+ --border-style:solid;
+ --cvfont:Arial,sans-serif;
+
  background:white;
  color:#26364a;
  width:100%;
- max-width:800px;
- min-height:850px;
+ max-width:794px;
+ min-height:1123px;
  margin:auto;
  display:grid;
  grid-template-columns:32% 68%;
- border:3px solid var(--border);
+ border:var(--border-width) var(--border-style) var(--border);
  overflow:hidden;
+ font-family:var(--cvfont);
 }
+
 .cv-sidebar{
  background:var(--side);
  color:white;
- padding:25px 18px;
+ padding:30px 20px;
  min-width:0;
 }
+
 .photo-wrap{
  width:145px;
  height:145px;
@@ -102,12 +240,16 @@ button:hover{opacity:.9}
  border:4px solid white;
  background:#dbe4ef;
 }
+
+.photo-wrap.square{border-radius:10px}
+
 .photo-wrap img{
  width:100%;
  height:100%;
  object-fit:cover;
  display:none;
 }
+
 .photo-placeholder{
  width:100%;
  height:100%;
@@ -118,71 +260,111 @@ button:hover{opacity:.9}
  font-size:13px;
  text-align:center;
 }
+
 .cv-sidebar h3{
  font-size:15px;
  border-bottom:2px solid var(--accent);
- padding-bottom:7px;
- margin:24px 0 10px;
+ padding-bottom:8px;
+ margin:25px 0 11px;
  color:white;
+ letter-spacing:.6px;
 }
+
 .cv-sidebar p{
  font-size:12px;
- line-height:1.6;
+ line-height:1.7;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
- margin:5px 0;
+ margin:6px 0;
 }
+
 .cv-main{
- padding:32px 25px;
+ padding:38px 28px;
  min-width:0;
 }
+
 .cv-main-header{
  border-bottom:3px solid var(--accent);
- padding-bottom:18px;
- margin-bottom:20px;
+ padding-bottom:20px;
+ margin-bottom:22px;
 }
+
 .cv-main-header h1{
- font-size:27px;
- margin:0 0 7px;
+ font-size:29px;
+ margin:0 0 8px;
  color:var(--accent);
  overflow-wrap:anywhere;
 }
+
 .cv-main-header p{
  font-size:15px;
  color:#64748b;
  margin:0;
 }
+
 .cv-main h3{
  color:var(--accent);
  font-size:16px;
  border-bottom:1px solid #dbe3ec;
- padding-bottom:7px;
- margin:22px 0 10px;
+ padding-bottom:8px;
+ margin:24px 0 12px;
+ letter-spacing:.5px;
 }
+
 .cv-main .section-content{
  font-size:13px;
- line-height:1.65;
+ line-height:1.8;
  white-space:pre-wrap;
  overflow-wrap:anywhere;
 }
+
 .cv-contact{
  font-size:12px;
- line-height:1.7;
+ line-height:1.8;
  overflow-wrap:anywhere;
 }
-footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
-@media(max-width:900px){
+
+.content-section a{
+ color:#1769aa;
+ text-decoration:none;
+ font-weight:bold;
+}
+
+.content-section a:hover{text-decoration:underline}
+
+footer{
+ text-align:center;
+ padding:25px 15px;
+ color:#64748b;
+ font-size:13px;
+}
+
+footer a{
+ color:#1769aa;
+ text-decoration:none;
+ margin:0 7px;
+}
+
+@media(max-width:950px){
  .layout{grid-template-columns:1fr}
  .cv{max-width:100%}
 }
-@media(max-width:500px){
- .cv{grid-template-columns:34% 66%;min-height:650px}
- .cv-sidebar{padding:15px 10px}
- .cv-main{padding:20px 12px}
- .photo-wrap{width:90px;height:90px}
- .cv-main-header h1{font-size:20px}
- .cv-main h3,.cv-sidebar h3{font-size:13px}
- .cv-main .section-content,.cv-sidebar p{font-size:11px}
+
+@media(max-width:520px){
+ .container{padding:10px}
+ .panel,.preview-box{padding:15px}
+ .cv{
+  grid-template-columns:34% 66%;
+  min-height:850px;
+ }
+ .cv-sidebar{padding:16px 9px}
+ .cv-main{padding:22px 12px}
+ .photo-wrap{width:85px;height:85px}
+ .cv-main-header h1{font-size:19px}
+ .cv-main-header p{font-size:12px}
+ .cv-main h3,.cv-sidebar h3{font-size:11px}
+ .cv-main .section-content,.cv-sidebar p,.cv-contact{font-size:10px}
+ nav a{display:inline-block;margin:5px 7px}
 }
 </style>
 </head>
@@ -191,81 +373,136 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
 
 <header>
 <h1>Smart Business Hub</h1>
-<p>Free Professional CV Maker</p>
+<p>Free Professional CV Maker Online</p>
 </header>
 
+<nav>
+<a href="index.html">Home</a>
+<a href="cv-maker.html">CV Maker</a>
+<a href="invoice.html">Invoice Generator</a>
+<a href="logo-maker.html">Logo Maker</a>
+<a href="business-card.html">Business Card Maker</a>
+</nav>
+
 <div class="container">
+
+<section class="intro">
+<h2>Create Your Professional CV for Free</h2>
+<p>
+Build a professional CV online with Smart Business Hub. Add your personal details, education, work experience, skills and profile picture. Customize your CV colours, border thickness, border style and font, then download your finished resume as a PDF.
+</p>
+<p>
+This free online resume builder is suitable for students, fresh graduates, job seekers and experienced professionals. No account or registration is required.
+</p>
+</section>
+
 <div class="layout">
 
 <section class="panel">
+
 <h2>Enter Your CV Details</h2>
 
-<label>Full Name</label>
+<label for="name">Full Name</label>
 <input id="name" placeholder="Your full name">
 
-<label>Job Title</label>
+<label for="job">Job Title</label>
 <input id="job" placeholder="e.g. Graphic Designer">
 
-<label>Email Address</label>
+<label for="email">Email Address</label>
 <input id="email" type="email" placeholder="your@email.com">
 
-<label>Phone Number</label>
+<label for="phone">Phone Number</label>
 <input id="phone" placeholder="+92 300 1234567">
 
-<label>Address / City</label>
+<label for="address">Address / City</label>
 <input id="address" placeholder="Your city, country">
 
-<label>Profile Picture</label>
-<input id="photo" type="file" accept="image/*">
-<p class="hint">Upload your picture in JPG, PNG or another image format.</p>
+<label for="photo">Profile Picture</label>
+<input id="photo" type="file" accept="image/jpeg,image/png,image/webp">
+<p class="hint">Upload JPG, PNG or WebP. Maximum 5 MB.</p>
 
 <hr>
 
 <h2>Professional Details</h2>
 
-<label>Professional Summary</label>
+<label for="summary">Professional Summary</label>
 <textarea id="summary" placeholder="Write a short introduction about yourself"></textarea>
 
-<label>Education</label>
+<label for="education">Education</label>
 <textarea id="education" placeholder="Degree, Institute, Year"></textarea>
 
-<label>Work Experience</label>
+<label for="experience">Work Experience</label>
 <textarea id="experience" placeholder="Job title, Company, Duration and responsibilities"></textarea>
 
-<label>Skills</label>
+<label for="skills">Skills</label>
 <textarea id="skills" placeholder="Graphic Design, MS Office, Communication"></textarea>
 
-<label>Languages</label>
+<label for="languages">Languages</label>
 <textarea id="languages" placeholder="English, Urdu"></textarea>
 
-<label>Certificates / Courses</label>
+<label for="certificates">Certificates / Courses</label>
 <textarea id="certificates" placeholder="Your certificates or courses"></textarea>
 
 <hr>
 
 <h2>Customize CV Design</h2>
 
-<label>CV Main Colour</label>
+<label for="accentColor">CV Main Colour</label>
 <input type="color" id="accentColor" value="#1769aa">
 
-<label>Sidebar Background Colour</label>
+<label for="sidebarColor">Sidebar Background Colour</label>
 <input type="color" id="sidebarColor" value="#10243a">
 
-<label>CV Border Colour</label>
+<label for="fontStyle">CV Font Style</label>
+<select id="fontStyle">
+<option value="Arial, sans-serif">Modern - Arial</option>
+<option value="Georgia, serif">Classic - Georgia</option>
+<option value="'Trebuchet MS', sans-serif">Professional - Trebuchet</option>
+<option value="'Times New Roman', serif">Traditional - Times New Roman</option>
+</select>
+
+<label for="photoShape">Profile Picture Shape</label>
+<select id="photoShape">
+<option value="circle">Round</option>
+<option value="square">Square</option>
+</select>
+
+<hr>
+
+<h2>CV Border Settings</h2>
+
+<label for="borderColor">Border Colour</label>
 <input type="color" id="borderColor" value="#1769aa">
 
-<button class="download" onclick="downloadCV()">Download CV as PDF</button>
+<label for="borderWidth">Border Thickness: <span class="range-value" id="borderWidthValue">3px</span></label>
+<input type="range" id="borderWidth" min="1" max="10" value="3">
+
+<label for="borderStyle">Border Style</label>
+<select id="borderStyle">
+<option value="solid">Solid Border</option>
+<option value="dashed">Dashed Border</option>
+<option value="dotted">Dotted Border</option>
+<option value="double">Double Border</option>
+</select>
+
+<button class="download" type="button" onclick="downloadCV()">Download CV as PDF</button>
+<button class="reset" type="button" onclick="resetCV()">Reset All Details</button>
+
+<p class="hint">
+Your changes will appear automatically in the live CV preview.
+</p>
 
 </section>
 
 <section class="preview-box">
+
 <h2>Live CV Preview</h2>
 
 <div class="cv" id="cvPreview">
 
 <aside class="cv-sidebar">
 
-<div class="photo-wrap">
+<div class="photo-wrap" id="photoWrap">
 <div class="photo-placeholder" id="photoPlaceholder">Your Photo</div>
 <img id="previewPhoto" alt="Profile photo">
 </div>
@@ -307,13 +544,67 @@ footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
 </main>
 </div>
 
-<p class="hint">Your CV preview updates automatically when you change your details or colours.</p>
+<p class="hint">Your CV preview updates automatically when you change your details or design.</p>
+
+</section>
+</div>
+
+<section class="content-section">
+<h2>How to Create a CV Online</h2>
+<ol>
+<li>Enter your full name and job title.</li>
+<li>Add your contact information.</li>
+<li>Upload your professional profile picture.</li>
+<li>Enter your education and work experience.</li>
+<li>Add your skills, languages and certificates.</li>
+<li>Choose your preferred colours and font.</li>
+<li>Customize your border colour, thickness and style.</li>
+<li>Preview your CV and download it as a PDF.</li>
+</ol>
+
+<h2>Why Use Our Free CV Maker?</h2>
+<p>
+Create a clean and organized resume without installing software. Customize your CV design, preview changes instantly and save your resume as a PDF. Your entered CV details and uploaded photo are processed in your browser by this tool.
+</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this CV maker free?</h3>
+<p>Yes. You can create and download your CV using this tool for free.</p>
+
+<h3>Can I add my profile picture?</h3>
+<p>Yes. Upload a JPG, PNG or WebP image and see it in your CV preview.</p>
+
+<h3>Can I customize my CV border?</h3>
+<p>Yes. You can change the border colour, thickness and style. Available styles include solid, dashed, dotted and double.</p>
+
+<h3>Can I download my CV as PDF?</h3>
+<p>Yes. Click the Download CV as PDF button to save your resume as a PDF file. An internet connection is needed to load the PDF library.</p>
+
+<h3>Do I need to create an account?</h3>
+<p>No account or registration is required.</p>
+
+<h2>Explore More Free Tools</h2>
+<p>
+<a href="invoice.html">Invoice Generator</a> |
+<a href="logo-maker.html">Logo Maker</a> |
+<a href="business-card.html">Business Card Maker</a> |
+<a href="qr.html">QR Code Generator</a> |
+<a href="word-counter.html">Word Counter</a> |
+<a href="index.html">All Business Tools</a>
+</p>
 </section>
 
 </div>
-</div>
 
-<footer>© 2026 Smart Business Hub. All Rights Reserved.</footer>
+<footer>
+<p>© 2026 Smart Business Hub. All Rights Reserved.</p>
+<p>
+<a href="index.html">Home</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms & Conditions</a>
+</p>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
@@ -357,21 +648,43 @@ document.getElementById(id).value.trim() || "Not provided";
 
 const cv = document.getElementById("cvPreview");
 
-cv.style.setProperty("--accent",
-document.getElementById("accentColor").value);
+cv.style.setProperty("--accent",document.getElementById("accentColor").value);
+cv.style.setProperty("--side",document.getElementById("sidebarColor").value);
+cv.style.setProperty("--border",document.getElementById("borderColor").value);
+cv.style.setProperty("--cvfont",document.getElementById("fontStyle").value);
 
-cv.style.setProperty("--side",
-document.getElementById("sidebarColor").value);
+cv.style.setProperty(
+"--border-width",
+document.getElementById("borderWidth").value + "px"
+);
 
-cv.style.setProperty("--border",
-document.getElementById("borderColor").value);
+cv.style.setProperty(
+"--border-style",
+document.getElementById("borderStyle").value
+);
+
+document.getElementById("borderWidthValue").textContent =
+document.getElementById("borderWidth").value + "px";
+
+document.getElementById("photoWrap").classList.toggle(
+"square",
+document.getElementById("photoShape").value === "square"
+);
 }
 
 fields.forEach(function(id){
 document.getElementById(id).addEventListener("input",updatePreview);
 });
 
-["accentColor","sidebarColor","borderColor"].forEach(function(id){
+[
+"accentColor",
+"sidebarColor",
+"borderColor",
+"fontStyle",
+"photoShape",
+"borderWidth",
+"borderStyle"
+].forEach(function(id){
 document.getElementById(id).addEventListener("input",updatePreview);
 });
 
@@ -381,8 +694,16 @@ const file = event.target.files[0];
 
 if(!file)return;
 
-if(!file.type.startsWith("image/")){
-alert("Please select a valid image file.");
+const allowedTypes = ["image/jpeg","image/png","image/webp"];
+
+if(!allowedTypes.includes(file.type)){
+alert("Please select a JPG, PNG or WebP image.");
+event.target.value="";
+return;
+}
+
+if(file.size > 5 * 1024 * 1024){
+alert("Please select an image smaller than 5 MB.");
 event.target.value="";
 return;
 }
@@ -399,7 +720,7 @@ document.getElementById("photoPlaceholder").style.display = "none";
 reader.readAsDataURL(file);
 });
 
-function downloadCV(){
+async function downloadCV(){
 
 updatePreview();
 
@@ -427,7 +748,8 @@ image:{type:"jpeg",quality:0.98},
 html2canvas:{
 scale:2,
 useCORS:true,
-backgroundColor:"#ffffff"
+backgroundColor:"#ffffff",
+scrollY:0
 },
 jsPDF:{
 unit:"mm",
@@ -437,7 +759,37 @@ orientation:"portrait"
 pagebreak:{mode:["css","legacy"]}
 };
 
-html2pdf().set(options).from(element).save();
+try{
+await html2pdf().set(options).from(element).save();
+}catch(error){
+console.error(error);
+alert("PDF download nahi ho saka. Dobara try karein.");
+}
+}
+
+function resetCV(){
+
+if(!confirm("Are you sure you want to clear all CV details?"))return;
+
+fields.forEach(function(id){
+document.getElementById(id).value="";
+});
+
+document.getElementById("accentColor").value="#1769aa";
+document.getElementById("sidebarColor").value="#10243a";
+document.getElementById("borderColor").value="#1769aa";
+document.getElementById("fontStyle").selectedIndex=0;
+document.getElementById("photoShape").value="circle";
+document.getElementById("borderWidth").value=3;
+document.getElementById("borderStyle").value="solid";
+document.getElementById("photo").value="";
+
+const img=document.getElementById("previewPhoto");
+img.removeAttribute("src");
+img.style.display="none";
+document.getElementById("photoPlaceholder").style.display="flex";
+
+updatePreview();
 }
 
 updatePreview();
