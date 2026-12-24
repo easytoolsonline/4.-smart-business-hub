@@ -4,34 +4,125 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Professional Logo Maker - Smart Business Hub</title>
-<meta name="description" content="Upload and customize your Canva logos online. Move, resize, add text, change backgrounds and download professional logos for free.">
+
+<title>Free Professional Logo Maker Online | Smart Business Hub</title>
+
+<meta name="description" content="Create and customize professional business logos online for free. Upload your logo, add business text, change colors, resize designs and download PNG, JPG or SVG files.">
+
 <meta name="robots" content="index,follow">
+<meta name="author" content="Smart Business Hub">
+
 <link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/logo-maker.html">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Professional Logo Maker Online - Smart Business Hub">
+<meta property="og:description" content="Create and customize your business logo online. Upload, edit, resize and download your design for free.">
+<meta property="og:url" content="https://easytoolsonline.github.io/4.-smart-business-hub/logo-maker.html">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Professional Logo Maker Online">
+<meta name="twitter:description" content="Design and customize your business logo using Smart Business Hub.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Smart Business Hub Free Logo Maker",
+      "url": "https://easytoolsonline.github.io/4.-smart-business-hub/logo-maker.html",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Any",
+      "description": "A free browser-based logo editor for uploading, customizing, resizing and downloading business logo designs.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Organization",
+      "name": "Smart Business Hub",
+      "url": "https://easytoolsonline.github.io/4.-smart-business-hub/"
+    }
+  ]
+}
+</script>
 
 <style>
 *{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
 body{
  margin:0;
  font-family:Arial,sans-serif;
  background:#f2f5fa;
  color:#172b45;
+ line-height:1.6;
 }
+
 header{
  background:#10243a;
  color:white;
  text-align:center;
- padding:24px 15px;
+ padding:25px 15px;
 }
-header h1{margin:0;font-size:27px}
-header p{color:#cbd9e8;margin:9px 0 0}
-.container{max-width:1150px;margin:25px auto;padding:15px}
+
+header h1{
+ margin:0;
+ font-size:30px;
+}
+
+header p{
+ color:#cbd9e8;
+ margin:8px 0 0;
+}
+
+nav{
+ background:#fff;
+ padding:12px;
+ text-align:center;
+ box-shadow:0 2px 8px rgba(0,0,0,.05);
+}
+
+nav a{
+ display:inline-block;
+ color:#1769aa;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:bold;
+ margin:5px 12px;
+}
+
+nav a:hover{text-decoration:underline}
+
+.container{
+ max-width:1150px;
+ margin:25px auto;
+ padding:15px;
+}
+
+.intro{
+ background:white;
+ padding:22px;
+ border-radius:14px;
+ margin-bottom:20px;
+ box-shadow:0 4px 18px rgba(0,0,0,.05);
+}
+
+.intro h2{
+ color:#1769aa;
+ margin-top:0;
+}
+
 .main{
  display:grid;
  grid-template-columns:340px 1fr;
  gap:20px;
  align-items:start;
 }
+
 .card{
  background:white;
  padding:20px;
@@ -39,13 +130,25 @@ header p{color:#cbd9e8;margin:9px 0 0}
  box-shadow:0 4px 18px rgba(0,0,0,.06);
  margin-bottom:18px;
 }
-h2{font-size:19px;color:#1769aa;margin-top:0}
+
+h2{
+ font-size:20px;
+ color:#1769aa;
+ margin-top:0;
+}
+
+h3{
+ color:#1769aa;
+ font-size:17px;
+}
+
 label{
  display:block;
  font-size:13px;
  font-weight:bold;
  margin:14px 0 6px;
 }
+
 input,select{
  width:100%;
  padding:11px;
@@ -54,8 +157,14 @@ input,select{
  font-size:14px;
  background:white;
 }
-input[type=color]{height:43px;padding:4px}
+
+input[type=color]{
+ height:43px;
+ padding:4px;
+}
+
 input[type=range]{padding:0}
+
 button{
  border:0;
  border-radius:8px;
@@ -63,12 +172,44 @@ button{
  font-size:14px;
  font-weight:bold;
  cursor:pointer;
+ transition:.2s;
 }
-button:disabled{opacity:.5;cursor:not-allowed}
-.primary{background:#1769aa;color:white;width:100%;margin-top:12px}
-.green{background:#159b80;color:white;width:100%;margin-top:10px}
-.dark{background:#10243a;color:white;width:100%;margin-top:10px}
-.danger{background:#b83232;color:white;width:100%;margin-top:10px}
+
+button:hover{filter:brightness(.94)}
+
+button:disabled{
+ opacity:.5;
+ cursor:not-allowed;
+}
+
+.primary{
+ background:#1769aa;
+ color:white;
+ width:100%;
+ margin-top:12px;
+}
+
+.green{
+ background:#159b80;
+ color:white;
+ width:100%;
+ margin-top:10px;
+}
+
+.dark{
+ background:#10243a;
+ color:white;
+ width:100%;
+ margin-top:10px;
+}
+
+.danger{
+ background:#b83232;
+ color:white;
+ width:100%;
+ margin-top:10px;
+}
+
 .preview-area{
  width:100%;
  overflow:hidden;
@@ -83,6 +224,7 @@ button:disabled{opacity:.5;cursor:not-allowed}
  background-size:20px 20px;
  background-position:0 0,0 10px,10px -10px,-10px 0;
 }
+
 canvas{
  display:block;
  width:100%;
@@ -90,21 +232,100 @@ canvas{
  touch-action:none;
  cursor:grab;
 }
+
 canvas:active{cursor:grabbing}
-.small{font-size:12px;color:#718096;line-height:1.6}
+
+.small{
+ font-size:12px;
+ color:#718096;
+ line-height:1.7;
+}
+
 .info{
  background:#eaf4ff;
  padding:12px;
  border-radius:8px;
  color:#285477;
  font-size:13px;
- line-height:1.6;
+ line-height:1.7;
  margin-top:12px;
 }
-.download-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-footer{text-align:center;padding:25px;color:#64748b}
-@media(max-width:750px){
+
+.download-row{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:10px;
+}
+
+.content-section{
+ background:white;
+ padding:22px;
+ border-radius:14px;
+ margin-top:20px;
+ box-shadow:0 4px 18px rgba(0,0,0,.05);
+}
+
+.content-section p,
+.content-section li{
+ color:#52647a;
+ font-size:14px;
+ line-height:1.8;
+}
+
+.feature-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:12px;
+ margin-top:15px;
+}
+
+.feature{
+ background:#f2f7fc;
+ padding:15px;
+ border-radius:10px;
+}
+
+.feature h3{margin-top:0}
+
+.faq{
+ border-bottom:1px solid #e4eaf0;
+ padding:13px 0;
+}
+
+.faq:last-child{border-bottom:0}
+
+.faq h3{margin:0 0 6px}
+
+.tool-links{
+ display:flex;
+ flex-wrap:wrap;
+ gap:12px;
+}
+
+.tool-links a{
+ color:#1769aa;
+ font-weight:bold;
+ text-decoration:none;
+}
+
+.tool-links a:hover{text-decoration:underline}
+
+footer{
+ text-align:center;
+ padding:25px;
+ color:#64748b;
+}
+
+@media(max-width:850px){
  .main{grid-template-columns:1fr}
+ .feature-grid{grid-template-columns:1fr 1fr}
+}
+
+@media(max-width:500px){
+ header h1{font-size:24px}
+ .feature-grid{grid-template-columns:1fr}
+ .container{padding:10px}
+ .card,.content-section,.intro{padding:16px}
 }
 </style>
 </head>
@@ -113,40 +334,60 @@ footer{text-align:center;padding:25px;color:#64748b}
 
 <header>
 <h1>Smart Business Hub</h1>
-<p>Professional Logo Maker & Editor</p>
+<p>Free Professional Logo Maker & Online Logo Editor</p>
 </header>
 
-<div class="container">
+<nav aria-label="Main navigation">
+<a href="index.html">Home</a>
+<a href="logo-maker.html">Logo Maker</a>
+<a href="invoice.html">Invoice Generator</a>
+<a href="cv-maker.html">CV Maker</a>
+</nav>
+
+<main class="container">
+
+<section class="intro">
+<h2>Free Online Professional Logo Maker</h2>
+<p>
+Create and customize a professional business logo with our free online logo editor. Upload an existing logo, add your business name and tagline, adjust its size and position, choose background colors and download your finished design.
+</p>
+<p>
+This tool is useful for small businesses, freelancers, startups, online shops and personal brands. No account or software installation is required.
+</p>
+</section>
+
 <div class="main">
 
 <div>
 
 <div class="card">
-<h2>1. Upload Your Canva Logo</h2>
+<h2>1. Upload Your Logo</h2>
 
-<label>Select Logo Image</label>
+<label for="upload">Select Logo Image</label>
 <input type="file" id="upload" accept="image/png,image/jpeg,image/webp">
 
-<p class="small">Canva se PNG, JPG ya WebP download karke yahan upload karein.</p>
+<p class="small">
+Upload a PNG, JPG or WebP logo image from your device.
+</p>
 
 <button class="danger" id="removeImage">Remove Uploaded Logo</button>
 
 <div class="info">
-Uploaded logo ko preview par mouse se drag karke move karein. Neeche right corner ke handle ko drag karke size change karein.
+Drag your uploaded logo on the preview to move it. Use the bottom-right handle to resize it.
 </div>
 </div>
 
 <div class="card">
 <h2>2. Logo Position & Size</h2>
 
-<label>Logo Size</label>
+<label for="logoSize">Logo Size</label>
 <input type="range" id="logoSize" min="10" max="180" value="100">
 
-<label>Move Left / Right</label>
+<label for="moveX">Move Left / Right</label>
 <input type="range" id="moveX" min="-450" max="450" value="0">
 
-<label>Move Up / Down</label>
-<input type="range" id="moveY" min="-300" max="300" value="0">
+<label for="moveY">Move Up / Down</label>
+<input type="range" id="moveY" min="-450" max="450" value="0">
 
 <button class="dark" id="centerLogo">Center Logo</button>
 </div>
@@ -154,20 +395,20 @@ Uploaded logo ko preview par mouse se drag karke move karein. Neeche right corne
 <div class="card">
 <h2>3. Add Business Text</h2>
 
-<label>Business Name</label>
+<label for="brand">Business Name</label>
 <input id="brand" maxlength="35" placeholder="Enter Business Name">
 
-<label>Tagline</label>
+<label for="tagline">Tagline</label>
 <input id="tagline" maxlength="55" placeholder="Enter Your Tagline">
 
-<label>Text Position</label>
+<label for="textPosition">Text Position</label>
 <select id="textPosition">
 <option value="bottom">Below Logo</option>
 <option value="top">Above Logo</option>
 <option value="center">Center</option>
 </select>
 
-<label>Font Style</label>
+<label for="font">Font Style</label>
 <select id="font">
 <option value="Arial">Modern Sans</option>
 <option value="Georgia">Classic Serif</option>
@@ -176,33 +417,33 @@ Uploaded logo ko preview par mouse se drag karke move karein. Neeche right corne
 <option value="Times New Roman">Luxury Serif</option>
 </select>
 
-<label>Text Size</label>
+<label for="textSize">Text Size</label>
 <input type="range" id="textSize" min="15" max="90" value="45">
 
-<label>Text Color</label>
+<label for="textColor">Text Color</label>
 <input type="color" id="textColor" value="#ffffff">
 </div>
 
 <div class="card">
 <h2>4. Background & Design</h2>
 
-<label>Background Color</label>
+<label for="backgroundColor">Background Color</label>
 <input type="color" id="backgroundColor" value="#101010">
 
-<label>Background Style</label>
+<label for="backgroundStyle">Background Style</label>
 <select id="backgroundStyle">
 <option value="solid">Solid Color</option>
 <option value="gradient">Premium Gradient</option>
 <option value="transparent">Transparent</option>
 </select>
 
-<label>Border Color</label>
+<label for="borderColor">Border Color</label>
 <input type="color" id="borderColor" value="#d4af37">
 
-<label>Border Thickness</label>
+<label for="borderSize">Border Thickness</label>
 <input type="range" id="borderSize" min="0" max="20" value="0">
 
-<label>Canvas Shape</label>
+<label for="canvasShape">Canvas Shape</label>
 <select id="canvasShape">
 <option value="square">Square</option>
 <option value="landscape">Landscape</option>
@@ -216,10 +457,13 @@ Uploaded logo ko preview par mouse se drag karke move karein. Neeche right corne
 
 <div class="card">
 <h2>Live Logo Editor</h2>
-<p class="small">Drag your uploaded logo on the canvas. Use the bottom-right handle to resize it.</p>
+
+<p class="small">
+Your design updates automatically. Drag the logo to move it or use the corner handle to resize it.
+</p>
 
 <div class="preview-area">
-<canvas id="canvas" width="1000" height="1000"></canvas>
+<canvas id="canvas" width="1000" height="1000" aria-label="Logo design preview"></canvas>
 </div>
 
 <div class="download-row">
@@ -229,37 +473,160 @@ Uploaded logo ko preview par mouse se drag karke move karein. Neeche right corne
 
 <button class="dark" id="downloadSVG">Download SVG</button>
 <button class="dark" id="reset">Reset Design</button>
+
+<p class="small">
+Note: SVG download contains your current canvas image inside an SVG file. It is not a fully editable vector logo.
+</p>
 </div>
 
 <div class="card">
-<h2>How to Edit a Canva Logo</h2>
+<h2>How to Use the Free Logo Maker</h2>
+
 <ol class="small" style="line-height:2">
-<li>Open Canva and download your logo as PNG or JPG.</li>
-<li>Upload the downloaded image above.</li>
-<li>Drag it to your preferred position.</li>
-<li>Resize it using the size slider or corner handle.</li>
-<li>Add a new business name or tagline if required.</li>
-<li>Change background, border and text colors.</li>
-<li>Download your finished design.</li>
+<li>Choose a logo image from your computer or phone.</li>
+<li>Upload your PNG, JPG or WebP image.</li>
+<li>Move your logo to the position you prefer.</li>
+<li>Resize it with the size slider or corner handle.</li>
+<li>Enter your business name and tagline.</li>
+<li>Select a font and text color.</li>
+<li>Customize your background and border.</li>
+<li>Choose square, landscape or portrait format.</li>
+<li>Download your finished logo.</li>
 </ol>
 </div>
 
 <div class="card">
 <h2>Important Information</h2>
+
 <p class="small">
-This editor works with image files. If a Canva logo is downloaded as PNG or JPG, its original text and symbols are usually combined into one image. You can move and resize the complete image, but cannot independently change its original letters or symbols here.
+This editor works with image files. If your original Canva design is downloaded as PNG or JPG, its original text and symbols are usually combined into one image. You can move and resize the complete image, but cannot independently edit its original letters or symbols here.
 </p>
+
 <p class="small">
-Your uploaded image is processed in your browser and is not uploaded to our server.
+Your uploaded image is processed locally in your browser. This tool does not upload your image to our server.
 </p>
 </div>
 
 </div>
 </div>
+
+<section class="content-section">
+<h2>Features of Our Free Online Logo Editor</h2>
+
+<div class="feature-grid">
+
+<div class="feature">
+<h3>Upload Your Logo</h3>
+<p class="small">Import an existing PNG, JPG or WebP logo and customize its appearance.</p>
 </div>
+
+<div class="feature">
+<h3>Resize & Move</h3>
+<p class="small">Adjust the size and position of your uploaded design using simple controls.</p>
+</div>
+
+<div class="feature">
+<h3>Add Business Text</h3>
+<p class="small">Add your business name and tagline with different font styles and colors.</p>
+</div>
+
+<div class="feature">
+<h3>Custom Backgrounds</h3>
+<p class="small">Choose solid colors, gradient backgrounds or transparent backgrounds.</p>
+</div>
+
+<div class="feature">
+<h3>Adjust Canvas</h3>
+<p class="small">Create square, landscape and portrait logo layouts.</p>
+</div>
+
+<div class="feature">
+<h3>Download Your Design</h3>
+<p class="small">Export your design as PNG, JPG or an SVG file containing the canvas image.</p>
+</div>
+
+</div>
+</section>
+
+<section class="content-section">
+<h2>Why Is a Professional Business Logo Important?</h2>
+
+<p>
+A business logo helps people recognize your brand. It can be used on websites, social media profiles, business cards, invoices, product packaging and marketing materials.
+</p>
+
+<p>
+A good logo should be clear, readable and suitable for the type of business you operate. Choose colors and fonts that match your brand identity, and use a design that remains recognizable at different sizes.
+</p>
+
+<h3>Tips for Creating a Better Logo</h3>
+
+<ul>
+<li>Keep your logo simple and easy to recognize.</li>
+<li>Choose colors that match your business identity.</li>
+<li>Use readable fonts for your business name.</li>
+<li>Check how your logo looks on light and dark backgrounds.</li>
+<li>Keep a high-quality original copy of your design.</li>
+</ul>
+</section>
+
+<section class="content-section">
+<h2>Frequently Asked Questions</h2>
+
+<div class="faq">
+<h3>1. Is this online logo maker free?</h3>
+<p>This logo editor is available free to use through Smart Business Hub. No account or registration is required.</p>
+</div>
+
+<div class="faq">
+<h3>2. Which image formats can I upload?</h3>
+<p>You can upload PNG, JPG and WebP image files.</p>
+</div>
+
+<div class="faq">
+<h3>3. Can I add my business name?</h3>
+<p>Yes. You can add a business name and tagline, choose a font style and customize text color and size.</p>
+</div>
+
+<div class="faq">
+<h3>4. Can I make my logo background transparent?</h3>
+<p>Yes. Select Transparent under Background Style and download the result as PNG to preserve transparency.</p>
+</div>
+
+<div class="faq">
+<h3>5. Are my uploaded images stored online?</h3>
+<p>No. Your image is processed in your browser and is not uploaded to our server by this tool.</p>
+</div>
+
+<div class="faq">
+<h3>6. Can I edit individual letters in an uploaded Canva logo?</h3>
+<p>Usually no. When a Canva logo is downloaded as a PNG or JPG, its original elements are combined into one image. You can move and resize the whole image, but not separately edit its original elements.</p>
+</div>
+</section>
+
+<section class="content-section">
+<h2>Explore More Free Business Tools</h2>
+
+<p>Discover other useful tools available on Smart Business Hub:</p>
+
+<div class="tool-links">
+<a href="index.html">All Business Tools</a>
+<a href="invoice.html">Invoice Generator</a>
+<a href="cv-maker.html">CV Maker</a>
+<a href="business-card.html">Business Card Maker</a>
+<a href="qr.html">QR Code Generator</a>
+<a href="word-counter.html">Word Counter</a>
+</div>
+</section>
+
+</main>
 
 <footer>
-© 2026 Smart Business Hub. All Rights Reserved.
+<p>© 2026 Smart Business Hub. All Rights Reserved.</p>
+<p>
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms & Conditions</a>
+</p>
 </footer>
 
 <script>
@@ -271,8 +638,12 @@ let logoX = 250;
 let logoY = 180;
 let logoW = 500;
 let logoH = 500;
+let baseW = 500;
+let baseH = 500;
+
 let dragging = false;
 let resizing = false;
+
 let pointerStartX = 0;
 let pointerStartY = 0;
 let originalW = 0;
@@ -285,37 +656,51 @@ const $ = id => document.getElementById(id);
 function setCanvasShape(){
  const shape = $("canvasShape").value;
 
- if(shape==="square"){
-  canvas.width=1000;
-  canvas.height=1000;
- }else if(shape==="landscape"){
-  canvas.width=1400;
-  canvas.height=900;
+ if(shape === "square"){
+  canvas.width = 1000;
+  canvas.height = 1000;
+ }else if(shape === "landscape"){
+  canvas.width = 1400;
+  canvas.height = 900;
  }else{
-  canvas.width=900;
-  canvas.height=1200;
+  canvas.width = 900;
+  canvas.height = 1200;
  }
 
- logoX=(canvas.width-logoW)/2;
- logoY=(canvas.height-logoH)/2;
+ if(logo){
+  const scale = Number($("logoSize").value)/100;
+  const maxW = canvas.width * .75;
+  const maxH = canvas.height * .75;
+  const fit = Math.min(1,maxW/baseW,maxH/baseH);
+
+  logoW = baseW * fit * scale;
+  logoH = baseH * fit * scale;
+ }
+
+ logoX = (canvas.width-logoW)/2;
+ logoY = (canvas.height-logoH)/2;
+
+ $("moveX").value = 0;
+ $("moveY").value = 0;
+
  draw();
 }
 
 function drawBackground(){
- const style=$("backgroundStyle").value;
- const color=$("backgroundColor").value;
+ const style = $("backgroundStyle").value;
+ const color = $("backgroundColor").value;
 
- if(style==="transparent"){
-  return;
- }
+ if(style === "transparent") return;
 
- if(style==="gradient"){
-  const gradient=ctx.createLinearGradient(0,0,canvas.width,canvas.height);
+ if(style === "gradient"){
+  const gradient = ctx.createLinearGradient(
+   0,0,canvas.width,canvas.height
+  );
   gradient.addColorStop(0,color);
   gradient.addColorStop(1,"#253c59");
-  ctx.fillStyle=gradient;
+  ctx.fillStyle = gradient;
  }else{
-  ctx.fillStyle=color;
+  ctx.fillStyle = color;
  }
 
  ctx.fillRect(0,0,canvas.width,canvas.height);
@@ -325,11 +710,11 @@ function draw(){
  ctx.clearRect(0,0,canvas.width,canvas.height);
  drawBackground();
 
- const borderSize=Number($("borderSize").value);
+ const borderSize = Number($("borderSize").value);
 
- if(borderSize>0){
-  ctx.strokeStyle=$("borderColor").value;
-  ctx.lineWidth=borderSize;
+ if(borderSize > 0){
+  ctx.strokeStyle = $("borderColor").value;
+  ctx.lineWidth = borderSize;
   ctx.strokeRect(
    borderSize/2,
    borderSize/2,
@@ -342,97 +727,118 @@ function draw(){
   ctx.drawImage(logo,logoX,logoY,logoW,logoH);
  }
 
- const brand=$("brand").value.trim();
- const tagline=$("tagline").value.trim();
- const position=$("textPosition").value;
- const font=$("font").value;
- const size=Number($("textSize").value);
- const textColor=$("textColor").value;
+ const brand = $("brand").value.trim();
+ const tagline = $("tagline").value.trim();
+ const position = $("textPosition").value;
+ const font = $("font").value;
+ const size = Number($("textSize").value);
+ const textColor = $("textColor").value;
 
  if(brand || tagline){
-  ctx.textAlign="center";
-  ctx.fillStyle=textColor;
-  ctx.font="bold "+size+"px "+font;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "alphabetic";
+  ctx.fillStyle = textColor;
+  ctx.font = "bold "+size+"px "+font;
 
-  let centerX=canvas.width/2;
-  let centerY=canvas.height/2;
+  const centerX = canvas.width/2;
+  let centerY = canvas.height/2;
 
-  if(position==="bottom"){
-   centerY=logo ? Math.min(canvas.height-100,logoY+logoH+size+30) : canvas.height/2;
-  }else if(position==="top"){
-   centerY=logo ? Math.max(size+30,logoY-size-30) : canvas.height/2;
+  if(position === "bottom"){
+   centerY = logo
+    ? Math.min(canvas.height-size-35,logoY+logoH+size+30)
+    : canvas.height/2;
+  }else if(position === "top"){
+   centerY = logo
+    ? Math.max(size+30,logoY-size-30)
+    : canvas.height/2;
   }
 
   if(brand){
-   ctx.fillText(brand,centerX,centerY);
+   ctx.fillText(brand,centerX,centerY,canvas.width*.9);
   }
 
   if(tagline){
-   ctx.font="normal "+Math.max(16,size*0.42)+"px "+font;
-   ctx.fillText(tagline,centerX,centerY+Math.max(25,size*0.65));
+   ctx.font = "normal "+Math.max(16,size*.42)+"px "+font;
+   ctx.fillText(
+    tagline,
+    centerX,
+    centerY+Math.max(25,size*.65),
+    canvas.width*.9
+   );
   }
  }
 
  if(logo){
-  ctx.strokeStyle="#20b8a6";
-  ctx.lineWidth=3;
+  ctx.strokeStyle = "#20b8a6";
+  ctx.lineWidth = 3;
   ctx.setLineDash([10,8]);
   ctx.strokeRect(logoX,logoY,logoW,logoH);
   ctx.setLineDash([]);
 
-  ctx.fillStyle="#20b8a6";
+  ctx.fillStyle = "#20b8a6";
   ctx.fillRect(logoX+logoW-18,logoY+logoH-18,24,24);
  }
 }
 
 $("upload").addEventListener("change",function(){
- const file=this.files[0];
+ const file = this.files[0];
 
- if(!file)return;
+ if(!file) return;
 
  if(!["image/png","image/jpeg","image/webp"].includes(file.type)){
-  alert("Please upload PNG, JPG or WebP image.");
-  this.value="";
+  alert("Please upload a PNG, JPG or WebP image.");
+  this.value = "";
   return;
  }
 
- const reader=new FileReader();
+ const reader = new FileReader();
 
- reader.onload=function(e){
-  const img=new Image();
+ reader.onload = function(e){
+  const img = new Image();
 
-  img.onload=function(){
-   logo=img;
+  img.onload = function(){
+   logo = img;
 
-   const maxWidth=canvas.width*0.65;
-   const maxHeight=canvas.height*0.65;
-   const scale=Math.min(maxWidth/img.width,maxHeight/img.height,1);
+   const maxWidth = canvas.width*.65;
+   const maxHeight = canvas.height*.65;
+   const scale = Math.min(
+    maxWidth/img.width,
+    maxHeight/img.height,
+    1
+   );
 
-   logoW=img.width*scale;
-   logoH=img.height*scale;
+   baseW = img.width*scale;
+   baseH = img.height*scale;
 
-   logoX=(canvas.width-logoW)/2;
-   logoY=(canvas.height-logoH)/2;
+   logoW = baseW;
+   logoH = baseH;
 
-   $("logoSize").value=100;
-   $("moveX").value=0;
-   $("moveY").value=0;
+   logoX = (canvas.width-logoW)/2;
+   logoY = (canvas.height-logoH)/2;
+
+   $("logoSize").value = 100;
+   $("moveX").value = 0;
+   $("moveY").value = 0;
 
    draw();
   };
 
-  img.onerror=function(){
+  img.onerror = function(){
    alert("Could not open this image.");
   };
 
-  img.src=e.target.result;
+  img.src = e.target.result;
+ };
+
+ reader.onerror = function(){
+  alert("Could not read this file.");
  };
 
  reader.readAsDataURL(file);
 });
 
 function pointerPosition(e){
- const rect=canvas.getBoundingClientRect();
+ const rect = canvas.getBoundingClientRect();
 
  return {
   x:(e.clientX-rect.left)*(canvas.width/rect.width),
@@ -441,10 +847,10 @@ function pointerPosition(e){
 }
 
 canvas.addEventListener("pointerdown",function(e){
- if(!logo)return;
+ if(!logo) return;
 
- const p=pointerPosition(e);
- const handle=25;
+ const p = pointerPosition(e);
+ const handle = 25;
 
  if(
   p.x>=logoX+logoW-handle &&
@@ -452,111 +858,129 @@ canvas.addEventListener("pointerdown",function(e){
   p.y>=logoY+logoH-handle &&
   p.y<=logoY+logoH+handle
  ){
-  resizing=true;
-  pointerStartX=p.x;
-  pointerStartY=p.y;
-  originalW=logoW;
-  originalH=logoH;
+  resizing = true;
+  pointerStartX = p.x;
+  pointerStartY = p.y;
+  originalW = logoW;
+  originalH = logoH;
  }else if(
   p.x>=logoX &&
   p.x<=logoX+logoW &&
   p.y>=logoY &&
   p.y<=logoY+logoH
  ){
-  dragging=true;
-  pointerStartX=p.x;
-  pointerStartY=p.y;
-  originalX=logoX;
-  originalY=logoY;
+  dragging = true;
+  pointerStartX = p.x;
+  pointerStartY = p.y;
+  originalX = logoX;
+  originalY = logoY;
  }
 
- if(dragging||resizing){
+ if(dragging || resizing){
   canvas.setPointerCapture(e.pointerId);
  }
 });
 
 canvas.addEventListener("pointermove",function(e){
- const p=pointerPosition(e);
+ const p = pointerPosition(e);
 
  if(dragging){
-  logoX=originalX+(p.x-pointerStartX);
-  logoY=originalY+(p.y-pointerStartY);
+  logoX = originalX+(p.x-pointerStartX);
+  logoY = originalY+(p.y-pointerStartY);
+
   updatePositionSliders();
   draw();
  }
 
  if(resizing){
-  const difference=Math.max(
-   -originalW+30,
-   p.x-pointerStartX
+  const difference = p.x-pointerStartX;
+  const ratio = originalH/originalW;
+
+  logoW = Math.max(30,originalW+difference);
+  logoH = logoW*ratio;
+
+  $("logoSize").value = Math.max(
+   10,
+   Math.min(180,Math.round(logoW/baseW*100))
   );
 
-  const ratio=originalH/originalW;
-  logoW=Math.max(30,originalW+difference);
-  logoH=logoW*ratio;
-
-  $("logoSize").value=Math.min(180,Math.round(logoW/5));
+  updatePositionSliders();
   draw();
  }
 });
 
 function stopPointer(){
- dragging=false;
- resizing=false;
+ dragging = false;
+ resizing = false;
 }
 
 canvas.addEventListener("pointerup",stopPointer);
 canvas.addEventListener("pointercancel",stopPointer);
+canvas.addEventListener("lostpointercapture",stopPointer);
 
 function updatePositionSliders(){
- const centerX=(canvas.width-logoW)/2;
- const centerY=(canvas.height-logoH)/2;
+ const centerX = (canvas.width-logoW)/2;
+ const centerY = (canvas.height-logoH)/2;
 
- $("moveX").value=Math.max(-450,Math.min(450,Math.round(logoX-centerX)));
- $("moveY").value=Math.max(-300,Math.min(300,Math.round(logoY-centerY)));
+ $("moveX").value = Math.max(
+  -450,
+  Math.min(450,Math.round(logoX-centerX))
+ );
+
+ $("moveY").value = Math.max(
+  -450,
+  Math.min(450,Math.round(logoY-centerY))
+ );
 }
 
 $("logoSize").addEventListener("input",function(){
- if(!logo)return;
+ if(!logo) return;
 
- const scale=Number(this.value)/100;
- const ratio=logo.width/logo.height;
+ const scale = Number(this.value)/100;
+ const maxW = canvas.width*.75;
+ const maxH = canvas.height*.75;
+ const fit = Math.min(1,maxW/baseW,maxH/baseH);
 
- logoW=500*scale;
- logoH=logoW/ratio;
+ logoW = baseW*fit*scale;
+ logoH = baseH*fit*scale;
 
- logoX=(canvas.width-logoW)/2;
- logoY=(canvas.height-logoH)/2;
+ logoX = (canvas.width-logoW)/2;
+ logoY = (canvas.height-logoH)/2;
 
- updatePositionSliders();
+ $("moveX").value = 0;
+ $("moveY").value = 0;
+
  draw();
 });
 
 $("moveX").addEventListener("input",function(){
- if(!logo)return;
- logoX=(canvas.width-logoW)/2+Number(this.value);
+ if(!logo) return;
+ logoX = (canvas.width-logoW)/2+Number(this.value);
  draw();
 });
 
 $("moveY").addEventListener("input",function(){
- if(!logo)return;
- logoY=(canvas.height-logoH)/2+Number(this.value);
+ if(!logo) return;
+ logoY = (canvas.height-logoH)/2+Number(this.value);
  draw();
 });
 
 $("centerLogo").addEventListener("click",function(){
- if(!logo)return;
- logoX=(canvas.width-logoW)/2;
- logoY=(canvas.height-logoH)/2;
- $("moveX").value=0;
- $("moveY").value=0;
+ if(!logo) return;
+
+ logoX = (canvas.width-logoW)/2;
+ logoY = (canvas.height-logoH)/2;
+
+ $("moveX").value = 0;
+ $("moveY").value = 0;
+
  draw();
 });
 
 [
-"brand","tagline","textPosition","font","textSize",
-"textColor","backgroundColor","backgroundStyle",
-"borderColor","borderSize"
+ "brand","tagline","textPosition","font","textSize",
+ "textColor","backgroundColor","backgroundStyle",
+ "borderColor","borderSize"
 ].forEach(id=>{
  $(id).addEventListener("input",draw);
  $(id).addEventListener("change",draw);
@@ -565,94 +989,110 @@ $("centerLogo").addEventListener("click",function(){
 $("canvasShape").addEventListener("change",setCanvasShape);
 
 $("removeImage").addEventListener("click",function(){
- logo=null;
- $("upload").value="";
- logoW=500;
- logoH=500;
+ logo = null;
+ $("upload").value = "";
+
+ logoW = 500;
+ logoH = 500;
+ baseW = 500;
+ baseH = 500;
+
  draw();
 });
 
 function downloadFile(type,filename){
- const transparent=$("backgroundStyle").value==="transparent";
-
  canvas.toBlob(function(blob){
   if(!blob){
    alert("Download failed. Please try again.");
    return;
   }
 
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement("a");
-  a.href=url;
-  a.download=filename;
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
   a.click();
+  a.remove();
 
   setTimeout(()=>URL.revokeObjectURL(url),1500);
- },type,type==="image/jpeg"?0.95:undefined);
+ },type,type==="image/jpeg"?.95:undefined);
 }
 
-$("downloadPNG").addEventListener("click",()=>{
+$("downloadPNG").addEventListener("click",function(){
  downloadFile("image/png","Smart-Business-Hub-Logo.png");
 });
 
-$("downloadJPG").addEventListener("click",()=>{
- const oldStyle=$("backgroundStyle").value;
+$("downloadJPG").addEventListener("click",function(){
+ const oldStyle = $("backgroundStyle").value;
 
  if(oldStyle==="transparent"){
-  $("backgroundStyle").value="solid";
+  $("backgroundStyle").value = "solid";
   draw();
  }
 
  downloadFile("image/jpeg","Smart-Business-Hub-Logo.jpg");
 
  if(oldStyle==="transparent"){
-  $("backgroundStyle").value=oldStyle;
+  $("backgroundStyle").value = oldStyle;
   draw();
  }
 });
 
 $("downloadSVG").addEventListener("click",function(){
- const pngURL=canvas.toDataURL("image/png");
+ const pngURL = canvas.toDataURL("image/png");
 
- const svg=
- `<svg xmlns="http://www.w3.org/2000/svg" width="${canvas.width}" height="${canvas.height}">
- <image href="${pngURL}" width="${canvas.width}" height="${canvas.height}"/>
+ const svg = `
+ <svg xmlns="http://www.w3.org/2000/svg"
+ width="${canvas.width}"
+ height="${canvas.height}"
+ viewBox="0 0 ${canvas.width} ${canvas.height}">
+ <image href="${pngURL}"
+ width="${canvas.width}"
+ height="${canvas.height}"/>
  </svg>`;
 
- const blob=new Blob([svg],{type:"image/svg+xml"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;
- a.download="Smart-Business-Hub-Logo.svg";
+ const blob = new Blob([svg],{type:"image/svg+xml"});
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+
+ a.href = url;
+ a.download = "Smart-Business-Hub-Logo.svg";
+ document.body.appendChild(a);
  a.click();
+ a.remove();
 
  setTimeout(()=>URL.revokeObjectURL(url),1500);
 });
 
 $("reset").addEventListener("click",function(){
- logo=null;
- $("upload").value="";
- $("brand").value="";
- $("tagline").value="";
- $("textPosition").value="bottom";
- $("font").value="Arial";
- $("textSize").value=45;
- $("textColor").value="#ffffff";
- $("backgroundColor").value="#101010";
- $("backgroundStyle").value="solid";
- $("borderColor").value="#d4af37";
- $("borderSize").value=0;
- $("canvasShape").value="square";
- $("logoSize").value=100;
- $("moveX").value=0;
- $("moveY").value=0;
+ logo = null;
+ $("upload").value = "";
+ $("brand").value = "";
+ $("tagline").value = "";
+ $("textPosition").value = "bottom";
+ $("font").value = "Arial";
+ $("textSize").value = 45;
+ $("textColor").value = "#ffffff";
+ $("backgroundColor").value = "#101010";
+ $("backgroundStyle").value = "solid";
+ $("borderColor").value = "#d4af37";
+ $("borderSize").value = 0;
+ $("canvasShape").value = "square";
+ $("logoSize").value = 100;
+ $("moveX").value = 0;
+ $("moveY").value = 0;
 
- canvas.width=1000;
- canvas.height=1000;
- logoW=500;
- logoH=500;
- logoX=250;
- logoY=180;
+ canvas.width = 1000;
+ canvas.height = 1000;
+
+ logoW = 500;
+ logoH = 500;
+ baseW = 500;
+ baseH = 500;
+ logoX = 250;
+ logoY = 250;
 
  draw();
 });
