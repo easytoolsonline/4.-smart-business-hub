@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -110,11 +109,13 @@ button.green:hover{background:#066b49}
  text-align:center;
 }
 .preview-box h3{margin:0 0 15px}
-.card-scroll{overflow-x:auto;padding:5px}
+.card-scroll{overflow:hidden;padding:5px}
 .business-card{
  width:525px;
  height:300px;
+ flex-shrink:0;
  margin:0 auto;
+ transform-origin:top left;
  border-radius:12px;
  padding:25px;
  display:flex;
@@ -142,6 +143,9 @@ button.green:hover{background:#066b49}
  max-height:55px;
  object-fit:contain;
  display:none;
+ position:absolute;
+ right:25px;
+ bottom:22px;
 }
 .profile-photo{
  width:83px;
@@ -152,31 +156,31 @@ button.green:hover{background:#066b49}
  display:none;
 }
 .person-name{
- font-size:29px;
+ font-size:calc(29px * var(--k,1));
  font-weight:bold;
  margin:0 0 7px;
  overflow-wrap:anywhere;
 }
 .job{
- font-size:15px;
- margin-bottom:15px;
+ font-size:calc(15px * var(--k,1));
+ margin-bottom:calc(12px * var(--k,1));
  opacity:.9;
 }
 .company-name{
- font-size:17px;
+ font-size:calc(17px * var(--k,1));
  font-weight:bold;
- margin-bottom:12px;
+ margin-bottom:8px;
  overflow-wrap:anywhere;
 }
 .accent-line{
  height:4px;
  width:65px;
- margin:0 0 14px;
+ margin:0 0 10px;
  border-radius:5px;
 }
 .contact-details{
- font-size:13px;
- line-height:1.9;
+ font-size:calc(13px * var(--k,1));
+ line-height:1.6;
  overflow-wrap:anywhere;
 }
 .back-card{
@@ -193,13 +197,13 @@ button.green:hover{background:#066b49}
  margin-bottom:12px;
 }
 .back-company{
- font-size:27px;
+ font-size:calc(27px * var(--k,1));
  font-weight:bold;
  overflow-wrap:anywhere;
 }
 .back-tagline{
- font-size:15px;
- margin:12px 0;
+ font-size:calc(15px * var(--k,1));
+ margin:10px 0;
 }
 .back-line{
  width:65px;
@@ -208,34 +212,16 @@ button.green:hover{background:#066b49}
  margin:4px auto 14px;
 }
 .back-services{
- font-size:14px;
- line-height:1.9;
+ font-size:calc(14px * var(--k,1));
+ line-height:1.7;
+ white-space:pre-line;
  overflow-wrap:anywhere;
 }
 .back-contact{
- font-size:12px;
- margin-top:12px;
+ font-size:calc(12px * var(--k,1));
+ margin-top:10px;
  overflow-wrap:anywhere;
 }
-.template-gradient{
- background:linear-gradient(135deg,#10243a,#1769aa)!important;
-}
-.template-minimal{
- background:#ffffff!important;
- color:#172b43!important;
-}
-.template-minimal .profile-photo{border-color:#1769aa}
-.template-light{
- background:#edf4fa!important;
- color:#10243a!important;
-}
-.template-light .profile-photo{border-color:#1769aa}
-.template-minimal .contact-details,
-.template-light .contact-details{color:#334155}
-.template-minimal .job,
-.template-light .job{color:#475569}
-.template-minimal .back-contact,
-.template-light .back-contact{color:#475569}
 .actions{margin-top:20px}
 .tip{
  background:#eff6ff;
@@ -284,10 +270,12 @@ button.green:hover{background:#066b49}
   page-break-after:always;
  }
  .preview-box h3{display:none}
- .card-scroll{overflow:visible;padding:0}
+ .card-scroll{overflow:visible;padding:0;height:auto!important}
  .business-card{
   margin:0;
   box-shadow:none;
+  transform:none!important;
+  zoom:.64;
   print-color-adjust:exact;
   -webkit-print-color-adjust:exact;
  }
@@ -438,8 +426,7 @@ button.green:hover{background:#066b49}
  </div>
 
  <div class="actions">
-  <button onclick="updateCard()">Update Design</button>
-  <button class="secondary" onclick="resetDesign()">Reset Design</button>
+   <button class="secondary" onclick="resetDesign()">Reset Design</button>
  </div>
 
  <div class="tip">
@@ -574,7 +561,6 @@ function readImage(file, callback){
 
  reader.onload = function(e){
   callback(e.target.result);
-  updateCard();
  };
 
  reader.onerror = function(){
@@ -586,13 +572,68 @@ function readImage(file, callback){
 
 $("logoUpload").addEventListener("change",function(){
  const file=this.files[0];
- if(file) readImage(file,function(data){logoData=data;});
+ if(file) readImage(file,function(data){logoData=data;updateCard();});
 });
 
 $("photoUpload").addEventListener("change",function(){
  const file=this.files[0];
- if(file) readImage(file,function(data){photoData=data;});
+ if(file) readImage(file,function(data){cropSquare(data,function(sq){photoData=sq;updateCard();});});
 });
+
+function cropSquare(data,done){
+ const img=new Image();
+ img.onload=function(){
+  const side=Math.min(img.width,img.height);
+  const c=document.createElement("canvas");
+  c.width=c.height=600;
+  c.getContext("2d").drawImage(img,(img.width-side)/2,(img.height-side)/2,side,side,0,0,600,600);
+  done(c.toDataURL("image/png"));
+ };
+ img.onerror=function(){alert("Image could not be loaded. Please try another image.");};
+ img.src=data;
+}
+
+// html2canvas ignores object-fit, so size the logo to its own shape
+function sizeLogo(img,maxW,maxH){
+ if(!img.naturalWidth) return;
+ const r=Math.min(maxW/img.naturalWidth,maxH/img.naturalHeight);
+ img.style.width=img.naturalWidth*r+"px";
+ img.style.height=img.naturalHeight*r+"px";
+}
+
+function isDark(hex){
+ const n=parseInt(hex.slice(1),16);
+ return (0.299*(n>>16)+0.587*((n>>8)&255)+0.114*(n&255))<150;
+}
+
+function fitText(card){
+ let k=1;
+ card.style.setProperty("--k",k);
+ const logo=$("previewLogo");
+ const overflow=()=>{
+  const box=card.getBoundingClientRect();
+  const scale=box.width/525;
+  const kids=[...card.children].filter(e=>e!==logo && e.offsetParent);
+  return kids.some(e=>{
+   const r=e.getBoundingClientRect();
+   return r.top<box.top+10*scale || r.bottom>box.bottom-10*scale;
+  });
+ };
+ while(k>0.6 && overflow()){
+  k-=0.05;
+  card.style.setProperty("--k",k);
+ }
+}
+
+function scalePreview(){
+ document.querySelectorAll(".card-scroll").forEach(wrap=>{
+  const card=wrap.firstElementChild;
+  const scale=Math.min(1,(wrap.clientWidth-10)/525);
+  card.style.transform="scale("+scale+")";
+  card.style.margin=scale<1?"0":"0 auto";
+  wrap.style.height=(300*scale+10)+"px";
+ });
+}
 
 function updateCard(){
 
@@ -600,10 +641,13 @@ function updateCard(){
  $("previewJob").textContent=value("jobTitle","Your Profession");
  $("previewCompany").textContent=value("companyName","Your Business Name");
 
- $("previewPhone").textContent="Phone: "+value("phone","Your Number");
- $("previewEmail").textContent="Email: "+value("email","Your Email");
- $("previewWebsite").textContent="Website: "+value("website","Your Website");
- $("previewAddress").textContent="Address: "+value("address","Your Location");
+ const contacts=[["phone","previewPhone","Phone: ","Your Number"],["email","previewEmail","Email: ","Your Email"],["website","previewWebsite","Website: ","Your Website"],["address","previewAddress","Address: ","Your Location"]];
+ const started=contacts.some(c=>$(c[0]).value.trim());
+ contacts.forEach(([input,out,label,sample])=>{
+  const text=$(input).value.trim();
+  $(out).textContent=label+(text||sample);
+  $(out).style.display=(started && !text)?"none":"block";
+ });
 
  $("backCompany").textContent=value("companyName","Your Business Name");
  $("backTagline").textContent=value("tagline","Your Business Tagline");
@@ -627,17 +671,13 @@ function updateCard(){
   if(template==="minimal") card.classList.add("template-minimal");
   if(template==="light") card.classList.add("template-light");
 
-  card.style.backgroundColor=bg;
+  card.style.background=template==="gradient"?"linear-gradient(135deg,"+bg+",#1769aa)":bg;
+  card.style.color=isDark(bg)?"#ffffff":"#172b43";
   card.style.borderColor=border;
   card.style.borderWidth=width+"px";
   card.style.borderStyle=style;
   card.style.fontFamily=font;
  });
-
- if(template==="modern"){
-  front.style.background=bg;
-  back.style.background=bg;
- }
 
  $("previewCompany").style.color=accent;
  $("frontLine").style.background=accent;
@@ -655,9 +695,19 @@ function updateCard(){
  $("backLogo").style.display=logoData?"block":"none";
 
  if(logoData){
-  $("previewLogo").src=logoData;
-  $("backLogo").src=logoData;
+  [["previewLogo",80,55],["backLogo",95,65]].forEach(([id,w,h])=>{
+   const img=$(id);
+   img.onload=()=>{sizeLogo(img,w,h);fitText(front);fitText(back);};
+   img.src=logoData;
+   sizeLogo(img,w,h);
+  });
  }
+
+ front.querySelector(".contact-details").style.paddingRight=logoData?"90px":"0";
+ $("previewPhoto").style.borderColor=isDark(bg)?"#ffffff":"#1769aa";
+ scalePreview();
+ fitText(front);
+ fitText(back);
 }
 
 async function createCanvas(id){
@@ -671,7 +721,13 @@ async function createCanvas(id){
   scale:3,
   backgroundColor:null,
   useCORS:true,
-  logging:false
+  logging:false,
+  onclone:doc=>{
+   const card=doc.getElementById(id);
+   card.style.transform="none";
+   card.style.margin="0";
+   card.parentElement.style.overflow="visible";
+  }
  });
 }
 
@@ -741,6 +797,18 @@ function resetDesign(){
 
  updateCard();
 }
+
+const presets={
+ modern:["#10243a","#42d2e9","#42d2e9"],
+ gradient:["#10243a","#7ee3f5","#42d2e9"],
+ minimal:["#ffffff","#1769aa","#1769aa"],
+ light:["#edf4fa","#1769aa","#1769aa"]
+};
+// registered first, so the colours are set before the card redraws
+$("template").addEventListener("input",function(){
+ [$("bgColor").value,$("accentColor").value,$("borderColor").value]=presets[this.value];
+});
+window.addEventListener("resize",scalePreview);
 
 document.querySelectorAll(
  "input:not([type=file]),textarea,select"
