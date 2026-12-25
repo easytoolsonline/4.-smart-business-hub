@@ -4,9 +4,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Business Card Maker - Smart Business Hub</title>
-<meta name="description" content="Create and download professional business cards online for free. Add your name, business, contact details and choose your card colors.">
+
+<title>Free Professional Business Card Maker - Smart Business Hub</title>
+<meta name="description" content="Create professional double-sided business cards for free. Add your logo, photo, customize colours, borders and templates, then download PNG or PDF.">
 <meta name="robots" content="index, follow">
+<link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/business-card.html">
+<meta property="og:title" content="Free Professional Business Card Maker">
+<meta property="og:description" content="Design and download professional front and back business cards for free.">
+<meta property="og:type" content="website">
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -19,248 +25,728 @@ header{
  background:#10243a;
  color:white;
  text-align:center;
- padding:22px 15px;
+ padding:25px 15px;
 }
-header h1{margin:0;font-size:27px}
-header p{margin:8px 0 0;color:#cbd8e8}
+header h1{margin:0;font-size:28px}
+header p{color:#cbd8e8;margin:8px 0 0}
 .container{
- max-width:1000px;
- margin:30px auto;
- padding:20px;
+ max-width:1150px;
+ margin:28px auto;
+ padding:15px;
 }
-.card{
+.panel{
  background:white;
  padding:25px;
- border-radius:14px;
+ border-radius:15px;
  box-shadow:0 4px 18px rgba(0,0,0,.07);
- margin-bottom:25px;
+ margin-bottom:24px;
 }
-h2{margin-top:0}
+h2{margin-top:0;color:#10243a}
+h3{margin-top:24px;color:#1769aa}
+.description{color:#64748b;line-height:1.7}
 label{
  display:block;
  font-weight:bold;
  margin:14px 0 6px;
+ font-size:14px;
 }
-input,textarea{
+input,textarea,select{
  width:100%;
  padding:12px;
- border:1px solid #ccd5df;
+ border:1px solid #cbd5e1;
  border-radius:8px;
  font-size:15px;
- outline:none;
+ background:white;
+ color:#172b43;
 }
-input:focus,textarea:focus{border-color:#1769aa}
-.color-row{
- display:flex;
- gap:20px;
- flex-wrap:wrap;
- margin-top:15px;
+input:focus,textarea:focus,select:focus{
+ outline:2px solid #b8ddf8;
+ border-color:#1769aa;
 }
-.color-row input{
- width:65px;
- height:45px;
- padding:3px;
+textarea{resize:vertical;min-height:75px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:0 18px;
+}
+.full{grid-column:1/-1}
+.customization{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:15px;
+}
+.color-box input[type=color]{
+ height:48px;
+ padding:4px;
  cursor:pointer;
 }
 button{
  border:0;
- padding:13px 20px;
+ padding:13px 19px;
  border-radius:8px;
  background:#1769aa;
  color:white;
  font-size:15px;
+ font-weight:bold;
  cursor:pointer;
- margin-top:18px;
+ margin:7px 5px 0 0;
 }
 button:hover{background:#125486}
-.preview{
- display:flex;
- justify-content:center;
- align-items:center;
- padding:25px 5px;
- overflow-x:auto;
+button.secondary{background:#334155}
+button.secondary:hover{background:#1e293b}
+button.green{background:#07865b}
+button.green:hover{background:#066b49}
+.preview-area{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:22px;
+ margin-top:20px;
 }
-.business-card{
- width:100%;
- max-width:500px;
- min-width:300px;
- aspect-ratio:1.75/1;
- background:#10243a;
- color:white;
+.preview-box{
+ min-width:0;
+ background:#f1f5f9;
  border-radius:12px;
- padding:27px;
+ padding:16px;
+ text-align:center;
+}
+.preview-box h3{margin:0 0 15px}
+.card-scroll{overflow-x:auto;padding:5px}
+.business-card{
+ width:525px;
+ height:300px;
+ margin:0 auto;
+ border-radius:12px;
+ padding:25px;
  display:flex;
+ position:relative;
+ overflow:hidden;
+ text-align:left;
+ color:white;
+ background:#10243a;
+ border:3px solid transparent;
+ box-shadow:0 8px 22px rgba(0,0,0,.16);
+ font-family:Arial,sans-serif;
+}
+.front{
  flex-direction:column;
  justify-content:center;
- box-shadow:0 8px 25px rgba(0,0,0,.18);
- overflow:hidden;
 }
-.business-card h2{
- font-size:clamp(19px,4vw,29px);
- margin:0 0 5px;
- overflow-wrap:anywhere;
+.front-top{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:12px;
 }
-.business-card .company{
- font-size:clamp(12px,2.5vw,17px);
- color:#42d2e9;
+.brand-logo{
+ max-width:80px;
+ max-height:55px;
+ object-fit:contain;
+ display:none;
+}
+.profile-photo{
+ width:83px;
+ height:83px;
+ object-fit:cover;
+ border-radius:50%;
+ border:3px solid white;
+ display:none;
+}
+.person-name{
+ font-size:29px;
  font-weight:bold;
- margin-bottom:17px;
+ margin:0 0 7px;
  overflow-wrap:anywhere;
 }
-.business-card .line{
- height:3px;
- width:55px;
- background:#42d2e9;
+.job{
+ font-size:15px;
  margin-bottom:15px;
+ opacity:.9;
 }
-.details{
- font-size:clamp(10px,2vw,14px);
- line-height:1.8;
+.company-name{
+ font-size:17px;
+ font-weight:bold;
+ margin-bottom:12px;
  overflow-wrap:anywhere;
 }
-.back{
- display:inline-block;
- margin-top:15px;
- color:#1769aa;
- text-decoration:none;
- font-weight:bold;
+.accent-line{
+ height:4px;
+ width:65px;
+ margin:0 0 14px;
+ border-radius:5px;
 }
-@media(max-width:550px){
- .container{padding:12px}
- .card{padding:18px}
- .business-card{padding:18px}
+.contact-details{
+ font-size:13px;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+}
+.back-card{
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+}
+.back-logo{
+ max-width:95px;
+ max-height:65px;
+ object-fit:contain;
+ display:none;
+ margin-bottom:12px;
+}
+.back-company{
+ font-size:27px;
+ font-weight:bold;
+ overflow-wrap:anywhere;
+}
+.back-tagline{
+ font-size:15px;
+ margin:12px 0;
+}
+.back-line{
+ width:65px;
+ height:4px;
+ border-radius:5px;
+ margin:4px auto 14px;
+}
+.back-services{
+ font-size:14px;
+ line-height:1.9;
+ overflow-wrap:anywhere;
+}
+.back-contact{
+ font-size:12px;
+ margin-top:12px;
+ overflow-wrap:anywhere;
+}
+.template-gradient{
+ background:linear-gradient(135deg,#10243a,#1769aa)!important;
+}
+.template-minimal{
+ background:#ffffff!important;
+ color:#172b43!important;
+}
+.template-minimal .profile-photo{border-color:#1769aa}
+.template-light{
+ background:#edf4fa!important;
+ color:#10243a!important;
+}
+.template-light .profile-photo{border-color:#1769aa}
+.template-minimal .contact-details,
+.template-light .contact-details{color:#334155}
+.template-minimal .job,
+.template-light .job{color:#475569}
+.template-minimal .back-contact,
+.template-light .back-contact{color:#475569}
+.actions{margin-top:20px}
+.tip{
+ background:#eff6ff;
+ border-left:4px solid #1769aa;
+ padding:13px;
+ border-radius:7px;
+ line-height:1.6;
+ margin-top:15px;
+}
+.faq{
+ border-top:1px solid #e2e8f0;
+ padding:14px 0;
+}
+.faq h3{font-size:17px;margin:0 0 7px}
+.faq p{margin:0;color:#64748b;line-height:1.6}
+.back-link{
+ display:inline-block;
+ margin:5px 0 25px;
+ color:#1769aa;
+ font-weight:bold;
+ text-decoration:none;
+}
+@media(max-width:750px){
+ .preview-area{grid-template-columns:1fr}
+ .customization{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+ .container{padding:10px}
+ .panel{padding:17px}
+ .grid{grid-template-columns:1fr}
+ .customization{grid-template-columns:1fr}
+ header h1{font-size:23px}
+}
+@media print{
+ body{background:white}
+ header,.editor-panel,.actions,.back-link,.preview-heading,.description,.tip{
+  display:none!important;
+ }
+ .container{margin:0;padding:0;max-width:none}
+ .panel{box-shadow:none;border:0;padding:0;margin:0}
+ .preview-area{display:block;margin:0}
+ .preview-box{
+  background:white;
+  padding:0;
+  margin:0;
+  page-break-after:always;
+ }
+ .preview-box h3{display:none}
+ .card-scroll{overflow:visible;padding:0}
+ .business-card{
+  margin:0;
+  box-shadow:none;
+  print-color-adjust:exact;
+  -webkit-print-color-adjust:exact;
+ }
 }
 </style>
 </head>
+
 <body>
 
 <header>
  <h1>Smart Business Hub</h1>
- <p>Free Online Business Card Maker</p>
+ <p>Free Professional Business Card Maker</p>
 </header>
 
 <div class="container">
 
-<div class="card">
- <h2>Create Your Business Card</h2>
- <p>Enter your information and customize your professional business card.</p>
+<div class="panel editor-panel">
+ <h2>Create Your Professional Business Card</h2>
+ <p class="description">
+ Add your business information, upload your logo or photo and customize both sides of your business card.
+ </p>
 
- <label for="personName">Your Name</label>
- <input id="personName" type="text" placeholder="e.g. Ahmed Khan" maxlength="45">
+ <h3>Personal Information</h3>
 
- <label for="companyName">Business / Company Name</label>
- <input id="companyName" type="text" placeholder="e.g. ABC Solutions" maxlength="45">
-
- <label for="jobTitle">Job Title / Profession</label>
- <input id="jobTitle" type="text" placeholder="e.g. Graphic Designer" maxlength="45">
-
- <label for="phone">Phone Number</label>
- <input id="phone" type="tel" placeholder="e.g. +92 300 1234567" maxlength="30">
-
- <label for="email">Email Address</label>
- <input id="email" type="email" placeholder="e.g. example@email.com" maxlength="60">
-
- <label for="address">Address / Website</label>
- <input id="address" type="text" placeholder="e.g. Faisalabad, Pakistan" maxlength="65">
-
- <div class="color-row">
+ <div class="grid">
   <div>
+   <label for="personName">Your Name</label>
+   <input id="personName" type="text" maxlength="45" placeholder="e.g. Ahmed Khan">
+  </div>
+
+  <div>
+   <label for="jobTitle">Job Title / Profession</label>
+   <input id="jobTitle" type="text" maxlength="45" placeholder="e.g. Graphic Designer">
+  </div>
+
+  <div>
+   <label for="companyName">Business / Company Name</label>
+   <input id="companyName" type="text" maxlength="50" placeholder="e.g. ABC Solutions">
+  </div>
+
+  <div>
+   <label for="tagline">Business Tagline</label>
+   <input id="tagline" type="text" maxlength="65" placeholder="e.g. Creativity Meets Quality">
+  </div>
+
+  <div>
+   <label for="phone">Phone Number</label>
+   <input id="phone" type="tel" maxlength="30" placeholder="+92 300 1234567">
+  </div>
+
+  <div>
+   <label for="email">Email Address</label>
+   <input id="email" type="email" maxlength="60" placeholder="example@email.com">
+  </div>
+
+  <div>
+   <label for="website">Website</label>
+   <input id="website" type="text" maxlength="65" placeholder="www.example.com">
+  </div>
+
+  <div>
+   <label for="address">Address / Location</label>
+   <input id="address" type="text" maxlength="65" placeholder="Faisalabad, Pakistan">
+  </div>
+ </div>
+
+ <h3>Upload Your Logo and Photo</h3>
+
+ <div class="grid">
+  <div>
+   <label for="logoUpload">Business Logo (PNG / JPG)</label>
+   <input id="logoUpload" type="file" accept="image/png,image/jpeg,image/webp">
+  </div>
+
+  <div>
+   <label for="photoUpload">Your Profile Photo (Optional)</label>
+   <input id="photoUpload" type="file" accept="image/png,image/jpeg,image/webp">
+  </div>
+ </div>
+
+ <h3>Back Side Information</h3>
+
+ <div class="grid">
+  <div class="full">
+   <label for="services">Services / Business Details</label>
+   <textarea id="services" maxlength="220" placeholder="Logo Design | Web Design | Printing | Marketing"></textarea>
+  </div>
+
+  <div class="full">
+   <label for="backMessage">Additional Message</label>
+   <input id="backMessage" type="text" maxlength="100" placeholder="Thank you for choosing us!">
+  </div>
+ </div>
+
+ <h3>Design Customization</h3>
+
+ <div class="customization">
+  <div>
+   <label for="template">Choose Template</label>
+   <select id="template">
+    <option value="modern">Modern Professional</option>
+    <option value="gradient">Blue Gradient</option>
+    <option value="minimal">Minimal White</option>
+    <option value="light">Clean Light</option>
+   </select>
+  </div>
+
+  <div>
+   <label for="fontFamily">Font Style</label>
+   <select id="fontFamily">
+    <option value="Arial, sans-serif">Arial</option>
+    <option value="Georgia, serif">Georgia</option>
+    <option value="Verdana, sans-serif">Verdana</option>
+    <option value="'Trebuchet MS', sans-serif">Trebuchet</option>
+    <option value="'Courier New', monospace">Courier New</option>
+   </select>
+  </div>
+
+  <div>
+   <label for="borderStyle">Border Style</label>
+   <select id="borderStyle">
+    <option value="solid">Solid</option>
+    <option value="dashed">Dashed</option>
+    <option value="dotted">Dotted</option>
+    <option value="double">Double</option>
+   </select>
+  </div>
+
+  <div class="color-box">
    <label for="bgColor">Card Background</label>
    <input type="color" id="bgColor" value="#10243a">
   </div>
-  <div>
+
+  <div class="color-box">
    <label for="accentColor">Accent Color</label>
    <input type="color" id="accentColor" value="#42d2e9">
   </div>
- </div>
 
- <button onclick="updateCard()">Update Card</button>
- <button onclick="downloadCard()">Download PNG</button>
-</div>
+  <div class="color-box">
+   <label for="borderColor">Border Color</label>
+   <input type="color" id="borderColor" value="#42d2e9">
+  </div>
 
-<div class="card">
- <h2>Business Card Preview</h2>
-
- <div class="preview">
-  <div class="business-card" id="businessCard">
-   <h2 id="previewName">Your Name</h2>
-   <div class="company" id="previewCompany">Your Business Name</div>
-   <div class="line" id="previewLine"></div>
-   <div class="details">
-    <div id="previewJob">Your Profession</div>
-    <div id="previewPhone">Phone: Your Number</div>
-    <div id="previewEmail">Email: Your Email</div>
-    <div id="previewAddress">Address: Your Location</div>
-   </div>
+  <div>
+   <label for="borderWidth">Border Thickness: <span id="borderValue">3</span> px</label>
+   <input type="range" id="borderWidth" min="0" max="12" value="3">
   </div>
  </div>
- <p>Check your design above before downloading.</p>
+
+ <div class="actions">
+  <button onclick="updateCard()">Update Design</button>
+  <button class="secondary" onclick="resetDesign()">Reset Design</button>
+ </div>
+
+ <div class="tip">
+  <strong>Tip:</strong> Your design updates automatically while you type. You can download both sides separately or together as a PDF.
+ </div>
 </div>
 
-<a class="back" href="index.html">← Back to Home</a>
+<div class="panel">
+ <h2 class="preview-heading">Live Business Card Preview</h2>
+ <p class="description">Check the front and back designs before downloading.</p>
+
+ <div class="preview-area">
+
+  <div class="preview-box">
+   <h3>Front Side</h3>
+   <div class="card-scroll">
+    <div class="business-card front" id="frontCard">
+     <div class="front-top">
+      <div>
+       <div class="person-name" id="previewName">Your Name</div>
+       <div class="job" id="previewJob">Your Profession</div>
+      </div>
+      <img id="previewPhoto" class="profile-photo" alt="Profile photo">
+     </div>
+
+     <div class="company-name" id="previewCompany">Your Business Name</div>
+     <img id="previewLogo" class="brand-logo" alt="Business logo">
+     <div class="accent-line" id="frontLine"></div>
+
+     <div class="contact-details">
+      <div id="previewPhone">Phone: Your Number</div>
+      <div id="previewEmail">Email: Your Email</div>
+      <div id="previewWebsite">Website: Your Website</div>
+      <div id="previewAddress">Address: Your Location</div>
+     </div>
+    </div>
+   </div>
+  </div>
+
+  <div class="preview-box">
+   <h3>Back Side</h3>
+   <div class="card-scroll">
+    <div class="business-card back-card" id="backCard">
+     <img id="backLogo" class="back-logo" alt="Business logo">
+     <div class="back-company" id="backCompany">Your Business Name</div>
+     <div class="back-tagline" id="backTagline">Your Business Tagline</div>
+     <div class="back-line" id="backLine"></div>
+     <div class="back-services" id="previewServices">Your Services</div>
+     <div class="back-contact" id="previewMessage">Thank you for choosing us!</div>
+    </div>
+   </div>
+  </div>
+
+ </div>
+
+ <div class="actions">
+  <button class="green" onclick="downloadPNG('front')">Download Front PNG</button>
+  <button class="green" onclick="downloadPNG('back')">Download Back PNG</button>
+  <button onclick="downloadPDF()">Download Both Sides PDF</button>
+  <button class="secondary" onclick="window.print()">Print Business Card</button>
+ </div>
+
+ <p class="description">
+  For best print results, use a high-quality printer and check your card dimensions before printing.
+ </p>
+</div>
+
+<div class="panel">
+ <h2>How to Create a Business Card</h2>
+ <ol class="description">
+  <li>Enter your name and business information.</li>
+  <li>Upload your company logo and profile photo if needed.</li>
+  <li>Add services and a message for the back side.</li>
+  <li>Choose a template, font, colours and border style.</li>
+  <li>Preview both sides and download your design.</li>
+ </ol>
+
+ <h2>Frequently Asked Questions</h2>
+
+ <div class="faq">
+  <h3>Can I create a business card for free?</h3>
+  <p>Yes. You can create and download your business card without paying or creating an account.</p>
+ </div>
+
+ <div class="faq">
+  <h3>Can I add my own logo?</h3>
+  <p>Yes. Upload your logo image and it will appear on both sides of your card.</p>
+ </div>
+
+ <div class="faq">
+  <h3>Can I download both sides?</h3>
+  <p>Yes. You can download the front and back as separate PNG images or together in a two-page PDF.</p>
+ </div>
+
+ <div class="faq">
+  <h3>Are my uploaded images stored on a server?</h3>
+  <p>No. Images are processed in your browser for this design. They are not uploaded to our server.</p>
+ </div>
+</div>
+
+<a class="back-link" href="index.html">← Back to Smart Business Hub Home</a>
+
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
 <script>
-function getValue(id, fallback){
- const value=document.getElementById(id).value.trim();
- return value || fallback;
+const $ = id => document.getElementById(id);
+
+let logoData = "";
+let photoData = "";
+
+function value(id, fallback){
+ return $(id).value.trim() || fallback;
 }
 
-function updateCard(){
- document.getElementById("previewName").textContent=
- getValue("personName","Your Name");
+function readImage(file, callback){
+ if(!file) return;
 
- document.getElementById("previewCompany").textContent=
- getValue("companyName","Your Business Name");
-
- document.getElementById("previewJob").textContent=
- getValue("jobTitle","Your Profession");
-
- document.getElementById("previewPhone").textContent=
- "Phone: "+getValue("phone","Your Number");
-
- document.getElementById("previewEmail").textContent=
- "Email: "+getValue("email","Your Email");
-
- document.getElementById("previewAddress").textContent=
- "Address: "+getValue("address","Your Location");
-
- const bg=document.getElementById("bgColor").value;
- const accent=document.getElementById("accentColor").value;
-
- document.getElementById("businessCard").style.background=bg;
- document.getElementById("previewCompany").style.color=accent;
- document.getElementById("previewLine").style.background=accent;
-}
-
-function downloadCard(){
- updateCard();
-
- const card=document.getElementById("businessCard");
-
- if(typeof html2canvas==="undefined"){
-  alert("Download library could not load. Please check your internet connection and try again.");
+ if(!file.type.startsWith("image/")){
+  alert("Please select a valid image file.");
   return;
  }
 
- html2canvas(card,{
+ if(file.size > 5 * 1024 * 1024){
+  alert("Please select an image smaller than 5 MB.");
+  return;
+ }
+
+ const reader = new FileReader();
+
+ reader.onload = function(e){
+  callback(e.target.result);
+  updateCard();
+ };
+
+ reader.onerror = function(){
+  alert("Image could not be loaded. Please try another image.");
+ };
+
+ reader.readAsDataURL(file);
+}
+
+$("logoUpload").addEventListener("change",function(){
+ const file=this.files[0];
+ if(file) readImage(file,function(data){logoData=data;});
+});
+
+$("photoUpload").addEventListener("change",function(){
+ const file=this.files[0];
+ if(file) readImage(file,function(data){photoData=data;});
+});
+
+function updateCard(){
+
+ $("previewName").textContent=value("personName","Your Name");
+ $("previewJob").textContent=value("jobTitle","Your Profession");
+ $("previewCompany").textContent=value("companyName","Your Business Name");
+
+ $("previewPhone").textContent="Phone: "+value("phone","Your Number");
+ $("previewEmail").textContent="Email: "+value("email","Your Email");
+ $("previewWebsite").textContent="Website: "+value("website","Your Website");
+ $("previewAddress").textContent="Address: "+value("address","Your Location");
+
+ $("backCompany").textContent=value("companyName","Your Business Name");
+ $("backTagline").textContent=value("tagline","Your Business Tagline");
+ $("previewServices").textContent=value("services","Your Services");
+ $("previewMessage").textContent=value("backMessage","Thank you for choosing us!");
+
+ const front=$("frontCard");
+ const back=$("backCard");
+
+ const template=$("template").value;
+ const bg=$("bgColor").value;
+ const accent=$("accentColor").value;
+ const border=$("borderColor").value;
+ const width=$("borderWidth").value;
+ const style=$("borderStyle").value;
+ const font=$("fontFamily").value;
+
+ [front,back].forEach(card=>{
+  card.classList.remove("template-gradient","template-minimal","template-light");
+  if(template==="gradient") card.classList.add("template-gradient");
+  if(template==="minimal") card.classList.add("template-minimal");
+  if(template==="light") card.classList.add("template-light");
+
+  card.style.backgroundColor=bg;
+  card.style.borderColor=border;
+  card.style.borderWidth=width+"px";
+  card.style.borderStyle=style;
+  card.style.fontFamily=font;
+ });
+
+ if(template==="modern"){
+  front.style.background=bg;
+  back.style.background=bg;
+ }
+
+ $("previewCompany").style.color=accent;
+ $("frontLine").style.background=accent;
+ $("backLine").style.background=accent;
+
+ $("backCompany").style.color=accent;
+ $("backTagline").style.color=accent;
+
+ $("borderValue").textContent=width;
+
+ $("previewPhoto").style.display=photoData?"block":"none";
+ if(photoData) $("previewPhoto").src=photoData;
+
+ $("previewLogo").style.display=logoData?"block":"none";
+ $("backLogo").style.display=logoData?"block":"none";
+
+ if(logoData){
+  $("previewLogo").src=logoData;
+  $("backLogo").src=logoData;
+ }
+}
+
+async function createCanvas(id){
+ if(typeof html2canvas==="undefined"){
+  throw new Error("Download library could not load.");
+ }
+
+ const element=$(id);
+
+ return await html2canvas(element,{
   scale:3,
   backgroundColor:null,
-  useCORS:true
- }).then(function(canvas){
-  const link=document.createElement("a");
-  link.download="my-business-card.png";
-  link.href=canvas.toDataURL("image/png");
-  link.click();
- }).catch(function(){
-  alert("Sorry, the card could not be downloaded. Please try again.");
+  useCORS:true,
+  logging:false
  });
 }
 
-document.querySelectorAll("input").forEach(function(input){
- input.addEventListener("input",updateCard);
+async function downloadPNG(side){
+ try{
+  updateCard();
+
+  const canvas=await createCanvas(side==="front"?"frontCard":"backCard");
+  const link=document.createElement("a");
+
+  link.download=side+"-business-card.png";
+  link.href=canvas.toDataURL("image/png");
+  link.click();
+
+ }catch(error){
+  alert("Sorry, PNG download failed. Please check your internet connection and try again.");
+ }
+}
+
+async function downloadPDF(){
+ try{
+  updateCard();
+
+  if(!window.jspdf || !window.jspdf.jsPDF){
+   alert("PDF library could not load. Please check your internet connection.");
+   return;
+  }
+
+  const frontCanvas=await createCanvas("frontCard");
+  const backCanvas=await createCanvas("backCard");
+
+  const {jsPDF}=window.jspdf;
+
+  const pdf=new jsPDF({
+   orientation:"landscape",
+   unit:"in",
+   format:[3.5,2]
+  });
+
+  pdf.addImage(
+   frontCanvas.toDataURL("image/png"),
+   "PNG",0,0,3.5,2
+  );
+
+  pdf.addPage([3.5,2],"landscape");
+
+  pdf.addImage(
+   backCanvas.toDataURL("image/png"),
+   "PNG",0,0,3.5,2
+  );
+
+  pdf.save("professional-business-card.pdf");
+
+ }catch(error){
+  alert("Sorry, PDF download failed. Please try again.");
+ }
+}
+
+function resetDesign(){
+ $("template").value="modern";
+ $("fontFamily").value="Arial, sans-serif";
+ $("borderStyle").value="solid";
+ $("bgColor").value="#10243a";
+ $("accentColor").value="#42d2e9";
+ $("borderColor").value="#42d2e9";
+ $("borderWidth").value=3;
+
+ updateCard();
+}
+
+document.querySelectorAll(
+ "input:not([type=file]),textarea,select"
+).forEach(element=>{
+ element.addEventListener("input",updateCard);
+ element.addEventListener("change",updateCard);
 });
 
 updateCard();
