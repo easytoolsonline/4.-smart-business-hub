@@ -1,0 +1,662 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Online Document Scanner - Smart Business Hub</title>
+<meta name="description" content="Scan documents using your mobile camera or upload images. Crop, rotate, enhance, add multiple pages and download as PDF or JPG for free.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/scanner.html">
+<meta name="theme-color" content="#10243a">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f3f6fa;
+ color:#172b43;
+}
+header{
+ background:#10243a;
+ color:white;
+ text-align:center;
+ padding:25px 15px;
+}
+header h1{margin:0;font-size:27px}
+header p{color:#cbd8e8;margin:8px 0 0}
+.container{
+ max-width:1050px;
+ margin:25px auto;
+ padding:15px;
+}
+.panel{
+ background:white;
+ padding:24px;
+ border-radius:14px;
+ box-shadow:0 4px 18px rgba(0,0,0,.07);
+ margin-bottom:22px;
+}
+h2{margin-top:0;color:#10243a}
+h3{color:#1769aa}
+.description{color:#64748b;line-height:1.7}
+button,.upload-label{
+ display:inline-block;
+ border:0;
+ padding:13px 18px;
+ border-radius:8px;
+ background:#1769aa;
+ color:white;
+ font-size:14px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:5px 4px 5px 0;
+ text-align:center;
+}
+button:hover,.upload-label:hover{background:#125486}
+button.green{background:#07865b}
+button.green:hover{background:#066b49}
+button.dark{background:#334155}
+button.red{background:#c0392b}
+input[type=file]{display:none}
+input[type=range]{width:100%;accent-color:#1769aa}
+input[type=text]{
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:8px;
+}
+.camera-box{
+ background:#0b1725;
+ border-radius:12px;
+ overflow:hidden;
+ text-align:center;
+}
+video{
+ width:100%;
+ max-height:450px;
+ object-fit:contain;
+ display:block;
+}
+.camera-placeholder{
+ color:white;
+ padding:65px 15px;
+ line-height:1.7;
+}
+.editor-image{
+ width:100%;
+ max-height:550px;
+ display:block;
+}
+.editor-image img{
+ max-width:100%;
+ display:block;
+}
+.cropper-container{max-width:100%}
+.controls{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+.control{
+ background:#f8fafc;
+ border:1px solid #e2e8f0;
+ border-radius:9px;
+ padding:12px;
+}
+.control label{
+ display:block;
+ font-weight:bold;
+ font-size:13px;
+ margin-bottom:9px;
+}
+.filter-buttons{display:flex;flex-wrap:wrap;gap:5px}
+.filter-buttons button{flex:1;min-width:90px}
+.status{
+ padding:12px;
+ border-radius:8px;
+ background:#eff6ff;
+ color:#1769aa;
+ margin-top:12px;
+ line-height:1.5;
+}
+.pages{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(125px,1fr));
+ gap:12px;
+ margin-top:15px;
+}
+.page-item{
+ border:1px solid #dbe3ec;
+ border-radius:9px;
+ padding:8px;
+ text-align:center;
+ background:#f8fafc;
+}
+.page-item img{
+ width:100%;
+ height:130px;
+ object-fit:contain;
+ background:#e2e8f0;
+ border-radius:5px;
+}
+.page-item p{font-size:13px;font-weight:bold}
+.page-item button{font-size:12px;padding:8px}
+.actions{margin-top:15px}
+.back{
+ display:inline-block;
+ color:#1769aa;
+ font-weight:bold;
+ text-decoration:none;
+ margin:8px 0 25px;
+}
+.faq{border-top:1px solid #e2e8f0;padding:14px 0}
+.faq h3{margin:0 0 7px;font-size:17px}
+.faq p{margin:0;color:#64748b;line-height:1.6}
+@media(max-width:600px){
+ .container{padding:10px}
+ .panel{padding:16px}
+ .controls{grid-template-columns:1fr}
+ button,.upload-label{font-size:13px;padding:12px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <h1>Smart Business Hub</h1>
+ <p>Free Online Document Scanner</p>
+</header>
+
+<div class="container">
+
+<div class="panel">
+ <h2>📄 Document Scanner</h2>
+ <p class="description">
+ Scan documents using your mobile camera or upload pictures from your device. Crop, enhance and download your documents as PDF or images.
+ </p>
+
+ <button class="green" id="startCamera">📷 Open Camera</button>
+ <label class="upload-label" for="imageUpload">📁 Upload Document</label>
+ <input type="file" id="imageUpload" accept="image/*" multiple>
+
+ <div class="camera-box" style="margin-top:15px">
+  <div class="camera-placeholder" id="cameraPlaceholder">
+   Camera preview will appear here.<br>
+   Tap Open Camera to start scanning.
+  </div>
+  <video id="camera" autoplay playsinline style="display:none"></video>
+ </div>
+
+ <div class="actions" id="cameraActions" style="display:none">
+  <button class="green" id="capturePhoto">Capture Document</button>
+  <button class="dark" id="switchCamera">Switch Camera</button>
+  <button class="red" id="stopCamera">Stop Camera</button>
+ </div>
+
+ <div class="status" id="status">Ready to scan your first document.</div>
+</div>
+
+<div class="panel" id="editorPanel" style="display:none">
+ <h2>✂️ Edit Your Document</h2>
+ <p class="description">
+ Adjust the crop area, rotate the image and choose a document filter.
+ </p>
+
+ <div class="editor-image">
+  <img id="editImage" alt="Document to edit">
+ </div>
+
+ <div class="actions">
+  <button class="dark" id="rotateLeft">↶ Rotate Left</button>
+  <button class="dark" id="rotateRight">↷ Rotate Right</button>
+  <button class="dark" id="resetCrop">Reset Crop</button>
+ </div>
+
+ <h3>Document Filters</h3>
+ <div class="filter-buttons">
+  <button class="dark filter-btn" data-filter="color">Original</button>
+  <button class="dark filter-btn" data-filter="gray">Grayscale</button>
+  <button class="dark filter-btn" data-filter="bw">Black & White</button>
+ </div>
+
+ <div class="controls" style="margin-top:15px">
+  <div class="control">
+   <label for="brightness">Brightness: <span id="brightnessValue">100%</span></label>
+   <input type="range" id="brightness" min="50" max="160" value="100">
+  </div>
+  <div class="control">
+   <label for="contrast">Contrast: <span id="contrastValue">100%</span></label>
+   <input type="range" id="contrast" min="50" max="200" value="100">
+  </div>
+ </div>
+
+ <div class="actions">
+  <button class="green" id="addPage">➕ Crop & Add Page</button>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>📚 Scanned Pages</h2>
+ <p class="description">Your scanned pages will appear here. You can add multiple pages to one PDF.</p>
+
+ <div id="emptyPages" class="status">No pages scanned yet.</div>
+ <div class="pages" id="pagesList"></div>
+
+ <div class="actions">
+  <button class="green" id="downloadPDF">⬇ Download All Pages PDF</button>
+  <button id="downloadImages">⬇ Download All Images</button>
+  <button class="red" id="clearPages">Clear All Pages</button>
+ </div>
+</div>
+
+<div class="panel">
+ <h2>How to Use Document Scanner</h2>
+ <ol class="description">
+  <li>Open the camera or upload a document image.</li>
+  <li>Adjust the crop area around your document.</li>
+  <li>Rotate and apply a filter if needed.</li>
+  <li>Click Crop & Add Page.</li>
+  <li>Repeat to scan more pages.</li>
+  <li>Download all pages as one PDF.</li>
+ </ol>
+
+ <h2>Frequently Asked Questions</h2>
+
+ <div class="faq">
+  <h3>Does this scanner work on mobile phones?</h3>
+  <p>Yes. It supports mobile browsers and can use your phone camera after you grant permission.</p>
+ </div>
+
+ <div class="faq">
+  <h3>Can I scan multiple pages?</h3>
+  <p>Yes. Add multiple scanned pages and combine them into one PDF file.</p>
+ </div>
+
+ <div class="faq">
+  <h3>Are my documents uploaded to a server?</h3>
+  <p>No. Image processing takes place in your browser. Your documents are not sent to our server by this tool.</p>
+ </div>
+
+ <div class="faq">
+  <h3>Can I use it for free?</h3>
+  <p>Yes. The scanner is free to use without an account or registration.</p>
+ </div>
+</div>
+
+<a class="back" href="index.html">← Back to Smart Business Hub</a>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+const $ = id => document.getElementById(id);
+
+let stream = null;
+let facingMode = "environment";
+let cropper = null;
+let pages = [];
+let currentFilter = "color";
+
+function showStatus(message){
+ $("status").textContent=message;
+}
+
+function stopCamera(){
+ if(stream){
+  stream.getTracks().forEach(track=>track.stop());
+  stream=null;
+ }
+ $("camera").style.display="none";
+ $("cameraActions").style.display="none";
+ $("cameraPlaceholder").style.display="block";
+ $("camera").srcObject=null;
+}
+
+async function startCamera(){
+ if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+  showStatus("Camera is not supported by this browser. Please upload an image instead.");
+  return;
+ }
+
+ stopCamera();
+
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({
+   video:{
+    facingMode:{ideal:facingMode},
+    width:{ideal:1920},
+    height:{ideal:1080}
+   },
+   audio:false
+  });
+
+  $("camera").srcObject=stream;
+  $("camera").style.display="block";
+  $("cameraPlaceholder").style.display="none";
+  $("cameraActions").style.display="block";
+
+  await $("camera").play();
+  showStatus("Camera is ready. Place your document in view and capture it.");
+
+ }catch(error){
+  showStatus("Camera permission was denied or the camera is unavailable. You can upload a document image instead.");
+ }
+}
+
+$("startCamera").addEventListener("click",startCamera);
+$("stopCamera").addEventListener("click",stopCamera);
+
+$("switchCamera").addEventListener("click",async()=>{
+ facingMode=facingMode==="environment"?"user":"environment";
+ await startCamera();
+});
+
+$("capturePhoto").addEventListener("click",()=>{
+ const video=$("camera");
+
+ if(!video.videoWidth){
+  showStatus("Camera is not ready yet.");
+  return;
+ }
+
+ const canvas=document.createElement("canvas");
+ canvas.width=video.videoWidth;
+ canvas.height=video.videoHeight;
+
+ const ctx=canvas.getContext("2d");
+ ctx.drawImage(video,0,0,canvas.width,canvas.height);
+
+ loadEditorImage(canvas.toDataURL("image/jpeg",0.95));
+});
+
+$("imageUpload").addEventListener("change",function(){
+ const files=Array.from(this.files || []);
+
+ if(!files.length)return;
+
+ const file=files[0];
+
+ if(!file.type.startsWith("image/")){
+  showStatus("Please choose an image file.");
+  return;
+ }
+
+ if(file.size>15*1024*1024){
+  showStatus("Please select an image smaller than 15 MB.");
+  return;
+ }
+
+ const reader=new FileReader();
+
+ reader.onload=e=>{
+  loadEditorImage(e.target.result);
+  if(files.length>1){
+   showStatus("First image loaded. Upload the remaining images one at a time.");
+  }
+ };
+
+ reader.readAsDataURL(file);
+ this.value="";
+});
+
+function loadEditorImage(src){
+ if(cropper){
+  cropper.destroy();
+  cropper=null;
+ }
+
+ $("editorPanel").style.display="block";
+ $("editImage").src=src;
+
+ $("brightness").value=100;
+ $("contrast").value=100;
+ $("brightnessValue").textContent="100%";
+ $("contrastValue").textContent="100%";
+ currentFilter="color";
+
+ $("editImage").onload=()=>{
+  cropper=new Cropper($("editImage"),{
+   viewMode:1,
+   dragMode:"crop",
+   autoCropArea:0.9,
+   responsive:true,
+   background:false,
+   movable:true,
+   zoomable:true,
+   rotatable:true,
+   scalable:false
+  });
+
+  $("editorPanel").scrollIntoView({behavior:"smooth"});
+  showStatus("Image loaded. Adjust the crop area and add the page.");
+ };
+}
+
+$("rotateLeft").addEventListener("click",()=>{
+ if(cropper)cropper.rotate(-90);
+});
+
+$("rotateRight").addEventListener("click",()=>{
+ if(cropper)cropper.rotate(90);
+});
+
+$("resetCrop").addEventListener("click",()=>{
+ if(cropper)cropper.reset();
+});
+
+document.querySelectorAll(".filter-btn").forEach(button=>{
+ button.addEventListener("click",()=>{
+  currentFilter=button.dataset.filter;
+  document.querySelectorAll(".filter-btn").forEach(b=>{
+   b.style.outline="none";
+  });
+  button.style.outline="3px solid #42d2e9";
+ });
+});
+
+$("brightness").addEventListener("input",function(){
+ $("brightnessValue").textContent=this.value+"%";
+});
+
+$("contrast").addEventListener("input",function(){
+ $("contrastValue").textContent=this.value+"%";
+});
+
+function enhanceCanvas(canvas){
+ const ctx=canvas.getContext("2d");
+ const image=ctx.getImageData(0,0,canvas.width,canvas.height);
+ const data=image.data;
+
+ const brightness=Number($("brightness").value)/100;
+ const contrast=Number($("contrast").value)/100;
+ const factor=(259*(contrast*255+255))/(255*(259-contrast*255));
+
+ for(let i=0;i<data.length;i+=4){
+  let r=data[i]*brightness;
+  let g=data[i+1]*brightness;
+  let b=data[i+2]*brightness;
+
+  r=factor*(r-128)+128;
+  g=factor*(g-128)+128;
+  b=factor*(b-128)+128;
+
+  if(currentFilter==="gray" || currentFilter==="bw"){
+   const gray=0.299*r+0.587*g+0.114*b;
+   r=g=b=gray;
+  }
+
+  if(currentFilter==="bw"){
+   const threshold=(0.299*r+0.587*g+0.114*b)>165?255:0;
+   r=g=b=threshold;
+  }
+
+  data[i]=Math.max(0,Math.min(255,r));
+  data[i+1]=Math.max(0,Math.min(255,g));
+  data[i+2]=Math.max(0,Math.min(255,b));
+ }
+
+ ctx.putImageData(image,0,0);
+ return canvas;
+}
+
+$("addPage").addEventListener("click",()=>{
+ if(!cropper){
+  showStatus("Please upload or capture an image first.");
+  return;
+ }
+
+ try{
+  const canvas=cropper.getCroppedCanvas({
+   maxWidth:2500,
+   maxHeight:3500,
+   imageSmoothingEnabled:true,
+   imageSmoothingQuality:"high"
+  });
+
+  if(!canvas || !canvas.width){
+   showStatus("Could not crop the image. Please try again.");
+   return;
+  }
+
+  enhanceCanvas(canvas);
+
+  const imageData=canvas.toDataURL("image/jpeg",0.92);
+  pages.push(imageData);
+
+  renderPages();
+  $("editorPanel").style.display="none";
+
+  cropper.destroy();
+  cropper=null;
+
+  showStatus("Page "+pages.length+" added successfully. You can scan another page.");
+
+  $("pagesList").scrollIntoView({behavior:"smooth"});
+
+ }catch(error){
+  showStatus("Could not process the image. Please try again.");
+ }
+});
+
+function renderPages(){
+ $("pagesList").innerHTML="";
+ $("emptyPages").style.display=pages.length?"none":"block";
+
+ pages.forEach((src,index)=>{
+  const item=document.createElement("div");
+  item.className="page-item";
+
+  const img=document.createElement("img");
+  img.src=src;
+  img.alt="Scanned page "+(index+1);
+
+  const title=document.createElement("p");
+  title.textContent="Page "+(index+1);
+
+  const remove=document.createElement("button");
+  remove.className="red";
+  remove.textContent="Remove";
+  remove.addEventListener("click",()=>{
+   pages.splice(index,1);
+   renderPages();
+   showStatus("Page removed.");
+  });
+
+  item.append(img,title,remove);
+  $("pagesList").appendChild(item);
+ });
+}
+
+$("downloadPDF").addEventListener("click",async()=>{
+ if(!pages.length){
+  showStatus("Please scan at least one page first.");
+  return;
+ }
+
+ if(!window.jspdf){
+  showStatus("PDF library could not load. Check your internet connection.");
+  return;
+ }
+
+ try{
+  const {jsPDF}=window.jspdf;
+  const pdf=new jsPDF("p","mm","a4");
+
+  for(let i=0;i<pages.length;i++){
+   if(i>0)pdf.addPage();
+
+   const img=new Image();
+   img.src=pages[i];
+
+   await new Promise((resolve,reject)=>{
+    img.onload=resolve;
+    img.onerror=reject;
+   });
+
+   const pageWidth=210;
+   const pageHeight=297;
+   const margin=8;
+
+   const ratio=Math.min(
+    (pageWidth-margin*2)/img.width,
+    (pageHeight-margin*2)/img.height
+   );
+
+   const width=img.width*ratio;
+   const height=img.height*ratio;
+
+   const x=(pageWidth-width)/2;
+   const y=(pageHeight-height)/2;
+
+   pdf.addImage(pages[i],"JPEG",x,y,width,height);
+  }
+
+  pdf.save("scanned-documents.pdf");
+  showStatus("Your PDF has been downloaded successfully.");
+
+ }catch(error){
+  showStatus("PDF download failed. Please try again.");
+ }
+});
+
+$("downloadImages").addEventListener("click",()=>{
+ if(!pages.length){
+  showStatus("Please scan at least one page first.");
+  return;
+ }
+
+ pages.forEach((src,index)=>{
+  const link=document.createElement("a");
+  link.href=src;
+  link.download="scanned-page-"+(index+1)+".jpg";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+ });
+
+ showStatus("Image downloads started.");
+});
+
+$("clearPages").addEventListener("click",()=>{
+ if(!pages.length)return;
+
+ if(confirm("Are you sure you want to delete all scanned pages?")){
+  pages=[];
+  renderPages();
+  showStatus("All pages cleared.");
+ }
+});
+
+window.addEventListener("beforeunload",stopCamera);
+</script>
+
+</body>
+</html>
