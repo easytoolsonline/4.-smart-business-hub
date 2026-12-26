@@ -1,0 +1,1073 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Cash Flow Manager - Smart Business Hub</title>
+
+<meta name="description" content="Manage business cash flow for free. Track income, expenses, cash balance, monthly financial reports and export transactions online.">
+
+<meta name="keywords" content="free cash flow manager, cash flow tracker, business income expense tracker, cash flow statement, monthly finance report">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/cash-flow.html">
+
+<meta property="og:title" content="Free Cash Flow Manager - Smart Business Hub">
+<meta property="og:description" content="Track business income, expenses and cash flow with free financial reports.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easytoolsonline.github.io/4.-smart-business-hub/cash-flow.html">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#f2f5fa;
+color:#172b4d;
+line-height:1.5;
+}
+
+header{
+background:#10243a;
+color:white;
+padding:18px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.logo span{color:#20b8a6}
+
+header a{
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+
+.hero{
+background:linear-gradient(120deg,#10243a,#1769aa);
+color:white;
+padding:35px 5%;
+}
+
+.hero h1{
+font-size:29px;
+margin-bottom:9px;
+}
+
+.hero p{
+color:#dce9f5;
+max-width:750px;
+}
+
+.container{
+max-width:1200px;
+margin:25px auto;
+padding:0 15px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+margin-bottom:22px;
+}
+
+.stat{
+background:white;
+padding:19px;
+border-radius:12px;
+border:1px solid #e5ebf2;
+box-shadow:0 3px 12px #10243a0b;
+}
+
+.stat small{
+color:#6a788c;
+font-size:13px;
+}
+
+.stat h2{
+font-size:24px;
+margin-top:7px;
+word-break:break-word;
+}
+
+.income-color{color:#07966f}
+.expense-color{color:#dc4545}
+.balance-color{color:#1769aa}
+
+.panel{
+background:white;
+padding:22px;
+border-radius:12px;
+border:1px solid #e5ebf2;
+box-shadow:0 3px 12px #10243a0b;
+margin-bottom:22px;
+}
+
+.panel h2{
+font-size:20px;
+margin-bottom:17px;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+
+.field label{
+display:block;
+font-size:13px;
+font-weight:bold;
+color:#52637a;
+margin-bottom:6px;
+}
+
+.field input,.field select,.field textarea{
+width:100%;
+padding:11px;
+border:1px solid #d8e0eb;
+border-radius:7px;
+font-size:14px;
+outline:none;
+background:white;
+}
+
+.field input:focus,.field select:focus,.field textarea:focus{
+border-color:#1769aa;
+box-shadow:0 0 0 3px #1769aa15;
+}
+
+.field textarea{
+min-height:75px;
+resize:vertical;
+}
+
+.full{grid-column:1/-1}
+
+.buttons{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin-top:16px;
+}
+
+button{
+border:none;
+padding:11px 16px;
+border-radius:7px;
+font-size:13px;
+font-weight:bold;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{
+opacity:.87;
+transform:translateY(-1px);
+}
+
+.primary{background:#1769aa;color:white}
+.green{background:#0b9b79;color:white}
+.gray{background:#e9eef5;color:#263a54}
+.red{background:#dc4545;color:white}
+
+.toolbar{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:16px;
+}
+
+.toolbar input,.toolbar select{
+padding:10px;
+border:1px solid #d8e0eb;
+border-radius:7px;
+font-size:13px;
+background:white;
+}
+
+.toolbar input{flex:1;min-width:180px}
+
+.table-wrap{overflow-x:auto}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:750px;
+}
+
+th{
+background:#f4f7fb;
+color:#53647b;
+font-size:12px;
+text-align:left;
+padding:13px 10px;
+}
+
+td{
+padding:12px 10px;
+border-bottom:1px solid #edf0f5;
+font-size:13px;
+}
+
+.type-badge{
+padding:5px 9px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+}
+
+.income-badge{
+background:#d9f8eb;
+color:#087a52;
+}
+
+.expense-badge{
+background:#ffe0e0;
+color:#bd3030;
+}
+
+.empty{
+text-align:center;
+padding:35px;
+color:#8090a5;
+}
+
+.chart-box{
+height:290px;
+position:relative;
+width:100%;
+}
+
+canvas{
+width:100%;
+height:100%;
+display:block;
+}
+
+.chart-legend{
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:10px;
+font-size:13px;
+color:#53647b;
+}
+
+.dot{
+display:inline-block;
+width:10px;
+height:10px;
+border-radius:50%;
+margin-right:5px;
+}
+
+.note{
+background:#eaf5ff;
+border-left:4px solid #1769aa;
+padding:13px;
+border-radius:7px;
+font-size:13px;
+margin-top:15px;
+color:#42536b;
+}
+
+.content{
+background:white;
+padding:25px;
+border-radius:12px;
+border:1px solid #e5ebf2;
+margin-bottom:22px;
+}
+
+.content h2{
+font-size:21px;
+margin-bottom:10px;
+}
+
+.content h3{
+font-size:16px;
+margin-top:18px;
+margin-bottom:7px;
+}
+
+.content p,.content li{
+color:#586a80;
+font-size:14px;
+}
+
+.content ul{
+padding-left:22px;
+margin-top:8px;
+}
+
+footer{
+background:#10243a;
+color:#dce5ef;
+padding:25px 15px;
+text-align:center;
+font-size:13px;
+}
+
+footer a{
+color:#20b8a6;
+text-decoration:none;
+}
+
+@media(max-width:850px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.form-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:520px){
+.hero h1{font-size:24px}
+.panel{padding:15px}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.stat{padding:14px}
+.stat h2{font-size:20px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Smart<span>Business</span>Hub</div>
+<a href="index.html">← Back to Home</a>
+</header>
+
+<section class="hero">
+<h1>Cash Flow Manager</h1>
+<p>Track your business income and expenses, monitor cash balance and understand your financial performance with a simple free cash flow management tool.</p>
+</section>
+
+<main class="container">
+
+<section class="stats">
+
+<div class="stat">
+<small>Total Income</small>
+<h2 class="income-color" id="totalIncome">0.00</h2>
+</div>
+
+<div class="stat">
+<small>Total Expenses</small>
+<h2 class="expense-color" id="totalExpenses">0.00</h2>
+</div>
+
+<div class="stat">
+<small>Net Cash Flow</small>
+<h2 class="balance-color" id="netFlow">0.00</h2>
+</div>
+
+<div class="stat">
+<small>Total Transactions</small>
+<h2 id="totalTransactions">0</h2>
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2 id="formHeading">Add New Transaction</h2>
+
+<form id="transactionForm">
+
+<div class="form-grid">
+
+<div class="field">
+<label>Transaction Type *</label>
+<select id="type" required>
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+</div>
+
+<div class="field">
+<label>Amount *</label>
+<input type="number" id="amount" min="0.01" step="0.01" placeholder="Enter amount" required>
+</div>
+
+<div class="field">
+<label>Date *</label>
+<input type="date" id="date" required>
+</div>
+
+<div class="field">
+<label>Category *</label>
+<select id="category" required></select>
+</div>
+
+<div class="field">
+<label>Payment Method</label>
+<select id="payment">
+<option>Cash</option>
+<option>Bank Transfer</option>
+<option>Credit Card</option>
+<option>Debit Card</option>
+<option>Online Payment</option>
+<option>Other</option>
+</select>
+</div>
+
+<div class="field">
+<label>Reference / Invoice Number</label>
+<input type="text" id="reference" placeholder="Optional reference">
+</div>
+
+<div class="field full">
+<label>Description *</label>
+<textarea id="description" placeholder="Enter transaction details..." required></textarea>
+</div>
+
+</div>
+
+<div class="buttons">
+<button type="submit" class="primary" id="saveButton">+ Add Transaction</button>
+<button type="button" class="gray" onclick="resetForm()">Clear Form</button>
+</div>
+
+</form>
+
+<div class="note">
+Your financial records are automatically saved in this browser. Your transactions are not uploaded to our website server.
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Financial Overview</h2>
+
+<div class="toolbar">
+<select id="chartPeriod" onchange="renderChart()">
+<option value="all">All Time</option>
+<option value="month">Last 12 Months</option>
+</select>
+</div>
+
+<div class="chart-box">
+<canvas id="cashChart"></canvas>
+</div>
+
+<div class="chart-legend">
+<span><i class="dot" style="background:#0b9b79"></i>Income</span>
+<span><i class="dot" style="background:#dc4545"></i>Expenses</span>
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Transaction History</h2>
+
+<div class="toolbar">
+
+<input type="search" id="searchInput" placeholder="Search description or reference..." oninput="renderTransactions()">
+
+<select id="typeFilter" onchange="renderTransactions()">
+<option value="">All Types</option>
+<option value="income">Income</option>
+<option value="expense">Expense</option>
+</select>
+
+<select id="monthFilter" onchange="renderTransactions()">
+<option value="">All Months</option>
+</select>
+
+</div>
+
+<div class="buttons" style="margin-bottom:15px">
+<button class="green" onclick="exportCSV()">↓ Export CSV / Excel</button>
+<button class="gray" onclick="window.print()">Print / Save PDF</button>
+<button class="red" onclick="clearAll()">Delete All Transactions</button>
+</div>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Type</th>
+<th>Description</th>
+<th>Category</th>
+<th>Payment</th>
+<th>Reference</th>
+<th>Amount</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="transactionTable">
+<tr>
+<td colspan="8" class="empty">No transactions added yet.</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
+</section>
+
+<section class="content">
+
+<h2>Free Business Cash Flow Management Tool</h2>
+
+<p>Cash flow management helps businesses understand how money enters and leaves their operations. Smart Business Hub offers a simple online cash flow manager for freelancers, shop owners, startups and small businesses.</p>
+
+<h3>Key Features</h3>
+
+<ul>
+<li>Record business income and expenses.</li>
+<li>Organize transactions by category.</li>
+<li>Track dates, payment methods and references.</li>
+<li>Calculate total income and expenses automatically.</li>
+<li>Monitor net cash flow.</li>
+<li>View an income and expense chart.</li>
+<li>Search and filter transaction history.</li>
+<li>Export records as CSV files.</li>
+<li>Save records locally in your browser.</li>
+</ul>
+
+<h3>How to Use the Cash Flow Manager</h3>
+
+<p>Select income or expense, enter the amount, date and category, then add a description. Click Add Transaction to save your record. The dashboard and chart will update automatically.</p>
+
+<h3>Frequently Asked Questions</h3>
+
+<h3>Is this cash flow manager free?</h3>
+<p>Yes. You can use the tool for free without creating an account.</p>
+
+<h3>Can I track both income and expenses?</h3>
+<p>Yes. You can record both types of transactions and view their totals separately.</p>
+
+<h3>Can I export financial records?</h3>
+<p>Yes. You can export transactions to a CSV file that can be opened in spreadsheet software.</p>
+
+<h3>Where is my financial data saved?</h3>
+<p>Your records are stored locally in your browser using local storage. They are not automatically synchronized between devices.</p>
+
+<h3>Does net cash flow mean my bank balance?</h3>
+<p>No. Net cash flow here is calculated from the transactions recorded in this tool. It is not connected to your bank account and does not automatically represent your actual bank balance.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Smart Business Hub. All Rights Reserved.</p>
+<p style="margin-top:8px">
+<a href="index.html">Home</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+
+const STORAGE_KEY = "sbh_cash_flow_transactions_v1";
+
+let transactions = [];
+let editingId = null;
+
+try{
+transactions = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+if(!Array.isArray(transactions)) transactions=[];
+}catch(e){
+transactions=[];
+}
+
+const $ = id => document.getElementById(id);
+
+const categories = {
+income:[
+"Sales",
+"Services",
+"Freelance Work",
+"Investment Income",
+"Interest",
+"Other Income"
+],
+expense:[
+"Inventory / Purchases",
+"Rent",
+"Salaries",
+"Utilities",
+"Marketing",
+"Transport",
+"Office Supplies",
+"Maintenance",
+"Taxes",
+"Other Expenses"
+]
+};
+
+function today(){
+
+const d = new Date();
+const offset = d.getTimezoneOffset();
+
+return new Date(d.getTime()-offset*60000)
+.toISOString().slice(0,10);
+
+}
+
+function currencySymbol(){
+return "Rs. ";
+}
+
+function money(value){
+return currencySymbol()+Number(value||0).toLocaleString(undefined,{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+}
+
+function escapeHTML(value){
+return String(value??"").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+}
+
+function saveData(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify(transactions));
+}
+
+function updateCategories(selected){
+
+const type = $("type").value;
+const list = categories[type];
+
+$("category").innerHTML = list.map(c=>
+`<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`
+).join("");
+
+if(selected && list.includes(selected)){
+$("category").value=selected;
+}
+
+}
+
+$("type").addEventListener("change",()=>updateCategories());
+
+function updateStats(){
+
+const income = transactions
+.filter(t=>t.type==="income")
+.reduce((sum,t)=>sum+Number(t.amount),0);
+
+const expenses = transactions
+.filter(t=>t.type==="expense")
+.reduce((sum,t)=>sum+Number(t.amount),0);
+
+const net = income-expenses;
+
+$("totalIncome").textContent=money(income);
+$("totalExpenses").textContent=money(expenses);
+$("netFlow").textContent=money(net);
+$("netFlow").style.color=net>=0?"#1769aa":"#dc4545";
+$("totalTransactions").textContent=transactions.length;
+
+}
+
+$("transactionForm").addEventListener("submit",function(e){
+
+e.preventDefault();
+
+const amount=Number($("amount").value);
+
+if(!Number.isFinite(amount)||amount<=0){
+alert("Please enter a valid amount greater than zero.");
+return;
+}
+
+const data={
+type:$("type").value,
+amount,
+date:$("date").value,
+category:$("category").value,
+payment:$("payment").value,
+reference:$("reference").value.trim(),
+description:$("description").value.trim()
+};
+
+if(!data.date||!data.description||!data.category){
+alert("Please complete all required fields.");
+return;
+}
+
+if(editingId){
+
+const index=transactions.findIndex(t=>t.id===editingId);
+
+if(index!==-1){
+transactions[index]={...transactions[index],...data};
+}
+
+}else{
+
+transactions.push({
+id:Date.now().toString()+Math.random().toString(36).slice(2,7),
+...data,
+created:new Date().toISOString()
+});
+
+}
+
+saveData();
+resetForm();
+refresh();
+
+});
+
+function resetForm(){
+
+$("transactionForm").reset();
+$("date").value=today();
+
+editingId=null;
+
+$("formHeading").textContent="Add New Transaction";
+$("saveButton").textContent="+ Add Transaction";
+
+updateCategories();
+
+}
+
+function editTransaction(id){
+
+const t=transactions.find(t=>t.id===id);
+if(!t)return;
+
+editingId=id;
+
+$("type").value=t.type;
+updateCategories(t.category);
+
+$("amount").value=t.amount;
+$("date").value=t.date;
+$("category").value=t.category;
+$("payment").value=t.payment;
+$("reference").value=t.reference||"";
+$("description").value=t.description;
+
+$("formHeading").textContent="Edit Transaction";
+$("saveButton").textContent="Save Changes";
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+function deleteTransaction(id){
+
+const t=transactions.find(t=>t.id===id);
+if(!t)return;
+
+if(!confirm("Delete this transaction?"))return;
+
+transactions=transactions.filter(t=>t.id!==id);
+
+if(editingId===id)resetForm();
+
+saveData();
+refresh();
+
+}
+
+function renderTransactions(){
+
+const search=$("searchInput").value.toLowerCase();
+const type=$("typeFilter").value;
+const month=$("monthFilter").value;
+
+const filtered=transactions
+.filter(t=>{
+
+const matchesSearch=
+[t.description,t.reference,t.category]
+.join(" ").toLowerCase().includes(search);
+
+const matchesType=!type||t.type===type;
+const matchesMonth=!month||t.date.startsWith(month);
+
+return matchesSearch&&matchesType&&matchesMonth;
+
+})
+.sort((a,b)=>b.date.localeCompare(a.date));
+
+const tbody=$("transactionTable");
+
+if(!filtered.length){
+tbody.innerHTML='<tr><td colspan="8" class="empty">No matching transactions found.</td></tr>';
+return;
+}
+
+tbody.innerHTML=filtered.map(t=>`
+
+<tr>
+<td>${escapeHTML(t.date)}</td>
+<td>
+<span class="type-badge ${t.type==="income"?"income-badge":"expense-badge"}">
+${t.type==="income"?"Income":"Expense"}
+</span>
+</td>
+<td><strong>${escapeHTML(t.description)}</strong></td>
+<td>${escapeHTML(t.category)}</td>
+<td>${escapeHTML(t.payment)}</td>
+<td>${escapeHTML(t.reference||"-")}</td>
+<td style="font-weight:bold;color:${t.type==="income"?"#07966f":"#dc4545"}">
+${t.type==="income"?"+":"-"}${money(t.amount)}
+</td>
+<td>
+<button class="primary" style="padding:7px 9px;font-size:11px" onclick="editTransaction('${t.id}')">Edit</button>
+<button class="red" style="padding:7px 9px;font-size:11px" onclick="deleteTransaction('${t.id}')">Delete</button>
+</td>
+</tr>
+
+`).join("");
+
+}
+
+function updateMonthFilter(){
+
+const select=$("monthFilter");
+const current=select.value;
+
+const months=[...new Set(transactions.map(t=>t.date.slice(0,7)))]
+.sort()
+.reverse();
+
+select.innerHTML='<option value="">All Months</option>';
+
+months.forEach(month=>{
+const option=document.createElement("option");
+option.value=month;
+option.textContent=month;
+select.appendChild(option);
+});
+
+if(months.includes(current))select.value=current;
+
+}
+
+function renderChart(){
+
+const canvas=$("cashChart");
+const ctx=canvas.getContext("2d");
+
+const rect=canvas.getBoundingClientRect();
+const width=rect.width;
+const height=rect.height;
+
+if(!width||!height)return;
+
+const ratio=window.devicePixelRatio||1;
+
+canvas.width=width*ratio;
+canvas.height=height*ratio;
+
+ctx.scale(ratio,ratio);
+ctx.clearRect(0,0,width,height);
+
+const now=new Date();
+let labels=[];
+
+if($("chartPeriod").value==="month"){
+
+for(let i=11;i>=0;i--){
+const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+labels.push({
+key:d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0"),
+label:d.toLocaleString("en-US",{month:"short"})
+});
+}
+
+}else{
+
+const keys=[...new Set(transactions.map(t=>t.date.slice(0,7)))].sort();
+
+labels=keys.map(key=>({
+key,
+label:key
+}));
+
+if(!labels.length){
+ctx.fillStyle="#8493a8";
+ctx.font="14px Arial";
+ctx.textAlign="center";
+ctx.fillText("Add transactions to view your cash flow chart",width/2,height/2);
+return;
+}
+
+}
+
+const income=labels.map(l=>transactions
+.filter(t=>t.type==="income"&&t.date.startsWith(l.key))
+.reduce((s,t)=>s+Number(t.amount),0));
+
+const expenses=labels.map(l=>transactions
+.filter(t=>t.type==="expense"&&t.date.startsWith(l.key))
+.reduce((s,t)=>s+Number(t.amount),0));
+
+const maxValue=Math.max(...income,...expenses,1);
+
+const left=48;
+const right=12;
+const top=20;
+const bottom=45;
+
+const chartWidth=width-left-right;
+const chartHeight=height-top-bottom;
+
+ctx.font="10px Arial";
+ctx.textAlign="right";
+ctx.fillStyle="#7b8aa0";
+
+for(let i=0;i<=4;i++){
+
+const value=maxValue*i/4;
+const y=top+chartHeight-(chartHeight*i/4);
+
+ctx.strokeStyle="#e8edf4";
+ctx.beginPath();
+ctx.moveTo(left,y);
+ctx.lineTo(width-right,y);
+ctx.stroke();
+
+ctx.fillText(
+value>=1000?(value/1000).toFixed(1)+"k":value.toFixed(0),
+left-7,y+3
+);
+
+}
+
+const groupWidth=chartWidth/labels.length;
+const barWidth=Math.max(3,Math.min(22,groupWidth*0.28));
+
+labels.forEach((label,i)=>{
+
+const center=left+groupWidth*(i+.5);
+
+const incomeHeight=income[i]/maxValue*chartHeight;
+const expenseHeight=expenses[i]/maxValue*chartHeight;
+
+ctx.fillStyle="#0b9b79";
+ctx.fillRect(
+center-barWidth-2,
+top+chartHeight-incomeHeight,
+barWidth,
+incomeHeight
+);
+
+ctx.fillStyle="#dc4545";
+ctx.fillRect(
+center+2,
+top+chartHeight-expenseHeight,
+barWidth,
+expenseHeight
+);
+
+ctx.fillStyle="#738198";
+ctx.textAlign="center";
+ctx.font="10px Arial";
+
+const display=label.label.length>7?label.label.slice(2):label.label;
+
+ctx.fillText(display,center,height-18);
+
+});
+
+}
+
+function exportCSV(){
+
+if(!transactions.length){
+alert("No transactions available to export.");
+return;
+}
+
+const headers=[
+"Date","Type","Description","Category",
+"Amount","Payment Method","Reference"
+];
+
+const rows=transactions.map(t=>[
+t.date,t.type,t.description,t.category,
+t.amount,t.payment,t.reference
+]);
+
+const csv=[headers,...rows].map(row=>
+row.map(value=>'"'+String(value??"").replace(/"/g,'""')+'"').join(",")
+).join("\r\n");
+
+const blob=new Blob(["\uFEFF"+csv],{
+type:"text/csv;charset=utf-8;"
+});
+
+const url=URL.createObjectURL(blob);
+const a=document.createElement("a");
+
+a.href=url;
+a.download="smart-business-cash-flow.csv";
+a.click();
+
+URL.revokeObjectURL(url);
+
+}
+
+function clearAll(){
+
+if(!transactions.length){
+alert("There are no transactions to delete.");
+return;
+}
+
+if(!confirm("Are you sure you want to delete ALL transactions? This cannot be undone."))return;
+
+transactions=[];
+saveData();
+resetForm();
+refresh();
+
+}
+
+function refresh(){
+
+updateStats();
+updateMonthFilter();
+renderTransactions();
+renderChart();
+
+}
+
+$("date").value=today();
+
+updateCategories();
+
+refresh();
+
+window.addEventListener("resize",renderChart);
+
+</script>
+
+</body>
+</html>
