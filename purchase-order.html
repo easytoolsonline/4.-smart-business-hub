@@ -1,0 +1,951 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Purchase Order Generator - Smart Business Hub</title>
+
+<meta name="description" content="Create professional purchase orders online for free. Add supplier details, products, quantities, taxes, discounts and download or print purchase orders.">
+
+<meta name="keywords" content="free purchase order generator, purchase order template, PO maker, supplier order form, business purchase order">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/purchase-order.html">
+
+<meta property="og:title" content="Free Purchase Order Generator">
+<meta property="og:description" content="Create and print professional purchase orders for your business.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easytoolsonline.github.io/4.-smart-business-hub/purchase-order.html">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#f1f5fa;
+color:#172b4d;
+line-height:1.5;
+}
+
+header{
+background:#10243a;
+color:white;
+padding:17px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:10px;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.logo span{color:#20b8a6}
+
+header a{
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+
+.hero{
+background:linear-gradient(120deg,#10243a,#1769aa);
+color:white;
+padding:32px 5%;
+}
+
+.hero h1{font-size:29px;margin-bottom:8px}
+.hero p{color:#dce9f5;max-width:750px}
+
+.container{
+max-width:1150px;
+margin:25px auto;
+padding:0 15px;
+}
+
+.panel{
+background:white;
+border:1px solid #e3eaf2;
+border-radius:12px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 3px 14px #10243a0b;
+}
+
+.panel h2{
+font-size:19px;
+margin-bottom:16px;
+color:#10243a;
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.field label{
+display:block;
+font-size:13px;
+font-weight:bold;
+color:#53647b;
+margin-bottom:6px;
+}
+
+.field input,.field textarea,.field select{
+width:100%;
+padding:11px;
+border:1px solid #d8e1eb;
+border-radius:7px;
+font-size:14px;
+font-family:Arial,sans-serif;
+outline:none;
+background:white;
+}
+
+.field input:focus,.field textarea:focus{
+border-color:#1769aa;
+box-shadow:0 0 0 3px #1769aa15;
+}
+
+.field textarea{
+resize:vertical;
+min-height:80px;
+}
+
+.full{grid-column:1/-1}
+
+.po-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+flex-wrap:wrap;
+margin-bottom:18px;
+}
+
+.po-number{
+background:#eaf3fc;
+padding:10px 14px;
+border-radius:7px;
+color:#1769aa;
+font-weight:bold;
+}
+
+.table-wrap{overflow-x:auto}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:650px;
+}
+
+th{
+background:#10243a;
+color:white;
+font-size:12px;
+padding:12px 9px;
+text-align:left;
+}
+
+td{
+border-bottom:1px solid #e9edf3;
+padding:9px;
+}
+
+td input{
+width:100%;
+min-width:65px;
+padding:9px 7px;
+border:1px solid #dce3ec;
+border-radius:6px;
+font-size:13px;
+}
+
+td:first-child input{min-width:150px}
+
+td .amount{
+font-weight:bold;
+white-space:nowrap;
+font-size:13px;
+}
+
+button{
+border:none;
+padding:11px 16px;
+border-radius:7px;
+font-size:13px;
+font-weight:bold;
+cursor:pointer;
+transition:.2s;
+}
+
+button:hover{opacity:.87;transform:translateY(-1px)}
+
+.primary{background:#1769aa;color:white}
+.green{background:#0b9b79;color:white}
+.gray{background:#e9eef5;color:#263a54}
+.red{background:#dc4545;color:white}
+
+.small-btn{
+padding:7px 10px;
+font-size:11px;
+}
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:16px;
+}
+
+.totals{
+max-width:400px;
+margin:20px 0 0 auto;
+}
+
+.total-row{
+display:flex;
+justify-content:space-between;
+padding:9px 5px;
+border-bottom:1px solid #edf0f4;
+font-size:14px;
+gap:15px;
+}
+
+.total-row strong{white-space:nowrap}
+
+.grand-total{
+background:#10243a;
+color:white;
+padding:15px;
+border-radius:8px;
+font-size:18px;
+font-weight:bold;
+margin-top:10px;
+}
+
+.total-row input{
+width:100px;
+padding:7px;
+border:1px solid #d8e1eb;
+border-radius:6px;
+text-align:right;
+}
+
+.info{
+background:#eaf5ff;
+border-left:4px solid #1769aa;
+padding:12px;
+border-radius:6px;
+font-size:13px;
+margin-top:14px;
+color:#42536b;
+}
+
+.content{
+background:white;
+padding:24px;
+border:1px solid #e5ebf2;
+border-radius:12px;
+margin-bottom:20px;
+}
+
+.content h2{font-size:21px;margin-bottom:10px}
+.content h3{font-size:16px;margin-top:17px;margin-bottom:6px}
+.content p,.content li{font-size:14px;color:#586a80}
+.content ul{padding-left:22px;margin-top:7px}
+
+footer{
+background:#10243a;
+color:#dce5ef;
+text-align:center;
+padding:25px 15px;
+font-size:13px;
+}
+
+footer a{color:#20b8a6;text-decoration:none}
+
+@media(max-width:650px){
+.hero h1{font-size:24px}
+.form-grid{grid-template-columns:1fr}
+.full{grid-column:auto}
+.panel{padding:15px}
+.po-top{align-items:flex-start}
+}
+
+@media print{
+
+@page{size:A4;margin:12mm}
+
+body{
+background:white;
+color:#111;
+font-size:11px;
+}
+
+header,.hero,.no-print,footer,.content{
+display:none!important;
+}
+
+.container{
+max-width:none;
+margin:0;
+padding:0;
+}
+
+.panel{
+box-shadow:none;
+border:none;
+padding:0;
+margin:0 0 14px;
+break-inside:avoid;
+}
+
+.panel h2{
+font-size:14px;
+}
+
+input,textarea,select{
+border:none!important;
+box-shadow:none!important;
+background:transparent!important;
+color:#111!important;
+padding:3px!important;
+font-size:11px!important;
+}
+
+.po-number{
+background:#edf3f9!important;
+}
+
+table{min-width:0}
+th,td{padding:7px 5px;font-size:10px}
+th{background:#10243a!important;color:white!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+
+.grand-total{
+background:#10243a!important;
+color:white!important;
+-webkit-print-color-adjust:exact;
+print-color-adjust:exact;
+}
+
+button{display:none!important}
+.remove-column{display:none!important}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Smart<span>Business</span>Hub</div>
+<a href="index.html">← Back to Home</a>
+</header>
+
+<section class="hero">
+<h1>Purchase Order Generator</h1>
+<p>Create professional purchase orders for suppliers. Add products, calculate totals and print or save your purchase order as a PDF.</p>
+</section>
+
+<main class="container">
+
+<section class="panel">
+
+<div class="po-top">
+<h2>Purchase Order Details</h2>
+<div class="po-number">PO Number: <span id="poNumber"></span></div>
+</div>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Order Date</label>
+<input type="date" id="orderDate">
+</div>
+
+<div class="field">
+<label>Expected Delivery Date</label>
+<input type="date" id="deliveryDate">
+</div>
+
+<div class="field">
+<label>Payment Terms</label>
+<select id="paymentTerms">
+<option>Due on Receipt</option>
+<option>Net 7 Days</option>
+<option>Net 15 Days</option>
+<option>Net 30 Days</option>
+<option>Net 60 Days</option>
+<option>Advance Payment</option>
+</select>
+</div>
+
+<div class="field">
+<label>Currency</label>
+<select id="currency">
+<option value="USD">USD ($)</option>
+<option value="PKR">PKR (Rs.)</option>
+<option value="EUR">EUR (€)</option>
+<option value="GBP">GBP (£)</option>
+<option value="AED">AED</option>
+<option value="SAR">SAR</option>
+<option value="INR">INR (₹)</option>
+<option value="CAD">CAD</option>
+<option value="AUD">AUD</option>
+</select>
+</div>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Your Company Details</h2>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Company / Business Name *</label>
+<input type="text" id="companyName" placeholder="Your company name">
+</div>
+
+<div class="field">
+<label>Email Address</label>
+<input type="email" id="companyEmail" placeholder="business@example.com">
+</div>
+
+<div class="field">
+<label>Phone Number</label>
+<input type="text" id="companyPhone" placeholder="Business phone">
+</div>
+
+<div class="field">
+<label>Website</label>
+<input type="text" id="companyWebsite" placeholder="www.example.com">
+</div>
+
+<div class="field full">
+<label>Company Address</label>
+<textarea id="companyAddress" placeholder="Street, City, Country"></textarea>
+</div>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Supplier Details</h2>
+
+<div class="form-grid">
+
+<div class="field">
+<label>Supplier / Vendor Name *</label>
+<input type="text" id="supplierName" placeholder="Supplier company name">
+</div>
+
+<div class="field">
+<label>Supplier Email</label>
+<input type="email" id="supplierEmail" placeholder="supplier@example.com">
+</div>
+
+<div class="field">
+<label>Supplier Phone</label>
+<input type="text" id="supplierPhone" placeholder="Supplier phone">
+</div>
+
+<div class="field">
+<label>Supplier Contact Person</label>
+<input type="text" id="supplierContact" placeholder="Contact person">
+</div>
+
+<div class="field full">
+<label>Supplier Address</label>
+<textarea id="supplierAddress" placeholder="Supplier complete address"></textarea>
+</div>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Order Items</h2>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Product / Description</th>
+<th>Quantity</th>
+<th>Unit Price</th>
+<th>Amount</th>
+<th class="remove-column">Remove</th>
+</tr>
+</thead>
+
+<tbody id="itemsBody"></tbody>
+
+</table>
+
+</div>
+
+<div class="actions no-print">
+<button class="primary" onclick="addItem()">+ Add Product</button>
+</div>
+
+<div class="totals">
+
+<div class="total-row">
+<span>Subtotal</span>
+<strong id="subtotal">0.00</strong>
+</div>
+
+<div class="total-row">
+<span>Discount (%)</span>
+<input type="number" id="discount" value="0" min="0" max="100" step="0.01" oninput="calculate()">
+</div>
+
+<div class="total-row">
+<span>Tax (%)</span>
+<input type="number" id="tax" value="0" min="0" step="0.01" oninput="calculate()">
+</div>
+
+<div class="total-row">
+<span>Shipping Charges</span>
+<input type="number" id="shipping" value="0" min="0" step="0.01" oninput="calculate()">
+</div>
+
+<div class="total-row">
+<span>Discount Amount</span>
+<strong id="discountAmount">0.00</strong>
+</div>
+
+<div class="total-row">
+<span>Tax Amount</span>
+<strong id="taxAmount">0.00</strong>
+</div>
+
+<div class="grand-total">
+<div style="display:flex;justify-content:space-between;gap:12px">
+<span>Grand Total</span>
+<span id="grandTotal">0.00</span>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Additional Information</h2>
+
+<div class="form-grid">
+
+<div class="field full">
+<label>Delivery Instructions</label>
+<textarea id="deliveryInstructions" placeholder="Enter delivery instructions..."></textarea>
+</div>
+
+<div class="field full">
+<label>Terms & Conditions</label>
+<textarea id="terms" placeholder="Enter order terms and conditions...">Please deliver the products according to the agreed specifications and delivery date. All items must be checked before acceptance.</textarea>
+</div>
+
+<div class="field full">
+<label>Additional Notes</label>
+<textarea id="notes" placeholder="Any additional information..."></textarea>
+</div>
+
+</div>
+
+</section>
+
+<section class="panel no-print">
+
+<h2>Purchase Order Actions</h2>
+
+<div class="actions">
+
+<button class="green" onclick="saveDraft()">Save Draft</button>
+
+<button class="primary" onclick="printOrder()">Download PDF / Print</button>
+
+<button class="gray" onclick="newOrder()">New Purchase Order</button>
+
+<button class="red" onclick="clearDraft()">Clear Saved Draft</button>
+
+</div>
+
+<div class="info">
+Your draft is saved locally in your browser. For a PDF, select "Save as PDF" in the browser's print window.
+</div>
+
+</section>
+
+<section class="content">
+
+<h2>Free Online Purchase Order Generator</h2>
+
+<p>A purchase order is a business document that a buyer sends to a supplier to request products or services. It includes order details, quantities, prices, payment terms and delivery information.</p>
+
+<h3>Features of This Purchase Order Tool</h3>
+
+<ul>
+<li>Create professional purchase orders.</li>
+<li>Add multiple products and descriptions.</li>
+<li>Calculate item amounts automatically.</li>
+<li>Calculate discounts, taxes and shipping charges.</li>
+<li>Choose your preferred currency.</li>
+<li>Print or save purchase orders as PDF.</li>
+<li>Save a draft in your browser.</li>
+</ul>
+
+<h3>How to Create a Purchase Order</h3>
+
+<p>Enter your company details and supplier information. Add the products you want to order, enter quantities and unit prices, then set the discount and tax if required. Review the final amount and print or save your purchase order as a PDF.</p>
+
+<h3>Frequently Asked Questions</h3>
+
+<h3>Is this purchase order generator free?</h3>
+<p>Yes. This tool is free to use and does not require registration.</p>
+
+<h3>Can I add multiple products?</h3>
+<p>Yes. You can add as many product rows as you need.</p>
+
+<h3>Can I download my purchase order?</h3>
+<p>Yes. Use the print option and select Save as PDF in your browser.</p>
+
+<h3>Does this tool save my information?</h3>
+<p>The Save Draft option stores the current purchase order in your browser's local storage. It does not upload the draft to our website server.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Smart Business Hub. All Rights Reserved.</p>
+<p style="margin-top:8px">
+<a href="index.html">Home</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+const DRAFT_KEY = "sbh_purchase_order_draft_v1";
+
+let itemCount = 0;
+
+function generatePONumber(){
+
+const now = new Date();
+
+const date = now.getFullYear().toString()+
+String(now.getMonth()+1).padStart(2,"0")+
+String(now.getDate()).padStart(2,"0");
+
+const random = Math.floor(1000+Math.random()*9000);
+
+return "PO-"+date+"-"+random;
+
+}
+
+function today(){
+
+const d = new Date();
+const offset = d.getTimezoneOffset();
+
+return new Date(d.getTime()-offset*60000)
+.toISOString().slice(0,10);
+
+}
+
+function currencySymbol(){
+
+const currency = $("currency").value;
+
+const symbols = {
+USD:"$",
+PKR:"Rs. ",
+EUR:"€",
+GBP:"£",
+AED:"AED ",
+SAR:"SAR ",
+INR:"₹",
+CAD:"C$",
+AUD:"A$"
+};
+
+return symbols[currency] || currency+" ";
+
+}
+
+function formatMoney(value){
+
+return currencySymbol()+Number(value||0).toLocaleString(
+undefined,
+{minimumFractionDigits:2,maximumFractionDigits:2}
+);
+
+}
+
+function addItem(name="",qty=1,price=0){
+
+itemCount++;
+
+const row = document.createElement("tr");
+
+row.dataset.id = itemCount;
+
+row.innerHTML = `
+<td><input type="text" class="item-name" placeholder="Product name / description"></td>
+<td><input type="number" class="item-qty" min="0.01" step="0.01" value="1"></td>
+<td><input type="number" class="item-price" min="0" step="0.01" value="0"></td>
+<td class="amount">0.00</td>
+<td class="remove-column"><button type="button" class="red small-btn remove-item">×</button></td>
+`;
+
+$("itemsBody").appendChild(row);
+
+row.querySelector(".item-name").value = name;
+row.querySelector(".item-qty").value = qty;
+row.querySelector(".item-price").value = price;
+
+row.querySelectorAll("input").forEach(input=>{
+input.addEventListener("input",calculate);
+});
+
+row.querySelector(".remove-item").addEventListener("click",()=>{
+row.remove();
+calculate();
+});
+
+calculate();
+
+}
+
+function getItems(){
+
+return [...$("itemsBody").querySelectorAll("tr")].map(row=>{
+
+return {
+name:row.querySelector(".item-name").value,
+qty:Number(row.querySelector(".item-qty").value)||0,
+price:Number(row.querySelector(".item-price").value)||0
+};
+
+});
+
+}
+
+function calculate(){
+
+let subtotal = 0;
+
+$("itemsBody").querySelectorAll("tr").forEach(row=>{
+
+const qty = Number(row.querySelector(".item-qty").value)||0;
+const price = Number(row.querySelector(".item-price").value)||0;
+
+const amount = qty*price;
+
+row.querySelector(".amount").textContent = formatMoney(amount);
+
+subtotal += amount;
+
+});
+
+const discountRate = Math.min(100,Math.max(0,Number($("discount").value)||0));
+const taxRate = Math.max(0,Number($("tax").value)||0);
+const shipping = Math.max(0,Number($("shipping").value)||0);
+
+const discountAmount = subtotal*discountRate/100;
+const taxableAmount = Math.max(0,subtotal-discountAmount);
+const taxAmount = taxableAmount*taxRate/100;
+
+const total = taxableAmount+taxAmount+shipping;
+
+$("subtotal").textContent = formatMoney(subtotal);
+$("discountAmount").textContent = formatMoney(discountAmount);
+$("taxAmount").textContent = formatMoney(taxAmount);
+$("grandTotal").textContent = formatMoney(total);
+
+return total;
+
+}
+
+function getData(){
+
+const ids = [
+"poNumber","orderDate","deliveryDate","paymentTerms","currency",
+"companyName","companyEmail","companyPhone","companyWebsite","companyAddress",
+"supplierName","supplierEmail","supplierPhone","supplierContact","supplierAddress",
+"discount","tax","shipping","deliveryInstructions","terms","notes"
+];
+
+const data = {};
+
+ids.forEach(id=>{
+data[id] = $(id).value;
+});
+
+data.items = getItems();
+
+return data;
+
+}
+
+function setData(data){
+
+if(!data) return;
+
+Object.keys(data).forEach(id=>{
+
+if(id!=="items" && $(id)){
+$(id).value = data[id] ?? "";
+}
+
+});
+
+$("itemsBody").innerHTML = "";
+
+if(Array.isArray(data.items) && data.items.length){
+
+data.items.forEach(item=>{
+addItem(item.name,item.qty,item.price);
+});
+
+}else{
+addItem();
+}
+
+calculate();
+
+}
+
+function saveDraft(){
+
+try{
+
+const data = getData();
+
+localStorage.setItem(DRAFT_KEY,JSON.stringify(data));
+
+alert("Purchase order draft saved successfully!");
+
+}catch(e){
+
+alert("Unable to save draft in this browser.");
+
+}
+
+}
+
+function loadDraft(){
+
+try{
+
+const saved = localStorage.getItem(DRAFT_KEY);
+
+if(saved){
+setData(JSON.parse(saved));
+return true;
+}
+
+}catch(e){}
+
+return false;
+
+}
+
+function printOrder(){
+
+const company = $("companyName").value.trim();
+const supplier = $("supplierName").value.trim();
+
+if(!company || !supplier){
+alert("Please enter your company name and supplier name before printing.");
+return;
+}
+
+if(!$("itemsBody").querySelectorAll("tr").length){
+alert("Please add at least one product.");
+return;
+}
+
+calculate();
+
+window.print();
+
+}
+
+function newOrder(){
+
+if(!confirm("Start a new purchase order? Unsaved changes will be lost.")) return;
+
+$("poNumber").textContent = generatePONumber();
+
+const fields = [
+"companyName","companyEmail","companyPhone","companyWebsite","companyAddress",
+"supplierName","supplierEmail","supplierPhone","supplierContact","supplierAddress",
+"deliveryDate","deliveryInstructions","notes"
+];
+
+fields.forEach(id=>$(id).value="");
+
+$("orderDate").value = today();
+$("paymentTerms").value = "Due on Receipt";
+$("currency").value = "USD";
+$("discount").value = 0;
+$("tax").value = 0;
+$("shipping").value = 0;
+
+$("terms").value = "Please deliver the products according to the agreed specifications and delivery date. All items must be checked before acceptance.";
+
+$("itemsBody").innerHTML = "";
+
+addItem();
+
+calculate();
+
+}
+
+function clearDraft(){
+
+if(!confirm("Delete the saved purchase order draft?")) return;
+
+localStorage.removeItem(DRAFT_KEY);
+
+alert("Saved draft cleared.");
+
+}
+
+$("currency").addEventListener("change",calculate);
+
+$("poNumber").textContent = generatePONumber();
+$("orderDate").value = today();
+
+addItem();
+
+loadDraft();
+
+</script>
+
+</body>
+</html>
