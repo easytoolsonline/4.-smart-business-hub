@@ -1,0 +1,849 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Inventory Management System - Smart Business Hub</title>
+
+<meta name="description" content="Manage business inventory for free. Add products, track stock, monitor low-stock alerts, manage categories and export inventory reports.">
+
+<meta name="keywords" content="free inventory management system, stock management, inventory tracker, product stock control, business inventory tool">
+
+<meta name="robots" content="index, follow">
+
+<link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/inventory.html">
+
+<meta property="og:title" content="Free Inventory Management System">
+<meta property="og:description" content="Manage products, stock levels and inventory reports with this free business tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easytoolsonline.github.io/4.-smart-business-hub/inventory.html">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#f3f6fb;
+color:#172b4d;
+line-height:1.5;
+}
+
+header{
+background:#10243a;
+color:white;
+padding:19px 5%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.logo{
+font-size:22px;
+font-weight:bold;
+}
+
+.logo span{color:#20b8a6}
+
+header a{
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+
+.hero{
+background:linear-gradient(120deg,#10243a,#1769aa);
+color:white;
+padding:35px 5%;
+}
+
+.hero h1{font-size:30px;margin-bottom:9px}
+.hero p{max-width:700px;color:#dce9f5}
+
+.container{
+max-width:1200px;
+margin:25px auto;
+padding:0 15px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:15px;
+margin-bottom:22px;
+}
+
+.stat{
+background:white;
+padding:20px;
+border-radius:13px;
+box-shadow:0 3px 14px #10243a0c;
+border:1px solid #e7edf4;
+}
+
+.stat small{color:#65758b;font-size:13px}
+.stat h2{font-size:27px;margin-top:6px;color:#10243a}
+
+.panel{
+background:white;
+padding:22px;
+border-radius:13px;
+border:1px solid #e5ebf2;
+box-shadow:0 3px 14px #10243a0c;
+margin-bottom:22px;
+}
+
+.panel h2{font-size:20px;margin-bottom:17px}
+
+.form-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+
+.field label{
+display:block;
+font-size:13px;
+font-weight:bold;
+margin-bottom:6px;
+color:#42536b;
+}
+
+.field input,.field select{
+width:100%;
+padding:12px;
+border:1px solid #d8e0eb;
+border-radius:8px;
+font-size:14px;
+outline:none;
+background:white;
+}
+
+.field input:focus,.field select:focus{
+border-color:#1769aa;
+box-shadow:0 0 0 3px #1769aa15;
+}
+
+.buttons{
+display:flex;
+gap:9px;
+flex-wrap:wrap;
+margin-top:17px;
+}
+
+button{
+border:none;
+padding:11px 17px;
+border-radius:8px;
+cursor:pointer;
+font-size:13px;
+font-weight:bold;
+transition:.2s;
+}
+
+button:hover{opacity:.88;transform:translateY(-1px)}
+
+.primary{background:#1769aa;color:white}
+.green{background:#0b9b79;color:white}
+.gray{background:#e9eef5;color:#263a54}
+.red{background:#dc4545;color:white}
+.orange{background:#fff0d9;color:#9b5b00}
+
+.toolbar{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-bottom:15px;
+}
+
+.toolbar input,.toolbar select{
+padding:11px;
+border:1px solid #d8e0eb;
+border-radius:8px;
+font-size:13px;
+background:white;
+}
+
+.toolbar input{flex:1;min-width:180px}
+
+.table-wrap{overflow-x:auto}
+
+table{
+width:100%;
+border-collapse:collapse;
+min-width:750px;
+}
+
+th,td{
+padding:13px 11px;
+border-bottom:1px solid #edf0f5;
+text-align:left;
+font-size:13px;
+}
+
+th{
+background:#f5f8fc;
+color:#52637b;
+font-size:12px;
+}
+
+.status{
+padding:5px 9px;
+border-radius:20px;
+font-size:11px;
+font-weight:bold;
+display:inline-block;
+}
+
+.instock{background:#d9f8eb;color:#087a52}
+.lowstock{background:#fff0d4;color:#9a6100}
+.outstock{background:#ffe0e0;color:#bd3030}
+
+.action-btn{
+padding:7px 10px;
+margin:2px;
+font-size:11px;
+}
+
+.empty{
+text-align:center;
+padding:35px;
+color:#8090a5;
+}
+
+.note{
+background:#eaf5ff;
+border-left:4px solid #1769aa;
+padding:13px;
+border-radius:7px;
+font-size:13px;
+margin-top:15px;
+}
+
+.content{
+background:white;
+padding:25px;
+border-radius:13px;
+margin-bottom:22px;
+border:1px solid #e5ebf2;
+}
+
+.content h2{margin-bottom:10px;font-size:21px}
+.content h3{margin-top:18px;margin-bottom:7px;font-size:16px}
+.content p,.content li{color:#56677d;font-size:14px}
+.content ul{padding-left:22px;margin-top:8px}
+
+footer{
+background:#10243a;
+color:#d7e2ef;
+padding:25px 15px;
+text-align:center;
+font-size:13px;
+}
+
+footer a{color:#20b8a6;text-decoration:none}
+
+@media(max-width:800px){
+.stats{grid-template-columns:repeat(2,1fr)}
+.form-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media(max-width:520px){
+.hero h1{font-size:24px}
+.stats{gap:9px}
+.stat{padding:14px}
+.stat h2{font-size:22px}
+.form-grid{grid-template-columns:1fr}
+.panel{padding:15px}
+header{padding:15px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Smart<span>Business</span>Hub</div>
+<a href="index.html">← Back to Home</a>
+</header>
+
+<section class="hero">
+<h1>Inventory Management System</h1>
+<p>Manage your products, monitor stock levels, track inventory and organize your business with this free online inventory management tool.</p>
+</section>
+
+<main class="container">
+
+<section class="stats">
+
+<div class="stat">
+<small>Total Products</small>
+<h2 id="totalProducts">0</h2>
+</div>
+
+<div class="stat">
+<small>Total Stock Units</small>
+<h2 id="totalStock">0</h2>
+</div>
+
+<div class="stat">
+<small>Low Stock Products</small>
+<h2 id="lowStock">0</h2>
+</div>
+
+<div class="stat">
+<small>Out of Stock</small>
+<h2 id="outStock">0</h2>
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2 id="formHeading">Add New Product</h2>
+
+<form id="productForm">
+
+<div class="form-grid">
+
+<div class="field">
+<label>Product Name *</label>
+<input type="text" id="productName" placeholder="e.g. Laptop" required>
+</div>
+
+<div class="field">
+<label>Product ID / SKU</label>
+<input type="text" id="productSKU" placeholder="e.g. LAP-001">
+</div>
+
+<div class="field">
+<label>Category *</label>
+<input type="text" id="productCategory" placeholder="e.g. Electronics" required>
+</div>
+
+<div class="field">
+<label>Purchase Price</label>
+<input type="number" id="purchasePrice" min="0" step="0.01" value="0">
+</div>
+
+<div class="field">
+<label>Selling Price</label>
+<input type="number" id="sellingPrice" min="0" step="0.01" value="0">
+</div>
+
+<div class="field">
+<label>Current Stock *</label>
+<input type="number" id="productStock" min="0" step="1" value="1" required>
+</div>
+
+<div class="field">
+<label>Minimum Stock Alert</label>
+<input type="number" id="minimumStock" min="0" step="1" value="5">
+</div>
+
+<div class="field">
+<label>Supplier Name</label>
+<input type="text" id="supplierName" placeholder="Supplier name">
+</div>
+
+<div class="field">
+<label>Product Image URL (Optional)</label>
+<input type="url" id="productImage" placeholder="https://example.com/image.jpg">
+</div>
+
+</div>
+
+<div class="buttons">
+<button type="submit" class="primary" id="saveButton">+ Add Product</button>
+<button type="button" class="gray" onclick="resetForm()">Clear Form</button>
+</div>
+
+</form>
+
+<div class="note">
+Your inventory is automatically saved in this browser. No account or registration required.
+</div>
+
+</section>
+
+<section class="panel">
+
+<h2>Product Inventory</h2>
+
+<div class="toolbar">
+
+<input type="search" id="searchInput" placeholder="Search product, SKU or supplier..." oninput="renderProducts()">
+
+<select id="categoryFilter" onchange="renderProducts()">
+<option value="">All Categories</option>
+</select>
+
+<select id="stockFilter" onchange="renderProducts()">
+<option value="">All Stock Status</option>
+<option value="instock">In Stock</option>
+<option value="lowstock">Low Stock</option>
+<option value="outstock">Out of Stock</option>
+</select>
+
+</div>
+
+<div class="buttons" style="margin-bottom:15px">
+<button class="green" onclick="exportCSV()">↓ Export CSV / Excel</button>
+<button class="gray" onclick="window.print()">Print / Save PDF</button>
+<button class="red" onclick="clearInventory()">Delete All Products</button>
+</div>
+
+<div class="table-wrap">
+
+<table>
+<thead>
+<tr>
+<th>Product</th>
+<th>SKU</th>
+<th>Category</th>
+<th>Purchase</th>
+<th>Selling</th>
+<th>Stock</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="productTable">
+<tr><td colspan="8" class="empty">No products added yet.</td></tr>
+</tbody>
+</table>
+
+</div>
+
+</section>
+
+<section class="content">
+
+<h2>Free Inventory Management for Small Businesses</h2>
+
+<p>Smart Business Hub provides a simple inventory management system for shop owners, freelancers, retailers and small businesses. Organize products, monitor stock quantities and keep your inventory information in one place.</p>
+
+<h3>Key Features</h3>
+
+<ul>
+<li>Add and edit product information.</li>
+<li>Track product quantities and stock levels.</li>
+<li>Monitor low-stock and out-of-stock products.</li>
+<li>Organize inventory using product categories.</li>
+<li>Search products by name, SKU or supplier.</li>
+<li>Export inventory records to CSV.</li>
+<li>Print inventory reports or save them as PDF.</li>
+<li>Automatically save data in your browser.</li>
+</ul>
+
+<h3>How to Use This Inventory Tool</h3>
+
+<p>Enter your product name, category, purchase price, selling price and available quantity. Click Add Product to save it. Use the Edit button to update details, and Stock In or Stock Out to record inventory changes.</p>
+
+<h3>Frequently Asked Questions</h3>
+
+<h3>Is this inventory management tool free?</h3>
+<p>Yes. You can use this browser-based inventory tool without paying or creating an account.</p>
+
+<h3>Does this tool save my products?</h3>
+<p>Yes. Product information is saved locally in your browser using local storage. It does not automatically sync across different devices.</p>
+
+<h3>Can I export my inventory?</h3>
+<p>Yes. You can export your product list as a CSV file or print it and save it as a PDF.</p>
+
+<h3>Are my inventory details uploaded to a server?</h3>
+<p>No. This tool stores inventory records in your browser. Your product information is not sent to our website server.</p>
+
+</section>
+
+</main>
+
+<footer>
+<p>© 2026 Smart Business Hub. All Rights Reserved.</p>
+<p style="margin-top:8px">
+<a href="index.html">Home</a> |
+<a href="privacy.html">Privacy Policy</a> |
+<a href="terms.html">Terms</a>
+</p>
+</footer>
+
+<script>
+
+const STORAGE_KEY = "sbh_inventory_products_v1";
+
+let products = [];
+
+try{
+products = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+if(!Array.isArray(products)) products = [];
+}catch(e){
+products = [];
+}
+
+let editingId = null;
+
+const $ = id => document.getElementById(id);
+
+function saveData(){
+localStorage.setItem(STORAGE_KEY,JSON.stringify(products));
+}
+
+function money(value){
+return Number(value || 0).toLocaleString(undefined,{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+}
+
+function escapeHTML(value){
+return String(value ?? "").replace(/[&<>"']/g,char=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[char]);
+}
+
+function getStatus(product){
+if(product.stock <= 0) return "outstock";
+if(product.stock <= product.minimum) return "lowstock";
+return "instock";
+}
+
+function updateStats(){
+
+$("totalProducts").textContent = products.length;
+
+$("totalStock").textContent = products.reduce(
+(total,p)=>total + Number(p.stock || 0),0
+);
+
+$("lowStock").textContent = products.filter(
+p=>getStatus(p)==="lowstock"
+).length;
+
+$("outStock").textContent = products.filter(
+p=>getStatus(p)==="outstock"
+).length;
+
+}
+
+function updateCategories(){
+
+const select = $("categoryFilter");
+const current = select.value;
+
+const categories = [...new Set(
+products.map(p=>p.category).filter(Boolean)
+)].sort();
+
+select.innerHTML = '<option value="">All Categories</option>';
+
+categories.forEach(category=>{
+const option = document.createElement("option");
+option.value = category;
+option.textContent = category;
+select.appendChild(option);
+});
+
+if(categories.includes(current)) select.value = current;
+
+}
+
+function renderProducts(){
+
+const tbody = $("productTable");
+const search = $("searchInput").value.toLowerCase();
+const category = $("categoryFilter").value;
+const filter = $("stockFilter").value;
+
+const filtered = products.filter(p=>{
+
+const matchesSearch =
+[p.name,p.sku,p.category,p.supplier]
+.join(" ").toLowerCase().includes(search);
+
+const matchesCategory = !category || p.category === category;
+
+const matchesStatus = !filter || getStatus(p) === filter;
+
+return matchesSearch && matchesCategory && matchesStatus;
+
+});
+
+if(!filtered.length){
+tbody.innerHTML = '<tr><td colspan="8" class="empty">No matching products found.</td></tr>';
+return;
+}
+
+tbody.innerHTML = filtered.map(p=>{
+
+const status = getStatus(p);
+
+const statusText = {
+instock:"In Stock",
+lowstock:"Low Stock",
+outstock:"Out of Stock"
+}[status];
+
+const image = p.image
+? `<img src="${escapeHTML(p.image)}" alt="" style="width:32px;height:32px;object-fit:cover;border-radius:5px;vertical-align:middle;margin-right:7px" onerror="this.style.display='none'">`
+: "";
+
+return `
+<tr>
+<td>${image}<strong>${escapeHTML(p.name)}</strong></td>
+<td>${escapeHTML(p.sku || "-")}</td>
+<td>${escapeHTML(p.category)}</td>
+<td>${money(p.purchase)}</td>
+<td>${money(p.selling)}</td>
+<td><strong>${Number(p.stock)}</strong></td>
+<td><span class="status ${status}">${statusText}</span></td>
+<td>
+<button class="action-btn primary" onclick="editProduct('${p.id}')">Edit</button>
+<button class="action-btn green" onclick="changeStock('${p.id}','in')">Stock In</button>
+<button class="action-btn orange" onclick="changeStock('${p.id}','out')">Stock Out</button>
+<button class="action-btn red" onclick="deleteProduct('${p.id}')">Delete</button>
+</td>
+</tr>
+`;
+
+}).join("");
+
+}
+
+$("productForm").addEventListener("submit",function(event){
+
+event.preventDefault();
+
+const name = $("productName").value.trim();
+const category = $("productCategory").value.trim();
+
+const stock = Number($("productStock").value);
+const minimum = Number($("minimumStock").value);
+
+const purchase = Number($("purchasePrice").value);
+const selling = Number($("sellingPrice").value);
+
+if(!name || !category){
+alert("Please enter product name and category.");
+return;
+}
+
+if(!Number.isInteger(stock) || stock < 0 ||
+!Number.isInteger(minimum) || minimum < 0){
+alert("Stock quantities must be whole numbers.");
+return;
+}
+
+if(purchase < 0 || selling < 0){
+alert("Prices cannot be negative.");
+return;
+}
+
+const sku = $("productSKU").value.trim();
+
+const duplicate = products.find(p=>
+p.sku && sku && p.sku.toLowerCase()===sku.toLowerCase() && p.id!==editingId
+);
+
+if(duplicate){
+alert("This SKU already exists. Please use a different SKU.");
+return;
+}
+
+const data = {
+name,
+sku,
+category,
+purchase,
+selling,
+stock,
+minimum,
+supplier:$("supplierName").value.trim(),
+image:$("productImage").value.trim()
+};
+
+if(editingId){
+
+const index = products.findIndex(p=>p.id===editingId);
+
+if(index !== -1){
+products[index] = {...products[index],...data};
+}
+
+}else{
+
+products.push({
+id:Date.now().toString()+Math.random().toString(36).slice(2,7),
+...data,
+created:new Date().toISOString()
+});
+
+}
+
+saveData();
+resetForm();
+refresh();
+
+});
+
+function editProduct(id){
+
+const p = products.find(p=>p.id===id);
+if(!p) return;
+
+editingId = id;
+
+$("productName").value = p.name;
+$("productSKU").value = p.sku || "";
+$("productCategory").value = p.category;
+$("purchasePrice").value = p.purchase;
+$("sellingPrice").value = p.selling;
+$("productStock").value = p.stock;
+$("minimumStock").value = p.minimum;
+$("supplierName").value = p.supplier || "";
+$("productImage").value = p.image || "";
+
+$("formHeading").textContent = "Edit Product";
+$("saveButton").textContent = "Save Changes";
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+}
+
+function changeStock(id,type){
+
+const p = products.find(p=>p.id===id);
+if(!p) return;
+
+const action = type==="in" ? "add" : "remove";
+
+const amount = prompt(
+`How many units do you want to ${action} for ${p.name}?`
+);
+
+if(amount===null) return;
+
+const qty = Number(amount);
+
+if(!Number.isInteger(qty) || qty<=0){
+alert("Please enter a valid whole number greater than zero.");
+return;
+}
+
+if(type==="out" && qty>p.stock){
+alert("Not enough stock available.");
+return;
+}
+
+p.stock = type==="in" ? p.stock+qty : p.stock-qty;
+
+saveData();
+refresh();
+
+}
+
+function deleteProduct(id){
+
+const p = products.find(p=>p.id===id);
+if(!p) return;
+
+if(!confirm(`Delete "${p.name}" from inventory?`)) return;
+
+products = products.filter(p=>p.id!==id);
+
+if(editingId===id) resetForm();
+
+saveData();
+refresh();
+
+}
+
+function resetForm(){
+
+$("productForm").reset();
+
+$("purchasePrice").value = 0;
+$("sellingPrice").value = 0;
+$("productStock").value = 1;
+$("minimumStock").value = 5;
+
+editingId = null;
+
+$("formHeading").textContent = "Add New Product";
+$("saveButton").textContent = "+ Add Product";
+
+}
+
+function clearInventory(){
+
+if(!products.length){
+alert("Your inventory is already empty.");
+return;
+}
+
+if(!confirm("Are you sure you want to delete ALL inventory products? This cannot be undone.")) return;
+
+products = [];
+saveData();
+resetForm();
+refresh();
+
+}
+
+function exportCSV(){
+
+if(!products.length){
+alert("No products available to export.");
+return;
+}
+
+const headers = [
+"Product Name","SKU","Category",
+"Purchase Price","Selling Price",
+"Stock","Minimum Stock","Supplier","Status"
+];
+
+const rows = products.map(p=>[
+p.name,p.sku,p.category,p.purchase,
+p.selling,p.stock,p.minimum,p.supplier,
+getStatus(p)
+]);
+
+const csv = [headers,...rows].map(row=>
+row.map(value=>'"'+String(value ?? "").replace(/"/g,'""')+'"').join(",")
+).join("\r\n");
+
+const blob = new Blob(["\uFEFF"+csv],{
+type:"text/csv;charset=utf-8;"
+});
+
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+
+a.href = url;
+a.download = "smart-business-inventory.csv";
+a.click();
+
+URL.revokeObjectURL(url);
+
+}
+
+function refresh(){
+updateStats();
+updateCategories();
+renderProducts();
+}
+
+refresh();
+
+</script>
+
+</body>
+</html>
