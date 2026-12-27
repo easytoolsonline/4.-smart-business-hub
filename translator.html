@@ -1,0 +1,500 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Online Translator - Smart Business Hub</title>
+<meta name="description" content="Translate text between multiple languages including English, Urdu, Arabic, Hindi and more with this free online translator.">
+<meta name="keywords" content="free online translator, English to Urdu translator, Urdu to English, language translator, text translation">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#10243a">
+
+<link rel="canonical" href="https://easytoolsonline.github.io/4.-smart-business-hub/translator.html">
+
+<meta property="og:title" content="Free Online Translator - Smart Business Hub">
+<meta property="og:description" content="Translate text between multiple languages for free.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://easytoolsonline.github.io/4.-smart-business-hub/translator.html">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:#f3f6fa;
+color:#243447;
+line-height:1.6;
+}
+
+header{
+background:#10243a;
+color:white;
+padding:20px 6%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.logo{
+font-size:23px;
+font-weight:bold;
+}
+
+header a{
+color:white;
+text-decoration:none;
+font-size:14px;
+}
+
+.container{
+max-width:1050px;
+margin:35px auto;
+padding:0 18px;
+}
+
+.hero{
+text-align:center;
+margin-bottom:28px;
+}
+
+.hero h1{
+font-size:32px;
+color:#10243a;
+margin-bottom:8px;
+}
+
+.hero p{
+color:#64748b;
+}
+
+.translator{
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 5px 25px rgba(0,0,0,.07);
+}
+
+.language-row{
+display:grid;
+grid-template-columns:1fr 55px 1fr;
+gap:12px;
+align-items:center;
+margin-bottom:18px;
+}
+
+select{
+width:100%;
+padding:13px;
+border:1px solid #d5deea;
+border-radius:9px;
+background:white;
+font-size:15px;
+outline:none;
+}
+
+.swap{
+background:#e8f3ff;
+color:#1769aa;
+border:none;
+border-radius:9px;
+height:45px;
+font-size:23px;
+cursor:pointer;
+}
+
+.text-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+.text-box{
+border:1px solid #dbe3ec;
+border-radius:12px;
+overflow:hidden;
+}
+
+textarea{
+width:100%;
+height:220px;
+padding:16px;
+border:none;
+outline:none;
+resize:vertical;
+font-size:16px;
+font-family:Arial,sans-serif;
+}
+
+textarea:focus{
+outline:2px solid #b9ddff;
+}
+
+.box-footer{
+padding:10px 14px;
+background:#f8fafc;
+border-top:1px solid #e5eaf0;
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:13px;
+color:#64748b;
+}
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:20px;
+}
+
+button{
+cursor:pointer;
+font-weight:bold;
+}
+
+.translate-btn{
+flex:1;
+background:#1769aa;
+color:white;
+border:none;
+padding:15px;
+border-radius:9px;
+font-size:16px;
+}
+
+.translate-btn:hover{
+background:#12558c;
+}
+
+.secondary{
+background:#eaf2fa;
+color:#1769aa;
+border:none;
+padding:11px 17px;
+border-radius:8px;
+}
+
+.status{
+margin-top:15px;
+font-size:14px;
+color:#64748b;
+text-align:center;
+min-height:22px;
+}
+
+.info{
+background:white;
+margin-top:25px;
+padding:25px;
+border-radius:14px;
+box-shadow:0 4px 15px rgba(0,0,0,.04);
+}
+
+.info h2{
+color:#10243a;
+margin-bottom:10px;
+font-size:22px;
+}
+
+.info p{
+color:#536273;
+margin-bottom:12px;
+}
+
+.faq{
+margin-top:22px;
+}
+
+.faq h3{
+color:#10243a;
+margin:15px 0 5px;
+}
+
+footer{
+margin-top:40px;
+background:#10243a;
+color:#d7e1ed;
+text-align:center;
+padding:22px;
+font-size:14px;
+}
+
+@media(max-width:650px){
+.language-row{
+grid-template-columns:1fr 45px 1fr;
+gap:7px;
+}
+.text-row{
+grid-template-columns:1fr;
+}
+.hero h1{
+font-size:25px;
+}
+.translator{
+padding:15px;
+}
+textarea{
+height:180px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🛠️ Smart Business Hub</div>
+<a href="index.html">← Back to Home</a>
+</header>
+
+<main class="container">
+
+<section class="hero">
+<h1>Free Online Translator</h1>
+<p>Translate text between different languages quickly and easily.</p>
+</section>
+
+<section class="translator">
+
+<div class="language-row">
+
+<select id="sourceLang" aria-label="Source language">
+<option value="en">English</option>
+<option value="ur">Urdu</option>
+<option value="ar">Arabic</option>
+<option value="hi">Hindi</option>
+<option value="fr">French</option>
+<option value="de">German</option>
+<option value="es">Spanish</option>
+<option value="it">Italian</option>
+<option value="pt">Portuguese</option>
+<option value="ru">Russian</option>
+<option value="zh">Chinese</option>
+<option value="ja">Japanese</option>
+<option value="ko">Korean</option>
+<option value="tr">Turkish</option>
+<option value="bn">Bengali</option>
+<option value="pa">Punjabi</option>
+</select>
+
+<button class="swap" id="swapBtn" title="Swap languages" aria-label="Swap languages">⇄</button>
+
+<select id="targetLang" aria-label="Target language">
+<option value="ur">Urdu</option>
+<option value="en">English</option>
+<option value="ar">Arabic</option>
+<option value="hi">Hindi</option>
+<option value="fr">French</option>
+<option value="de">German</option>
+<option value="es">Spanish</option>
+<option value="it">Italian</option>
+<option value="pt">Portuguese</option>
+<option value="ru">Russian</option>
+<option value="zh">Chinese</option>
+<option value="ja">Japanese</option>
+<option value="ko">Korean</option>
+<option value="tr">Turkish</option>
+<option value="bn">Bengali</option>
+<option value="pa">Punjabi</option>
+</select>
+
+</div>
+
+<div class="text-row">
+
+<div class="text-box">
+<textarea id="inputText" placeholder="Enter text to translate..." maxlength="4500"></textarea>
+<div class="box-footer">
+<span>Original Text</span>
+<span id="inputCount">0 / 4500</span>
+</div>
+</div>
+
+<div class="text-box">
+<textarea id="outputText" placeholder="Translation will appear here..." readonly></textarea>
+<div class="box-footer">
+<span>Translated Text</span>
+<button class="secondary" id="copyBtn">Copy</button>
+</div>
+</div>
+
+</div>
+
+<div class="actions">
+<button class="translate-btn" id="translateBtn">Translate Text</button>
+<button class="secondary" id="clearBtn">Clear All</button>
+</div>
+
+<div class="status" id="status" role="status" aria-live="polite"></div>
+
+</section>
+
+<section class="info">
+
+<h2>About Our Free Online Translator</h2>
+<p>
+Smart Business Hub provides a simple online translation tool
+that helps users translate text between different languages.
+You can translate English, Urdu, Arabic, Hindi and several
+other languages using an internet connection.
+</p>
+
+<p>
+Choose your original language and target language, enter your
+text and click Translate Text. Copy your translated result
+with one click.
+</p>
+
+<h2>How to Use the Translator</h2>
+<p>1. Select the language of your original text.</p>
+<p>2. Select the language you want to translate into.</p>
+<p>3. Enter or paste your text in the first box.</p>
+<p>4. Click the Translate Text button.</p>
+<p>5. Copy your translated result.</p>
+
+<div class="faq">
+<h2>Frequently Asked Questions</h2>
+
+<h3>Is this translator free?</h3>
+<p>Yes, this tool is free to use. The translation service may apply usage limits.</p>
+
+<h3>Which languages are supported?</h3>
+<p>Several languages are available, including English, Urdu, Arabic, Hindi, French and Spanish.</p>
+
+<h3>Does it require an internet connection?</h3>
+<p>Yes. An internet connection is required to use the translation service.</p>
+
+<h3>Can I use it on mobile?</h3>
+<p>Yes. The translator works on mobile phones, tablets and computers.</p>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+© 2026 Smart Business Hub. All Rights Reserved.
+</footer>
+
+<script>
+const inputText = document.getElementById("inputText");
+const outputText = document.getElementById("outputText");
+const sourceLang = document.getElementById("sourceLang");
+const targetLang = document.getElementById("targetLang");
+const statusBox = document.getElementById("status");
+const translateBtn = document.getElementById("translateBtn");
+
+inputText.addEventListener("input", function(){
+document.getElementById("inputCount").textContent =
+inputText.value.length + " / 4500";
+});
+
+document.getElementById("swapBtn").addEventListener("click", function(){
+const oldSource = sourceLang.value;
+sourceLang.value = targetLang.value;
+targetLang.value = oldSource;
+
+const oldInput = inputText.value;
+inputText.value = outputText.value;
+outputText.value = oldInput;
+
+document.getElementById("inputCount").textContent =
+inputText.value.length + " / 4500";
+statusBox.textContent = "";
+});
+
+translateBtn.addEventListener("click", translateText);
+
+async function translateText(){
+
+const text = inputText.value.trim();
+
+if(!text){
+statusBox.textContent = "Please enter some text first.";
+return;
+}
+
+if(sourceLang.value === targetLang.value){
+statusBox.textContent = "Please select two different languages.";
+return;
+}
+
+translateBtn.disabled = true;
+translateBtn.textContent = "Translating...";
+statusBox.textContent = "Please wait, translation is in progress...";
+outputText.value = "";
+
+try{
+
+const url =
+"https://api.mymemory.translated.net/get?q=" +
+encodeURIComponent(text) +
+"&langpair=" +
+encodeURIComponent(sourceLang.value + "|" + targetLang.value);
+
+const response = await fetch(url);
+
+if(!response.ok){
+throw new Error("Translation service unavailable.");
+}
+
+const data = await response.json();
+
+if(data.responseStatus !== 200 || !data.responseData?.translatedText){
+throw new Error(data.responseDetails || "Unable to translate this text.");
+}
+
+outputText.value = data.responseData.translatedText;
+statusBox.textContent = "Translation completed successfully!";
+
+}catch(error){
+
+statusBox.textContent =
+"Translation failed. Please check your internet connection or try again later.";
+
+}finally{
+
+translateBtn.disabled = false;
+translateBtn.textContent = "Translate Text";
+
+}
+}
+
+document.getElementById("copyBtn").addEventListener("click", async function(){
+
+if(!outputText.value){
+statusBox.textContent = "There is no translation to copy.";
+return;
+}
+
+try{
+await navigator.clipboard.writeText(outputText.value);
+statusBox.textContent = "Translation copied successfully!";
+}catch(error){
+outputText.focus();
+outputText.select();
+statusBox.textContent = "Select the translated text and copy it.";
+}
+
+});
+
+document.getElementById("clearBtn").addEventListener("click", function(){
+
+inputText.value = "";
+outputText.value = "";
+document.getElementById("inputCount").textContent = "0 / 4500";
+statusBox.textContent = "";
+
+});
+</script>
+
+</body>
+</html>
