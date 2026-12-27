@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Free AI Chatbot - Smart Business Hub</title>
-<meta name="description" content="Chat with an AI assistant for writing, learning, ideas, business questions and everyday help using Smart Business Hub.">
+<meta name="description" content="Chat with a free AI assistant for writing, learning, business ideas and everyday help using Smart Business Hub.">
 <meta name="keywords" content="free AI chatbot, AI assistant, online chatbot, AI writing assistant">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#10243a">
@@ -104,10 +104,7 @@ max-width:570px;
 margin:60px auto;
 }
 
-.welcome .robot{
-font-size:48px;
-margin-bottom:12px;
-}
+.robot{font-size:48px;margin-bottom:12px}
 
 .welcome h2{
 color:#10243a;
@@ -136,6 +133,8 @@ color:#1769aa;
 cursor:pointer;
 font-size:13px;
 }
+
+.suggestion:hover{background:#dcecf9}
 
 .message{
 display:flex;
@@ -172,6 +171,7 @@ background:#edf3f8;
 font-size:15px;
 white-space:pre-wrap;
 overflow-wrap:anywhere;
+line-height:1.5;
 }
 
 .message.user .bubble{
@@ -179,9 +179,7 @@ background:#1769aa;
 color:white;
 }
 
-.message-actions{
-margin-top:8px;
-}
+.message-actions{margin-top:8px}
 
 .copy-response{
 border:none;
@@ -222,9 +220,7 @@ font-family:Arial,sans-serif;
 outline:none;
 }
 
-textarea:focus{
-border-color:#1769aa;
-}
+textarea:focus{border-color:#1769aa}
 
 .send-btn{
 background:#1769aa;
@@ -234,6 +230,7 @@ border-radius:10px;
 padding:15px 20px;
 font-size:15px;
 font-weight:bold;
+cursor:pointer;
 }
 
 .send-btn:disabled{
@@ -279,6 +276,7 @@ font-size:22px;
 .about p{
 color:#536273;
 margin-bottom:12px;
+line-height:1.6;
 }
 
 footer{
@@ -319,7 +317,7 @@ font-size:14px;
 
 <div class="chat-header">
 <h2>🤖 Smart AI Assistant</h2>
-<span class="online">● Assistant</span>
+<span class="online">● Assistant Online</span>
 </div>
 
 <div class="chat-area" id="chatArea">
@@ -352,7 +350,6 @@ font-size:14px;
 </div>
 
 </div>
-
 </section>
 
 <section class="about">
@@ -364,7 +361,7 @@ everyday information.
 </p>
 <p>
 Enter your question in the chat box and send it to receive
-an AI-generated response when the AI service is connected.
+an AI-generated response.
 </p>
 </section>
 
@@ -375,13 +372,15 @@ an AI-generated response when the AI service is connected.
 </footer>
 
 <script>
+const WORKER_URL = "https://smart-business-ai.sherazakram3824.workers.dev/api/chat";
+
 const chatArea = document.getElementById("chatArea");
 const userInput = document.getElementById("userInput");
 const sendBtn = document.getElementById("sendBtn");
 
 let conversation = [];
 
-function addMessage(text, sender){
+function addMessage(text,sender){
 
 const welcome = document.getElementById("welcome");
 if(welcome) welcome.remove();
@@ -402,6 +401,7 @@ bubble.textContent = text;
 content.appendChild(bubble);
 
 if(sender === "bot"){
+
 const actions = document.createElement("div");
 actions.className = "message-actions";
 
@@ -409,7 +409,7 @@ const copy = document.createElement("button");
 copy.className = "copy-response";
 copy.textContent = "Copy response";
 
-copy.addEventListener("click", async function(){
+copy.addEventListener("click",async function(){
 try{
 await navigator.clipboard.writeText(text);
 copy.textContent = "Copied!";
@@ -460,7 +460,7 @@ showTyping();
 
 try{
 
-const response = await fetch("/api/chat",{
+const response = await fetch(WORKER_URL,{
 method:"POST",
 headers:{
 "Content-Type":"application/json"
@@ -470,14 +470,14 @@ messages:conversation
 })
 });
 
-if(!response.ok){
-throw new Error("AI service is not connected.");
-}
-
 const data = await response.json();
 
+if(!response.ok){
+throw new Error(data.error || "AI service request failed. Status: " + response.status);
+}
+
 if(!data.reply || typeof data.reply !== "string"){
-throw new Error("Invalid AI response.");
+throw new Error("AI did not return a valid response.");
 }
 
 document.getElementById("typing")?.remove();
@@ -494,7 +494,7 @@ content:data.reply
 document.getElementById("typing")?.remove();
 
 addMessage(
-"AI service is not connected yet. The secure AI backend needs to be configured before I can answer your questions.",
+"Sorry! " + error.message + " Please try again.",
 "bot"
 );
 
@@ -522,12 +522,18 @@ this.style.height = "52px";
 this.style.height = Math.min(this.scrollHeight,130) + "px";
 });
 
+function attachSuggestions(){
+
 document.querySelectorAll(".suggestion").forEach(function(button){
 button.addEventListener("click",function(){
 userInput.value = button.dataset.prompt;
 sendMessage();
 });
 });
+
+}
+
+attachSuggestions();
 
 document.getElementById("newChatBtn").addEventListener("click",function(){
 
@@ -547,12 +553,8 @@ chatArea.innerHTML = `
 </div>
 `;
 
-document.querySelectorAll(".suggestion").forEach(function(button){
-button.addEventListener("click",function(){
-userInput.value = button.dataset.prompt;
-sendMessage();
-});
-});
+attachSuggestions();
+userInput.value = "";
 
 });
 
